@@ -1,0 +1,768 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-30T08:56:54.479878+00:00",
+  "pulls": [
+    {
+      "repository": "openjdk/jdk",
+      "number": 34113,
+      "title": "8396190: AOTMappedHeapWriter::filler_array_length fails due to edge case in HeapRootSegment",
+      "url": "https://github.com/openjdk/jdk/pull/34113",
+      "author": "iklam",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-11-29T07:33:17Z",
+      "updated_at": "2026-11-30T05:50:31Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "PPC"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/cds/aotMappedHeapWriter.cpp",
+        "src/hotspot/share/cds/aotMappedHeapWriter.hpp",
+        "src/hotspot/share/cds/cds_globals.hpp",
+        "test/hotspot/jtreg/runtime/cds/appcds/HeapRootSegmentEdgeTest.java"
+      ],
+      "body_excerpt": "This crash is caused by an edge case in `HeapRootSegment` handling: If the last segment happens to have 65530 or 65531 roots, we will end up with a AOT heap GC region with a trailing gap of 8 bytes. This is too small to be filled by `AOTMappedHeapWriter::filler_array_length()`, which requires a minimum gap of at least 16 bytes. The fix is to detect this rare edge case, and append a coupe of `nullptrs` to the end of the heap roots array. It's not easy to write a Java-only test case for this, so I added a new VM flag `-XX:+AOTHeapRootSegmentEdgeTest`. I am not sure if it's acceptable to add one-"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34112,
+      "title": "8398524: Add assert that VM_Version is initialized in various VM_Version public APIs",
+      "url": "https://github.com/openjdk/jdk/pull/34112",
+      "author": "ashu-mehra",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-11-29T04:00:55Z",
+      "updated_at": "2026-11-30T05:37:11Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/vm_version_aarch64.cpp",
+        "src/hotspot/cpu/riscv/vm_version_riscv.cpp",
+        "src/hotspot/cpu/x86/vm_version_x86.cpp"
+      ],
+      "body_excerpt": "Added asserts that VM_Version::initialize() has been completed when accessing cpu feature information. x86 already has `_vm_version_initialized` flag. Added the same to aarch64 and riscv. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews req"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34111,
+      "title": "8397474: C2 corrupts Arrays.copyOf results with compact object headers",
+      "url": "https://github.com/openjdk/jdk/pull/34111",
+      "author": "dev-jonghoonpark",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-11-28T20:59:18Z",
+      "updated_at": "2026-11-28T21:48:48Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/memnode.cpp",
+        "test/hotspot/jtreg/compiler/arraycopy/TestCopyOfGrowZeroShrink.java"
+      ],
+      "body_excerpt": "With compact object headers, C2-compiled code can return a `byte[]` from `Arrays.copyOf()` whose bytes 1..3 are zero instead of the copied values. ### Cause With compact object headers, the base offset of a `byte[]` is 12 bytes, so the array data is not 8-byte aligned. To reach alignment, `generate_block_arraycopy()` copies the first 4 bytes separately as a mismatched `LoadI`/`StoreI` pair. `LoadNode::Identity()` can replace this `LoadI` with an existing data phi that was created for a `LoadUB` at the same offset. This happens because `PhiNode::is_same_inst_field()` does not check the width of"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34085,
+      "title": "8398424: x86: Align vector constant stubs to 64 bytes to avoid cache-line split loads",
+      "url": "https://github.com/openjdk/jdk/pull/34085",
+      "author": "jatin-bhateja",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-11-26T08:03:12Z",
+      "updated_at": "2026-11-30T08:35:24Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/x86/stubGenerator_x86_64.cpp"
+      ],
+      "body_excerpt": "Hi All, With default settings on x86_64, several 64-byte vector constant stubs are not aligned to a 64-byte (cache line) boundary. Taking each start address reported by `-XX:+PrintStubCode` modulo 64 gives an offset of 32: ``` StubRoutines::vector_float_sign_mask_stub (stub gen) [0x00007f190f7c6f60, 0x00007f190f7c6fa0] (64 bytes) // offset 32 StubRoutines::vector_float_sign_flip_stub (stub gen) [0x00007f190f7c6fa0, 0x00007f190f7c6fe0] (64 bytes) // offset 32 StubRoutines::vector_double_sign_mask_stub (stub gen) [0x00007f190f7c6fe0, 0x00007f190f7c7020] (64 bytes) // offset 32 StubRoutines::vect"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34077,
+      "title": "8398128: [Leyden] Improve VarHandle support in AOT code",
+      "url": "https://github.com/openjdk/jdk/pull/34077",
+      "author": "Evemose",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review、3 条评论",
+      "created_at": "2026-11-25T21:13:40Z",
+      "updated_at": "2026-11-29T04:06:57Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "PPC"
+      ],
+      "comments_today": 3,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/cds/aotHeap.cpp",
+        "src/hotspot/share/cds/aotHeap.hpp",
+        "test/hotspot/jtreg/runtime/cds/appcds/resolvedConstants/AOTLinkedMethodHandles.java",
+        "test/hotspot/jtreg/runtime/cds/appcds/resolvedConstants/AOTLinkedVarHandles.java"
+      ],
+      "body_excerpt": "After my intiial report, i found that the issue is wider than just VarHandles, as AOT assembly phase failed to store any code using embedded appendix arguments, namely MethodType and AccessDescriptor. Fix is to make those (already previously archived) objects discoverable by store lookup by making them be roots --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contai"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33994,
+      "title": "8397889: Implement a C1 runtime stub for writing to flattened fields",
+      "url": "https://github.com/openjdk/jdk/pull/33994",
+      "author": "johan-sjolen",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-11-20T09:14:42Z",
+      "updated_at": "2026-11-29T02:25:44Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "merge-conflict",
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "C1 编译器",
+        "运行时与诊断",
+        "构建与工具链",
+        "测试",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86",
+        "PPC",
+        "s390"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/c1_CodeStubs_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/c1_Runtime1_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/c1_globals_aarch64.hpp",
+        "src/hotspot/cpu/arm/c1_CodeStubs_arm.cpp",
+        "src/hotspot/cpu/arm/c1_globals_arm.hpp",
+        "src/hotspot/cpu/ppc/c1_CodeStubs_ppc.cpp",
+        "src/hotspot/cpu/ppc/c1_globals_ppc.hpp",
+        "src/hotspot/cpu/riscv/c1_CodeStubs_riscv.cpp",
+        "src/hotspot/cpu/riscv/c1_globals_riscv.hpp",
+        "src/hotspot/cpu/s390/c1_CodeStubs_s390.cpp",
+        "src/hotspot/cpu/s390/c1_globals_s390.hpp",
+        "src/hotspot/cpu/x86/c1_CodeStubs_x86.cpp",
+        "src/hotspot/cpu/x86/c1_Runtime1_x86.cpp",
+        "src/hotspot/cpu/x86/c1_globals_x86.hpp",
+        "src/hotspot/share/c1/c1_CodeStubs.hpp",
+        "src/hotspot/share/c1/c1_GraphBuilder.cpp",
+        "src/hotspot/share/c1/c1_LIRGenerator.cpp",
+        "src/hotspot/share/c1/c1_Runtime1.cpp",
+        "src/hotspot/share/c1/c1_Runtime1.hpp",
+        "src/hotspot/share/c1/c1_globals.hpp",
+        "src/hotspot/share/ci/ciMethod.cpp",
+        "src/hotspot/share/ci/ciMethod.hpp",
+        "src/hotspot/share/ci/ciValueKlass.cpp",
+        "src/hotspot/share/ci/ciValueKlass.hpp",
+        "src/hotspot/share/code/aotCodeCache.cpp",
+        "src/hotspot/share/runtime/stubDeclarations.hpp",
+        "test/hotspot/jtreg/compiler/valhalla/valuetypes/RuntimeNullStore.java"
+      ],
+      "body_excerpt": "Hi, This PR implements a new C1 runtime stub called `StoreFlatNonatomicFieldStub`. It is heavily derived from the `StoreFlattenedArrayStub`. The stub call is generated within `LIRGenerator::do_StoreField` and is selected if the destination field is flattened and non-atomic. The goal of the stub is to present a better alternative for writing to a flatttened non-atomic field when the null reset value is missing (which happens when the klass isn't initialized). My performance testing shows that the cost of bailing out is about 50ns/op, the runtime stub is about 20ns/op and the fast path is 2ns/op"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33975,
+      "title": "8392112: AOTStreamedHeapLoader race when an interned string shares its value",
+      "url": "https://github.com/openjdk/jdk/pull/33975",
+      "author": "fisk",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review、1 条评论",
+      "created_at": "2026-11-19T17:50:14Z",
+      "updated_at": "2026-11-29T04:10:54Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "PPC"
+      ],
+      "comments_today": 1,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/cds/aotStreamedHeapLoader.cpp",
+        "src/hotspot/share/cds/aotStreamedHeapWriter.cpp",
+        "test/hotspot/jtreg/runtime/cds/appcds/aotCache/aotClassLinking/InternedStringSharedValueTest.java"
+      ],
+      "body_excerpt": "In the streaming AOT object loader, interned strings are linked dynamically as they are encountered. Anything that referred to an interned string will be linked to the corresponding interned string in the production run when loaded. One complication (that we rarely run in to) is that an interned string could share its value array with another String. Not because of deduplication (we disable it during dumping), but due to using the constructor of String that takes another String as an argument. This leads to both iterative and traversing materialization of interned strings having a special case"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33758,
+      "title": "8396824: MethodTypeDesc.ofDescriptor fails with ExceptionInInitializerError when it is the first use of java.lang.constant",
+      "url": "https://github.com/openjdk/jdk/pull/33758",
+      "author": "liach",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-11-05T18:17:14Z",
+      "updated_at": "2026-11-29T14:43:48Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/java.base/share/classes/java/lang/constant/ConstantDescs.java",
+        "src/java.base/share/classes/jdk/internal/constant/PrimitiveClassDescImpl.java",
+        "test/jdk/java/lang/constant/PrimitiveClassDescInit.java"
+      ],
+      "body_excerpt": "Delegate all initialization to `ConstantDescs` to ensure field initialization order. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[ \\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue ### Issue * [JDK-8396824](https:"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33700,
+      "title": "8392584: Improve JFR tracking of JVMTI agent lifetimes",
+      "url": "https://github.com/openjdk/jdk/pull/33700",
+      "author": "mgronlun",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-11-03T15:53:16Z",
+      "updated_at": "2026-11-29T03:19:20Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "build",
+        "serviceability",
+        "hotspot",
+        "hotspot-jfr"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "make/hotspot/lib/JvmFeatures.gmk",
+        "src/hotspot/share/cds/cdsConfig.cpp",
+        "src/hotspot/share/jfr/jfr.cpp",
+        "src/hotspot/share/jfr/jfr.hpp",
+        "src/hotspot/share/jfr/metadata/metadata.xml",
+        "src/hotspot/share/jfr/periodic/jfrJvmtiAgentEvent.cpp",
+        "src/hotspot/share/jfr/periodic/jfrJvmtiAgentEvent.hpp",
+        "src/hotspot/share/jfr/periodic/jfrPeriodic.cpp",
+        "src/hotspot/share/prims/jvmtiAgent.cpp",
+        "src/hotspot/share/prims/jvmtiAgent.hpp",
+        "src/hotspot/share/prims/jvmtiAgentInvoker.cpp",
+        "src/hotspot/share/prims/jvmtiAgentInvoker.hpp",
+        "src/hotspot/share/prims/jvmtiAgentLibrary.cpp",
+        "src/hotspot/share/prims/jvmtiAgentLibrary.hpp",
+        "src/hotspot/share/prims/jvmtiAgentLibraryManager.cpp",
+        "src/hotspot/share/prims/jvmtiAgentLibraryManager.hpp",
+        "src/hotspot/share/prims/jvmtiAgentList.cpp",
+        "src/hotspot/share/prims/jvmtiAgentList.hpp",
+        "src/hotspot/share/prims/jvmtiAgentManager.cpp",
+        "src/hotspot/share/prims/jvmtiAgentManager.hpp",
+        "src/hotspot/share/prims/jvmtiEnvBase.cpp",
+        "src/hotspot/share/prims/jvmtiEnvBase.hpp",
+        "src/hotspot/share/prims/jvmtiExport.cpp",
+        "src/hotspot/share/prims/nativeLookup.cpp",
+        "src/hotspot/share/runtime/arguments.cpp",
+        "src/hotspot/share/runtime/java.cpp",
+        "src/hotspot/share/runtime/os.cpp",
+        "src/hotspot/share/runtime/os.hpp",
+        "src/hotspot/share/runtime/threads.cpp",
+        "src/hotspot/share/services/attachListener.cpp",
+        "src/hotspot/share/services/diagnosticCommand.cpp",
+        "src/hotspot/share/utilities/ticks.hpp",
+        "src/hotspot/share/utilities/vmError.cpp",
+        "test/hotspot/jtreg/serviceability/dcmd/jvmti/AttachFailed/AttachReturnError.java",
+        "test/hotspot/jtreg/serviceability/jvmti/jfr/AgentEventRecording.java",
+        "test/hotspot/jtreg/serviceability/jvmti/jfr/JfrAgentTestSupport.java",
+        "test/hotspot/jtreg/serviceability/jvmti/jfr/TestAgentInitDuration.java",
+        "test/hotspot/jtreg/serviceability/jvmti/jfr/TestAgents.java",
+        "test/hotspot/jtreg/serviceability/jvmti/jfr/TestLibraries.java",
+        "test/hotspot/jtreg/serviceability/jvmti/jfr/TestStartupAttribution.java"
+      ],
+      "body_excerpt": "Greetings, Please review this change to improve JFR’s reporting of JVMTI agents and, for better separation of concerns, the responsibilities and lifetimes of JVMTI agents. ## Problem Tools commonly reuse `Agent_OnAttach` as a control channel—for example, to start and stop profiling. Previously, each successful startup invocation was counted as a new agent instance, producing duplicate and misleading JFR reporting. This change associates reporting with JVMTI environment lifetimes established during agent startup, while separating those lifetimes from library lookup and `Agent_OnUnload` notifica"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33653,
+      "title": "8395825: \"assert(k != nullptr) failed: klass not loaded\" when running java -XX:MaxMetaspaceSize=0 -XX:+HeapDumpOnOutOfMemoryError -version",
+      "url": "https://github.com/openjdk/jdk/pull/33653",
+      "author": "dcubed-ojdk",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 条评论",
+      "created_at": "2026-10-30T16:53:10Z",
+      "updated_at": "2026-11-30T04:56:57Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime",
+        "hotspot-gc"
+      ],
+      "modules": [
+        "GC",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 2,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/gc/shared/jvmFlagConstraintsGC.cpp",
+        "src/hotspot/share/memory/metaspace.cpp",
+        "src/hotspot/share/runtime/globals.hpp",
+        "test/hotspot/jtreg/gc/metaspace/TestMetaspaceSizeFlags.java",
+        "test/hotspot/jtreg/runtime/Metaspace/MaxMetaspaceSizeTest.java"
+      ],
+      "body_excerpt": "Please see this comment for a summary of the current changes: https://github.com/openjdk/jdk/pull/33653#issuecomment-7258164369 --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://openjdk.org/bylaws"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33152,
+      "title": "8393271: VectorAPI: ByteVector argument to a non-inlined method is materialized on the heap",
+      "url": "https://github.com/openjdk/jdk/pull/33152",
+      "author": "vpelikh",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-09-30T15:34:19Z",
+      "updated_at": "2026-11-29T11:39:39Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "oca-verify",
+        "oca",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "Vector API",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/ci/ciMethod.cpp",
+        "src/hotspot/share/ci/ciMethod.hpp",
+        "src/hotspot/share/opto/bytecodeInfo.cpp",
+        "test/hotspot/jtreg/compiler/vectorapi/TestVectorBoundaryInlining.java"
+      ],
+      "body_excerpt": "## Problem A Vector API value passed as an argument to a method that C2 does **not** inline is materialized on the heap at the call site. The callee is compiled separately, so the value cannot stay in a SIMD register across the boundary; C2 boxes it as a vector proxy object plus its primitive array payload. A method that applies a sequence of Vector API operations (no loops, just one operation after another) is large by construction: each operation is a separate call in the bytecode, so a method with a dozen of them easily exceeds `FreqInlineSize` (325 bytes by default). C2 then rejects it wit"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33112,
+      "title": "8398351: Missing locking in LogConfiguration::rotate_all_outputs",
+      "url": "https://github.com/openjdk/jdk/pull/33112",
+      "author": "johan-sjolen",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review",
+      "created_at": "2026-09-29T04:51:26Z",
+      "updated_at": "2026-11-30T07:43:19Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 0,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/logging/logConfiguration.cpp",
+        "src/hotspot/share/logging/logDiagnosticCommand.cpp"
+      ],
+      "body_excerpt": "In order to change the UL configuration, you must hold the ConfigurationLock. rotate_all_outputs does not hold the lock, therefore potentially leading to racing mutations, which may cause a crash. Testing: GHA --------- - [X] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[x\\] Change must be properly r"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32384,
+      "title": "8381505: C2: Extended time-to-safepoint due to range check elimination",
+      "url": "https://github.com/openjdk/jdk/pull/32384",
+      "author": "IntegralPilot",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-08-16T13:56:10Z",
+      "updated_at": "2026-11-28T17:10:38Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/classes.hpp",
+        "src/hotspot/share/opto/compile.cpp",
+        "src/hotspot/share/opto/loopTransform.cpp",
+        "src/hotspot/share/opto/loopnode.cpp",
+        "src/hotspot/share/opto/loopnode.hpp",
+        "src/hotspot/share/opto/loopopts.cpp",
+        "src/hotspot/share/opto/node.hpp",
+        "src/hotspot/share/opto/opaquenode.hpp",
+        "test/hotspot/jtreg/compiler/c2/irTests/TestRCESideLoopSafepointNodes.java",
+        "test/hotspot/jtreg/compiler/loopstripmining/TestRCESideLoopSafepoints.java"
+      ],
+      "body_excerpt": "Preserve safepoints in pre- and post-loops when range check elimination can increase their trip counts. Teach loop consumers to handle strip-mined side loops, and add runtime and IR coverage. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32359,
+      "title": "8377386: Vector: Support vector product instructions",
+      "url": "https://github.com/openjdk/jdk/pull/32359",
+      "author": "chadrako",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-08-13T22:48:49Z",
+      "updated_at": "2026-11-28T17:15:53Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "Vector API",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86",
+        "Windows"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64_vector.ad",
+        "src/hotspot/cpu/aarch64/aarch64_vector_ad.m4",
+        "src/hotspot/cpu/aarch64/assembler_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/vm_version_aarch64.hpp",
+        "src/hotspot/os_cpu/bsd_aarch64/vm_version_bsd_aarch64.cpp",
+        "src/hotspot/os_cpu/linux_aarch64/vm_version_linux_aarch64.cpp",
+        "src/hotspot/os_cpu/windows_aarch64/vm_version_windows_aarch64.cpp",
+        "src/hotspot/share/classfile/vmIntrinsics.hpp",
+        "src/hotspot/share/opto/c2compiler.cpp",
+        "src/hotspot/share/opto/classes.hpp",
+        "src/hotspot/share/opto/library_call.cpp",
+        "src/hotspot/share/opto/library_call.hpp",
+        "src/hotspot/share/opto/matcher.cpp",
+        "src/hotspot/share/opto/vectorIntrinsics.cpp",
+        "src/hotspot/share/opto/vectornode.cpp",
+        "src/hotspot/share/opto/vectornode.hpp",
+        "src/hotspot/share/prims/vectorSupport.hpp",
+        "src/java.base/share/classes/jdk/internal/vm/vector/VectorSupport.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/ByteVector.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/X-Vector.java.template",
+        "test/hotspot/gtest/aarch64/aarch64-asmtest.py",
+        "test/hotspot/gtest/aarch64/asmtest.out.h",
+        "test/hotspot/jtreg/compiler/lib/ir_framework/IRNode.java",
+        "test/hotspot/jtreg/compiler/lib/ir_framework/test/ApplicableIRRulesPrinter.java",
+        "test/hotspot/jtreg/compiler/vectorapi/TestVectorDotProduct.java",
+        "test/jdk/jdk/incubator/vector/ByteVectorDotProductTest.java",
+        "test/micro/org/openjdk/bench/jdk/incubator/vector/VectorDotBenchmark.java"
+      ],
+      "body_excerpt": "Adds support for vectorized dot product on aarch64 (`sdot` and `udot`) through the Vector API Dedicated dot product instructions have been shown to provide up to 10x throughput for lucene ([results](https://github.com/apache/lucene/pull/13572)) compared to vectorized multiply and add. This PR adds two new methods to `ByteVector` to leverage the aarch dot product instructions `sdot` and `udot` respectively. - `IntVector dot(Vector<Byte> v, Vector<Integer> acc)` - `IntVector dotUnsigned(Vector<Byte> v, Vector<Integer> acc)` Each int lane of the result holds the dot product of the corresponding g"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 31640,
+      "title": "8386891: AArch64: Implement getAndAddB*, getAndAddS*, getAndSetB*, getAndSetS*",
+      "url": "https://github.com/openjdk/jdk/pull/31640",
+      "author": "mikabl-arm",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-06-23T17:40:34Z",
+      "updated_at": "2026-11-29T09:19:13Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64.ad",
+        "src/hotspot/cpu/aarch64/aarch64_atomic.ad",
+        "src/hotspot/cpu/aarch64/aarch64_atomic_ad.m4",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.hpp",
+        "test/hotspot/jtreg/compiler/unsafe/JdkInternalMiscUnsafeAccessTestShort.java"
+      ],
+      "body_excerpt": "AArch64 C2 is missing match rules for byte- and half-word sized variants of `GetAndAdd` and `GetAndSet` atomic operations. Add AArch64 match rules for: ``` getAndAddB[Acq][NoRes][Const] getAndAddS[Acq][NoRes][Const] getAndSetB[Acq] getAndSetS[Acq] ``` These should lower to the corresponding AArch64 LSE byte/half-word atomic instructions: ``` GetAndAddB* -> LDADDB / LDADDALB GetAndAddS* -> LDADDH / LDADDALH GetAndSetB* -> SWPB / SWPALB GetAndSetS* -> SWPH / SWPALH ``` The patch has passed the following test groups on AArch64: - hotspot:hotspot_all(no vmTestbase stress) - jdk:tier1,:tier2,:tier3"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 30473,
+      "title": "8346177: C2: optimize simple increment loops with loop-invariant strides",
+      "url": "https://github.com/openjdk/jdk/pull/30473",
+      "author": "krk",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-03-27T16:12:50Z",
+      "updated_at": "2026-11-28T20:26:00Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/loopnode.cpp",
+        "test/hotspot/jtreg/compiler/loopopts/TestRedundantSafepointElimination.java",
+        "test/hotspot/jtreg/compiler/loopopts/parallel_iv/TestParallelIvCast.java",
+        "test/hotspot/jtreg/compiler/loopopts/parallel_iv/TestParallelIvInvariantIncrement.java",
+        "test/hotspot/jtreg/compiler/loopopts/parallel_iv/TestParallelIvMultiExit.java"
+      ],
+      "body_excerpt": "The old `replace_parallel_iv` only optimized parallel IVs with constant increments that evenly divided the primary IV's stride. Patterns like `a += field` or `a += param` where the increment is loop-invariant but not a compile-time constant were left as accumulation loops. This patch generalizes the optimization to accept any loop-invariant increment, adds subtraction support, and removes the exact-divisibility requirement. Instead of computing a ratio between strides, the iteration count is computed directly as `(iv - init) / stride_con`. A simple benchmark `for (i=0; i<100000; i++) a += inc`"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 28797,
+      "title": "8373118: Test java/lang/Thread/virtual/Starvation.java timed out",
+      "url": "https://github.com/openjdk/jdk/pull/28797",
+      "author": "DougLea",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2025-12-12T16:44:21Z",
+      "updated_at": "2026-11-29T18:17:39Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/concurrent/ForkJoinPool.java",
+        "src/java.base/share/classes/java/util/concurrent/ForkJoinWorkerThread.java"
+      ],
+      "body_excerpt": "Changes signal filtering to avoid possible starvation <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[ \\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue ### Error &nbsp;⚠️ Pull request body is missing required line: `- [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai).` ### Issu"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 25167,
+      "title": "8344159: Add lint warnings for unnecessary warning suppression",
+      "url": "https://github.com/openjdk/jdk/pull/25167",
+      "author": "archiecobbs",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2025-05-10T20:20:32Z",
+      "updated_at": "2026-11-28T22:30:29Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "build",
+        "serviceability",
+        "hotspot-runtime",
+        "core-libs",
+        "compiler",
+        "kulla",
+        "client"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "核心类库",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "make/GenerateLinkOptData.gmk",
+        "make/JrtfsJar.gmk",
+        "make/modules/java.base/Java.gmk",
+        "make/modules/java.desktop/Java.gmk",
+        "make/modules/java.management/Java.gmk",
+        "make/modules/java.xml.crypto/Java.gmk",
+        "make/modules/java.xml/Java.gmk",
+        "make/modules/jdk.attach/Java.gmk",
+        "make/modules/jdk.incubator.vector/Java.gmk",
+        "make/modules/jdk.internal.le/Java.gmk",
+        "make/modules/jdk.jlink/Java.gmk",
+        "make/modules/jdk.jpackage/Java.gmk",
+        "make/modules/jdk.jshell/Java.gmk",
+        "make/modules/jdk.management.agent/Java.gmk",
+        "make/modules/jdk.management.jfr/Java.gmk",
+        "make/modules/jdk.management/Java.gmk",
+        "make/test/BuildFailureHandler.gmk",
+        "make/test/BuildMicrobenchmark.gmk",
+        "make/test/BuildTestLib.gmk",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/code/Flags.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/code/Lint.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/code/LintMapper.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/Attr.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/Check.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/Modules.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/ThisEscapeAnalyzer.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/WarningAnalyzer.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/file/BaseFileManager.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/parser/JavacParser.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/resources/compiler.properties",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/resources/javac.properties",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/util/Log.java",
+        "src/jdk.compiler/share/classes/module-info.java",
+        "src/jdk.compiler/share/man/javac.md",
+        "src/jdk.internal.md/share/classes/jdk/internal/org/commonmark/internal/HeadingParser.java",
+        "test/langtools/tools/javac/diags/examples/WarnUnnecessaryLintSuppression.java",
+        "test/langtools/tools/javac/lint/SuppressionWarningTest.java",
+        "test/langtools/tools/javac/warnings/DepAnn.java",
+        "test/lib/jdk/test/lib/process/ProcessTools.java"
+      ],
+      "body_excerpt": "This PR adds a new compiler warning for `@SuppressWarnings` annotations that don't actually suppress any warnings. Summary of code changes: * Add new warning and associated lint category `\"suppression\"` * Update `LintMapper` to keep track of which `@SuppressWarnings` suppressions have been validated ¹ * Update `Log.warning()` so it validates any current suppression of the warning's lint category in effect. * Add a new `validate` parameter to `Lint.isEnabled()` and `Lint.isSuppressed()` that specifies whether to also validate any current suppression. * Add `Lint.isActive()` to check whether a c"
+    }
+  ]
+}

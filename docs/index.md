@@ -4,22 +4,24 @@
 
 ## 最新日报
 
-### [2026-11-29](reports/2026/2026-11-29.md)
+### [2026-12-01](reports/2026/2026-12-01.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 18 |
+| 有活动的 PR | 134 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 2 |
-| 活跃贡献者 | 17 |
+| RISC-V 相关 PR | 9 |
+| 活跃贡献者 | 77 |
 
 ## 今日关注
 
-- [#34112](https://github.com/openjdk/jdk/pull/34112) 8398524: Add assert that VM_Version is initialized in various VM_Version public APIs（新建、5 条评论）
-- [#33994](https://github.com/openjdk/jdk/pull/33994) 8397889: Implement a C1 runtime stub for writing to flattened fields（1 条评论）
-- [#34113](https://github.com/openjdk/jdk/pull/34113) 8396190: AOTMappedHeapWriter::filler_array_length fails due to edge case in HeapRootSegment（新建、5 条评论）
-- [#34111](https://github.com/openjdk/jdk/pull/34111) 8397474: C2 corrupts Arrays.copyOf results with compact object headers（新建、5 条评论）
-- [#34085](https://github.com/openjdk/jdk/pull/34085) 8398424: x86: Align vector constant stubs to 64 bytes to avoid cache-line split loads（1 个 Review）
-- [#34077](https://github.com/openjdk/jdk/pull/34077) 8398128: [Leyden] Improve VarHandle support in AOT code（1 个 Review、3 条评论）
+- [#34151](https://github.com/openjdk/jdk/pull/34151) 8398693: RISC-V: Remove redundant trailing fence from C1 atomic operations（新建、2 个 Review、5 条评论）
+- [#34116](https://github.com/openjdk/jdk/pull/34116) 8398528: RISC-V: Optimize conditional moves in C1（有更新）
+- [#34112](https://github.com/openjdk/jdk/pull/34112) 8398524: Add assert that VM_Version is initialized in various VM_Version public APIs（已关闭、2 个 Review、4 条评论）
+- [#34105](https://github.com/openjdk/jdk/pull/34105) 8397820: [Valhalla] C2: Give a more descriptive name to StoreLSpecial and LoadLSpecial（已关闭、4 条评论）
+- [#34079](https://github.com/openjdk/jdk/pull/34079) 8398417: RISC-V: Split and simplify RVV memory copy paths（3 个 Review）
+- [#34075](https://github.com/openjdk/jdk/pull/34075) 8398028: [Valhalla] Support 16-byte flat elements（2 条评论）
+- [#34055](https://github.com/openjdk/jdk/pull/34055) 8398216: [perf] opto compiler should support mask reg limits（1 条评论）
+- [#33833](https://github.com/openjdk/jdk/pull/33833) 8394685: ZGC: Reference.clear may extend the lifetime of the referent（1 个 Review）
 
-[查看完整日报](reports/2026/2026-11-29.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-01.md) · [浏览全部历史](reports/index.md)

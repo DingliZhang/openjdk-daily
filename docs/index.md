@@ -4,24 +4,24 @@
 
 ## 最新日报
 
-### [2026-12-03](reports/2026/2026-12-03.md)
+### [2026-12-04](reports/2026/2026-12-04.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 125 |
+| 有活动的 PR | 187 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 13 |
-| 活跃贡献者 | 77 |
+| RISC-V 相关 PR | 19 |
+| 活跃贡献者 | 112 |
 
 ## 今日关注
 
-- [#34195](https://github.com/openjdk/jdk/pull/34195) 8398966: RISC-V: Add RVV intrinsics for ML-DSA（新建、5 条评论）
-- [#34194](https://github.com/openjdk/jdk/pull/34194) 8398960: RISC-V: Use direct assembler calls for C1 fetch-add and exchange（新建、5 条评论）
-- [#34175](https://github.com/openjdk/jdk/pull/34175) 8398794: RISC-V: Simplify register assertions in C1 LIR_Assembler::atomic_op（已关闭、5 个 Review、4 条评论）
-- [#34116](https://github.com/openjdk/jdk/pull/34116) 8398528: RISC-V: Optimize conditional moves in C1（已关闭、11 个 Review、3 条评论）
-- [#34097](https://github.com/openjdk/jdk/pull/34097) 8353851: [Valhalla] C1: Branches added for check_flat_array are opaque to the register allocator（1 条评论）
-- [#33858](https://github.com/openjdk/jdk/pull/33858) 8397194: Avoid saving and restoring APX EGPRs around C2 calls to x86-64 stubs（2 条评论）
-- [#33833](https://github.com/openjdk/jdk/pull/33833) 8394685: ZGC: Reference.clear may extend the lifetime of the referent（2 条评论）
-- [#33798](https://github.com/openjdk/jdk/pull/33798) 8392453: JVM should be able to display AOT cache configurations（3 个 Review、1 条评论）
+- [#34208](https://github.com/openjdk/jdk/pull/34208) 8365196: [Windows] EPYC 9J14 AVX vector corruption during polling-page safepoint handling（新建、5 条评论）
+- [#34205](https://github.com/openjdk/jdk/pull/34205) 8399061: [Leyden] Update AOT comments and other small changes（新建、2 个 Review、6 条评论）
+- [#34195](https://github.com/openjdk/jdk/pull/34195) 8398966: RISC-V: Add RVV intrinsics for ML-DSA（有更新）
+- [#34194](https://github.com/openjdk/jdk/pull/34194) 8398960: RISC-V: Use direct assembler calls for C1 fetch-add and exchange（已关闭、3 个 Review、3 条评论）
+- [#34097](https://github.com/openjdk/jdk/pull/34097) 8353851: [Valhalla] C1: Branches added for check_flat_array are opaque to the register allocator（5 个 Review）
+- [#34075](https://github.com/openjdk/jdk/pull/34075) 8398028: [Valhalla] Support 16-byte flat elements（有更新）
+- [#33849](https://github.com/openjdk/jdk/pull/33849) 8397183: RISC-V: Synchronize CPU features with finalized flags（1 条评论）
+- [#33833](https://github.com/openjdk/jdk/pull/33833) 8394685: ZGC: Reference.clear may extend the lifetime of the referent（已关闭、1 个 Review、5 条评论）
 
-[查看完整日报](reports/2026/2026-12-03.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-04.md) · [浏览全部历史](reports/index.md)

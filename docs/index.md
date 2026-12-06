@@ -4,24 +4,24 @@
 
 ## 最新日报
 
-### [2026-12-04](reports/2026/2026-12-04.md)
+### [2026-12-05](reports/2026/2026-12-05.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 187 |
+| 有活动的 PR | 60 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 19 |
-| 活跃贡献者 | 112 |
+| RISC-V 相关 PR | 7 |
+| 活跃贡献者 | 45 |
 
 ## 今日关注
 
-- [#34208](https://github.com/openjdk/jdk/pull/34208) 8365196: [Windows] EPYC 9J14 AVX vector corruption during polling-page safepoint handling（新建、5 条评论）
-- [#34205](https://github.com/openjdk/jdk/pull/34205) 8399061: [Leyden] Update AOT comments and other small changes（新建、2 个 Review、6 条评论）
-- [#34195](https://github.com/openjdk/jdk/pull/34195) 8398966: RISC-V: Add RVV intrinsics for ML-DSA（有更新）
-- [#34194](https://github.com/openjdk/jdk/pull/34194) 8398960: RISC-V: Use direct assembler calls for C1 fetch-add and exchange（已关闭、3 个 Review、3 条评论）
-- [#34097](https://github.com/openjdk/jdk/pull/34097) 8353851: [Valhalla] C1: Branches added for check_flat_array are opaque to the register allocator（5 个 Review）
-- [#34075](https://github.com/openjdk/jdk/pull/34075) 8398028: [Valhalla] Support 16-byte flat elements（有更新）
-- [#33849](https://github.com/openjdk/jdk/pull/33849) 8397183: RISC-V: Synchronize CPU features with finalized flags（1 条评论）
-- [#33833](https://github.com/openjdk/jdk/pull/33833) 8394685: ZGC: Reference.clear may extend the lifetime of the referent（已关闭、1 个 Review、5 条评论）
+- [#34237](https://github.com/openjdk/jdk/pull/34237) 8399167: RISC-V: Optimize RVV Base64 encoding（新建、4 条评论）
+- [#34236](https://github.com/openjdk/jdk/pull/34236) 8322177: RISC-V: Preload SHA-2 round constants in vector registers（新建、1 个 Review、5 条评论）
+- [#34235](https://github.com/openjdk/jdk/pull/34235) 8399100: RISC-V: fix typo in ZBarrierSetAssembler::check_oop()（新建、已关闭、1 个 Review、11 条评论）
+- [#34234](https://github.com/openjdk/jdk/pull/34234) 8399158: RISC-V: Add an assertion to the atomic add helpers（新建、5 条评论）
+- [#34227](https://github.com/openjdk/jdk/pull/34227) 8399100: RISC-V: fix typo in ZBarrierSetAssembler::check_oop()（新建、已关闭、3 个 Review、11 条评论）
+- [#34205](https://github.com/openjdk/jdk/pull/34205) 8399061: [Leyden] Update AOT comments and other small changes（已关闭、5 个 Review、5 条评论）
+- [#34097](https://github.com/openjdk/jdk/pull/34097) 8353851: [Valhalla] C1: Branches added for check_flat_array are opaque to the register allocator（1 个 Review）
+- [#34240](https://github.com/openjdk/jdk/pull/34240) 8399133: cleanup setting of Metaspace flags, cleanup gc/metaspace/TestMetaspaceSizeFlags.java and add more test cases（新建、10 条评论）
 
-[查看完整日报](reports/2026/2026-12-04.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-05.md) · [浏览全部历史](reports/index.md)

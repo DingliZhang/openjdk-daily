@@ -4,24 +4,22 @@
 
 ## 最新日报
 
-### [2026-12-05](reports/2026/2026-12-05.md)
+### [2026-12-06](reports/2026/2026-12-06.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 60 |
+| 有活动的 PR | 17 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 7 |
-| 活跃贡献者 | 45 |
+| RISC-V 相关 PR | 3 |
+| 活跃贡献者 | 14 |
 
 ## 今日关注
 
-- [#34237](https://github.com/openjdk/jdk/pull/34237) 8399167: RISC-V: Optimize RVV Base64 encoding（新建、4 条评论）
-- [#34236](https://github.com/openjdk/jdk/pull/34236) 8322177: RISC-V: Preload SHA-2 round constants in vector registers（新建、1 个 Review、5 条评论）
-- [#34235](https://github.com/openjdk/jdk/pull/34235) 8399100: RISC-V: fix typo in ZBarrierSetAssembler::check_oop()（新建、已关闭、1 个 Review、11 条评论）
-- [#34234](https://github.com/openjdk/jdk/pull/34234) 8399158: RISC-V: Add an assertion to the atomic add helpers（新建、5 条评论）
-- [#34227](https://github.com/openjdk/jdk/pull/34227) 8399100: RISC-V: fix typo in ZBarrierSetAssembler::check_oop()（新建、已关闭、3 个 Review、11 条评论）
-- [#34205](https://github.com/openjdk/jdk/pull/34205) 8399061: [Leyden] Update AOT comments and other small changes（已关闭、5 个 Review、5 条评论）
-- [#34097](https://github.com/openjdk/jdk/pull/34097) 8353851: [Valhalla] C1: Branches added for check_flat_array are opaque to the register allocator（1 个 Review）
-- [#34240](https://github.com/openjdk/jdk/pull/34240) 8399133: cleanup setting of Metaspace flags, cleanup gc/metaspace/TestMetaspaceSizeFlags.java and add more test cases（新建、10 条评论）
+- [#34243](https://github.com/openjdk/jdk/pull/34243) 8399205: RISC-V: Optimize CRC32 vector folding and final merge（新建、5 条评论）
+- [#34236](https://github.com/openjdk/jdk/pull/34236) 8322177: RISC-V: Preload SHA-2 round constants in vector registers（3 个 Review、1 条评论）
+- [#33926](https://github.com/openjdk/jdk/pull/33926) 8397467: RISC-V: Reduce mv/add instructions in fast lock/unlock（1 个 Review、1 条评论）
+- [#34242](https://github.com/openjdk/jdk/pull/34242) 8399064: AOTLinkedVarHandles.java test fails with --enable-preview after JDK-8398128（新建、5 条评论）
+- [#34241](https://github.com/openjdk/jdk/pull/34241) 8399155: Improve PNGImageDecoder Performance（新建、6 条评论）
+- [#34240](https://github.com/openjdk/jdk/pull/34240) 8399133: cleanup setting of Metaspace flags, cleanup gc/metaspace/TestMetaspaceSizeFlags.java and add more test cases（有更新）
 
-[查看完整日报](reports/2026/2026-12-05.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-06.md) · [浏览全部历史](reports/index.md)

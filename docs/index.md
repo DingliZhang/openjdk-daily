@@ -4,22 +4,24 @@
 
 ## 最新日报
 
-### [2026-12-06](reports/2026/2026-12-06.md)
+### [2026-12-07](reports/2026/2026-12-07.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 17 |
+| 有活动的 PR | 68 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 3 |
-| 活跃贡献者 | 14 |
+| RISC-V 相关 PR | 8 |
+| 活跃贡献者 | 47 |
 
 ## 今日关注
 
-- [#34243](https://github.com/openjdk/jdk/pull/34243) 8399205: RISC-V: Optimize CRC32 vector folding and final merge（新建、5 条评论）
-- [#34236](https://github.com/openjdk/jdk/pull/34236) 8322177: RISC-V: Preload SHA-2 round constants in vector registers（3 个 Review、1 条评论）
-- [#33926](https://github.com/openjdk/jdk/pull/33926) 8397467: RISC-V: Reduce mv/add instructions in fast lock/unlock（1 个 Review、1 条评论）
-- [#34242](https://github.com/openjdk/jdk/pull/34242) 8399064: AOTLinkedVarHandles.java test fails with --enable-preview after JDK-8398128（新建、5 条评论）
-- [#34241](https://github.com/openjdk/jdk/pull/34241) 8399155: Improve PNGImageDecoder Performance（新建、6 条评论）
-- [#34240](https://github.com/openjdk/jdk/pull/34240) 8399133: cleanup setting of Metaspace flags, cleanup gc/metaspace/TestMetaspaceSizeFlags.java and add more test cases（有更新）
+- [#34257](https://github.com/openjdk/jdk/pull/34257) 8399251: [Valhalla] Implement a fast path for nullable array allocation in C1（新建、4 条评论）
+- [#34252](https://github.com/openjdk/jdk/pull/34252) 8399237: RISC-V: Reduce pointer updates in the BigInteger mulAdd intrinsic（新建、4 条评论）
+- [#34248](https://github.com/openjdk/jdk/pull/34248) 8399235: RISC-V: Remove C2 immediate-operand rules for atomic get-and-add（新建、4 条评论）
+- [#34247](https://github.com/openjdk/jdk/pull/34247) 8399227: RISC-V: Simplify scratch register use in the i2c adapter and call stub（新建、4 条评论）
+- [#34236](https://github.com/openjdk/jdk/pull/34236) 8322177: RISC_V: SHA2, investigate preloading of constants in vector registers for SHA256/SHA512（3 个 Review、1 条评论）
+- [#34234](https://github.com/openjdk/jdk/pull/34234) 8399158: RISC-V: Materialize atomic add constants at the call sites（已关闭、7 个 Review、5 条评论）
+- [#34097](https://github.com/openjdk/jdk/pull/34097) 8353851: [Valhalla] C1: Branches added for check_flat_array are opaque to the register allocator（1 个 Review）
+- [#34018](https://github.com/openjdk/jdk/pull/34018) 8398024: RISC-V: Use agnostic vector policies by default（1 个 Review）
 
-[查看完整日报](reports/2026/2026-12-06.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-07.md) · [浏览全部历史](reports/index.md)

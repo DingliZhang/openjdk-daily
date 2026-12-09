@@ -1,0 +1,4018 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-09T12:00:00.263476+00:00",
+  "pulls": [
+    {
+      "repository": "openjdk/jdk",
+      "number": 34283,
+      "title": "8392518: Add jcmd VM.security_properties command to man page",
+      "url": "https://github.com/openjdk/jdk/pull/34283",
+      "author": "kieran-farrell",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "新建、4 条评论",
+      "created_at": "2026-12-08T15:46:06Z",
+      "updated_at": "2026-12-09T11:39:32Z",
+      "merged_at": null,
+      "closed_at": "2026-12-09T11:39:15Z",
+      "labels": [
+        "integrated",
+        "serviceability",
+        "backport",
+        "clean"
+      ],
+      "modules": [
+        "运行时与诊断"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 4,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/jdk.jcmd/share/man/jcmd.md"
+      ],
+      "body_excerpt": "clean backport --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue ### Issue * [JDK-8392518](https://bugs.openjdk.org/browse/JDK-8392518): Add jcmd VM.security_propertie"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34282,
+      "title": "8398334: JVMTI stack queries allocate about 5 KiB of resource area per frame",
+      "url": "https://github.com/openjdk/jdk/pull/34282",
+      "author": "rkennke",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、4 条评论",
+      "created_at": "2026-12-08T15:23:41Z",
+      "updated_at": "2026-12-08T15:42:05Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "serviceability",
+        "hotspot"
+      ],
+      "modules": [
+        "运行时与诊断"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/prims/jvmtiEnvBase.cpp",
+        "src/hotspot/share/prims/jvmtiEnvBase.hpp"
+      ],
+      "body_excerpt": "JVMTI stack queries currently materialize a javaVFrame for every frame they walk. Each javaVFrame embeds a RegisterMap, which is about 5 KiB on x86-64. Deep walks therefore grow the calling thread’s resource area even when the query only needs a frame count or a method and bytecode location. This matters for allocation profilers that call GetStackTrace from SampledObjectAlloc callbacks on application threads. Changes: Use a stack-allocated vframeStream for GetStackTrace, GetAllStackTraces, GetThreadListStackTraces, GetFrameCount, and GetFrameLocation. The stream decodes method and location as "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34281,
+      "title": "8399323: Enhance javax.tools documentation with a note on Diagnostic lifetime",
+      "url": "https://github.com/openjdk/jdk/pull/34281",
+      "author": "lahodaj",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、4 条评论",
+      "created_at": "2026-12-08T14:47:47Z",
+      "updated_at": "2026-12-08T15:07:08Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "csr",
+        "rfr",
+        "compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "核心类库"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.compiler/share/classes/javax/tools/Diagnostic.java"
+      ],
+      "body_excerpt": "Calling methods on instances of `javax.tools.Diagnostic` when the compiler is already closed may lead to exceptions, and is generally unsupported I believe. This PR is attempting to document that situation. Current CSR Draft is here: https://bugs.openjdk.org/browse/JDK-8399357 (I'll keep the specification there in line with any changes here, as needed.) --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34280,
+      "title": "8392155: [Valhalla] C2: buffer allocation elimination may lead to unsafe initialization",
+      "url": "https://github.com/openjdk/jdk/pull/34280",
+      "author": "dlunde",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、1 个 Review、6 条评论",
+      "created_at": "2026-12-08T14:30:46Z",
+      "updated_at": "2026-12-08T15:39:06Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "hotspot-compiler",
+        "backport",
+        "clean"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 6,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/opto/callnode.cpp",
+        "src/hotspot/share/opto/callnode.hpp",
+        "src/hotspot/share/opto/escape.cpp",
+        "src/hotspot/share/opto/escape.hpp",
+        "src/hotspot/share/opto/idealGraphPrinter.cpp",
+        "src/hotspot/share/opto/loopnode.cpp",
+        "src/hotspot/share/opto/macro.cpp",
+        "src/hotspot/share/opto/valuetypenode.cpp",
+        "test/hotspot/jtreg/compiler/valhalla/valuetypes/TestValueBufferEscapeState.java"
+      ],
+      "body_excerpt": "Hi all, This pull request contains a backport of commit [8ce8a166](https://github.com/openjdk/jdk/commit/8ce8a16665c1b0081ab6a97ae89a76895001ae2a) from the [openjdk/jdk](https://git.openjdk.org/jdk) repository. The commit being backported was authored by Daniel Lundén on 8 Dec 2026 and was reviewed by Tobias Hartmann and Dean Long. Thanks! --------- - [X] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress -"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34279,
+      "title": "8399047: TestUpgradeToFullGC fails on ppc64",
+      "url": "https://github.com/openjdk/jdk/pull/34279",
+      "author": "TheRealMDoerr",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-08T14:30:17Z",
+      "updated_at": "2026-12-09T10:52:59Z",
+      "merged_at": null,
+      "closed_at": "2026-12-09T10:52:42Z",
+      "labels": [
+        "integrated",
+        "hotspot-gc",
+        "backport",
+        "clean"
+      ],
+      "modules": [
+        "测试"
+      ],
+      "architectures": [
+        "PPC"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "test/hotspot/jtreg/gc/serial/TestUpgradeToFullGC.java"
+      ],
+      "body_excerpt": "Hi all, This pull request contains a backport of commit [1d90b8d9](https://github.com/openjdk/jdk/commit/1d90b8d91839948449c5671599d7f4b56770c375) from the [openjdk/jdk](https://git.openjdk.org/jdk) repository. The commit being backported was authored by Martin Doerr on 8 Dec 2026 and was reviewed by Matthias Baesken and Albert Mingkun Yang. Thanks! --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34278,
+      "title": "8399321: Avoid leak in pkcs11 code",
+      "url": "https://github.com/openjdk/jdk/pull/34278",
+      "author": "MBaesken",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、4 个 Review、4 条评论",
+      "created_at": "2026-12-08T13:49:01Z",
+      "updated_at": "2026-12-08T14:57:26Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "security"
+      ],
+      "modules": [
+        "其他"
+      ],
+      "architectures": [
+        "Windows"
+      ],
+      "comments_today": 4,
+      "reviews_today": 4,
+      "changed_files": [
+        "src/jdk.crypto.cryptoki/unix/native/libj2pkcs11/p11_md.c",
+        "src/jdk.crypto.cryptoki/windows/native/libj2pkcs11/p11_md.c"
+      ],
+      "body_excerpt": "Seems there is a little leak in p11_md.c, in some special cases. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[ \\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue ### Issue * [JDK-8399321](https://bugs.openjdk.org/b"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34277,
+      "title": "8398671: AArch64: PopCountL performs insert instead of move",
+      "url": "https://github.com/openjdk/jdk/pull/34277",
+      "author": "stooart-mon",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、1 个 Review、9 条评论",
+      "created_at": "2026-12-08T13:46:13Z",
+      "updated_at": "2026-12-08T17:42:43Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "AArch64"
+      ],
+      "comments_today": 9,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64.ad"
+      ],
+      "body_excerpt": "Daniel Lemire has identified a performance bottleneck with the popcount intrinsic on AArch64: https://lemire.me/blog/2026/11/23/seeing-the-machine-code-of-your-java-program/ This uses SIMD instructions to perform a scalar population count. However, when moving from GPRs to SIMD registers, it performs an insert instead of a move. An insert preserves the top 64-bit lane of the 128-bit vector, which forms a dependency on previous iterations of a loop using the same register, if the code has this pattern. The solution is quite simply to have an fmov instead, which will zero out the top lane, remov"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34276,
+      "title": "8399286: javac reports a preview warning only for the qualified enum switch label",
+      "url": "https://github.com/openjdk/jdk/pull/34276",
+      "author": "biboudis",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、4 条评论",
+      "created_at": "2026-12-08T13:22:49Z",
+      "updated_at": "2026-12-08T13:39:40Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/Attr.java",
+        "test/langtools/tools/javac/preview/PreviewLint.java"
+      ],
+      "body_excerpt": "`javac` skipped preview API checks when resolving _unqualified_ enum constants in switch labels, so `case VALUE` missed the warning emitted for `case Modifier.VALUE`. I introduce a `Check.checkPreview` after resolving the unqualified constant. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[ \\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://ope"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34275,
+      "title": "8337514: JFR crash:  assert(((((JfrTraceIdBits::load(value)) & ((JfrTraceIdEpoch::this_epoch_bit()) << 8)) != 0))) failed: invariant",
+      "url": "https://github.com/openjdk/jdk/pull/34275",
+      "author": "mgronlun",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、7 条评论",
+      "created_at": "2026-12-08T12:10:04Z",
+      "updated_at": "2026-12-09T11:38:59Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot",
+        "hotspot-jfr"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 7,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/jfr/recorder/checkpoint/types/jfrTypeSet.cpp",
+        "src/hotspot/share/prims/whitebox.cpp",
+        "test/jdk/jdk/jfr/jvm/TestClassUnloadTraceId.java",
+        "test/jdk/jdk/jfr/jvm/TestMethodUnloadTraceId.java",
+        "test/lib/jdk/test/whitebox/WhiteBox.java"
+      ],
+      "body_excerpt": "Greetings, [JDK-8337514](https://bugs.openjdk.org/browse/JDK-8337514) fails when the class unloading writer clears the current epoch's cleared bit on an artifact that survives unloading. When JFR serializes an unloading class, it checks its dependencies (e.g., the Klass* of its defining loader). The set_serialized() guard uses current_epoch() and is true both at a flushpoint and during class unloading. If class unloading interleaves after the epoch shift but before the JFR Recorder Thread has written out the type set, then ClearArtifact may find its current epoch cleared bit at 0 rather than 1"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34274,
+      "title": "8399329: Shenandoah: Concurrent evacuation may read a torn mark word",
+      "url": "https://github.com/openjdk/jdk/pull/34274",
+      "author": "lgxbslgx",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、1 个 Review、5 条评论",
+      "created_at": "2026-12-08T11:39:33Z",
+      "updated_at": "2026-12-09T02:26:30Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "GC"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 5,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.cpp"
+      ],
+      "body_excerpt": "Hi all, During concurrent evacuation, `ShenandoahHeap::try_evacuate_object` and `ShenandoahGenerationalHeap::try_evacuate_object` use `Copy::aligned_disjoint_words`, which does not guarantee atomicity for each HeapWord. If another thread installs a forwarding pointer during the copy, the copied mark word may be torn. As a result, `is_forwarded(copy_val)` may incorrectly report that the copy is unforwarded, causing `relativize_stack_chunk` to decode an invalid narrow klass when compact object headers are enabled. This patch uses the source object's mark word after copying. If the source is unfo"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34273,
+      "title": "8399326: RISC-V: Speed up encode_iso_array_v with paired blocks",
+      "url": "https://github.com/openjdk/jdk/pull/34273",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-08T11:24:12Z",
+      "updated_at": "2026-12-08T11:38:40Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V",
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/c2_MacroAssembler_riscv.cpp",
+        "src/hotspot/cpu/riscv/c2_MacroAssembler_riscv.hpp",
+        "src/hotspot/cpu/riscv/riscv_v.ad"
+      ],
+      "body_excerpt": "The RISC-V RVV implementation of `encode_iso_array_v` currently processes one VLMAX-sized block at a time. Each block repeats the vector type setup and failure-mask probe, and the successful path still carries masked narrowing and store operations. This change: - processes two VLMAX-sized blocks in one main-loop iteration; - performs one e16-to-e8 vector type round trip for the pair; - merges the two per-block failure masks and uses one `vfirst` probe; - keeps the successful path on unmasked narrowing and stores; - keeps prefix-mask generation and masked stores on the failure paths; - preserve"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34272,
+      "title": "8387669: Early exit condition in CheckFontSmoothingSettings() is wrong",
+      "url": "https://github.com/openjdk/jdk/pull/34272",
+      "author": "MBaesken",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "新建、2 个 Review、5 条评论",
+      "created_at": "2026-12-08T09:03:11Z",
+      "updated_at": "2026-12-09T08:30:38Z",
+      "merged_at": null,
+      "closed_at": "2026-12-09T08:30:29Z",
+      "labels": [
+        "integrated",
+        "client"
+      ],
+      "modules": [
+        "核心类库"
+      ],
+      "architectures": [
+        "Windows"
+      ],
+      "comments_today": 5,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/java.desktop/windows/native/libawt/windows/awt_DesktopProperties.cpp"
+      ],
+      "body_excerpt": "The condition for early exit in CheckFontSmoothingSettings() in awt_DesktopProperties.cpp [1][2] ``` if (!settingsChanged && fontSmoothing == FONTSMOOTHING_OFF) { /* no need to check the other settings in this case. */ return; } if (!settingsChanged && fontSmoothingType == FONTSMOOTHING_STANDARD) { /* No need to check any LCD specific settings */ return; ``` is wrong. The conditions should be joined with `||` . That is * if settings aren't changed (!settingsChanged) OR font smoothing is OFF (FONTSMOOTHING_OFF), because no other parameters are used; * if settings aren't changed (!settingsChange"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34271,
+      "title": "8399311: RISC-V: Fix incorrect vector length selection in the array hashCode intrinsic",
+      "url": "https://github.com/openjdk/jdk/pull/34271",
+      "author": "jiapiat232",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、6 条评论",
+      "created_at": "2026-12-08T08:32:44Z",
+      "updated_at": "2026-12-08T08:42:37Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "oca-verify",
+        "oca",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V",
+        "x86"
+      ],
+      "comments_today": 6,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/c2_MacroAssembler_riscv.cpp"
+      ],
+      "body_excerpt": "The hashCode intrinsic assumes a full VLMAX block, but the [RVV specification](https://docs.riscv.org/reference/isa/v20260120/unpriv/v-st-ext.html#constraints-on-setting-vl) allows a smaller vl when VLMAX < AVL < 2*VLMAX. Using cnt as AVL can therefore mismatch the precomputed coefficients and produce incorrect hashes. Replacing it with zr, with rd != x0, guarantees vl=VLMAX. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit m"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34270,
+      "title": "8399305: Loop with single critical downcall hangs the JVM",
+      "url": "https://github.com/openjdk/jdk/pull/34270",
+      "author": "liach",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-08T06:39:18Z",
+      "updated_at": "2026-12-09T11:50:17Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/callnode.hpp",
+        "src/hotspot/share/opto/loopnode.cpp",
+        "src/hotspot/share/opto/matcher.cpp",
+        "test/hotspot/jtreg/compiler/loopopts/TestCriticalDowncallLoopSafepoint.java",
+        "test/hotspot/jtreg/compiler/loopopts/libCriticalDowncallLoopSafepoint.c"
+      ],
+      "body_excerpt": "This bug causes the whole JVM to stall when a Java loop is calling a native kernel using the critical option. A call through `MethodHandle::linkToNative` ends in a downcall stub. For a critical function, the stub makes no thread state transition and polls for no safepoint, so the call guarantees none. Loops around such a call lost their poll and could hang the VM at the next safepoint, or hold it until a counted loop ended. - `CallStaticJavaNode::guaranteed_safepoint()` is false for a native downcall, so `check_safepts`, `allpaths_check_safepts` and `SafePointNode::Ideal` keep the loop's safep"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34269,
+      "title": "8399110: AOT cache creation fails if additional Species classes are generated",
+      "url": "https://github.com/openjdk/jdk/pull/34269",
+      "author": "iklam",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-08T05:13:38Z",
+      "updated_at": "2026-12-09T07:07:00Z",
+      "merged_at": null,
+      "closed_at": "2026-12-09T07:06:50Z",
+      "labels": [
+        "integrated",
+        "hotspot-runtime",
+        "backport",
+        "clean"
+      ],
+      "modules": [
+        "运行时与诊断"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/cds/aotClassLocation.cpp",
+        "src/hotspot/share/cds/aotSystemDictionary.cpp"
+      ],
+      "body_excerpt": "Hi all, This pull request contains a backport of commit [22441092](https://github.com/openjdk/jdk/commit/2244109236b6ca68353c7006604708bcc60b35fa) from the [openjdk/jdk](https://git.openjdk.org/jdk) repository. The commit being backported was authored by Ioi Lam on 6 Dec 2026 and was reviewed by Vladimir Kozlov and Igor Veresov. Thanks! --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\["
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34268,
+      "title": "8398809: ClassLoader.registerAsParallelCapable() fails when AOT cache is in use",
+      "url": "https://github.com/openjdk/jdk/pull/34268",
+      "author": "iklam",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "新建、1 个 Review、5 条评论",
+      "created_at": "2026-12-08T05:13:11Z",
+      "updated_at": "2026-12-09T07:07:53Z",
+      "merged_at": null,
+      "closed_at": "2026-12-09T07:07:44Z",
+      "labels": [
+        "integrated",
+        "hotspot-runtime",
+        "core-libs",
+        "security",
+        "backport",
+        "clean"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "PPC"
+      ],
+      "comments_today": 5,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/java.base/share/classes/java/security/SecureClassLoader.java",
+        "src/java.base/share/classes/jdk/internal/loader/BuiltinClassLoader.java",
+        "src/java.base/share/classes/jdk/internal/loader/ClassLoaders.java",
+        "test/hotspot/jtreg/runtime/cds/appcds/aotCache/EarlyClassInit.java",
+        "test/hotspot/jtreg/runtime/cds/appcds/aotCache/aotClassLinking/ParallelCapableLoaders.java"
+      ],
+      "body_excerpt": "Hi all, This pull request contains a backport of commit [ea969d49](https://github.com/openjdk/jdk/commit/ea969d49680eafe8f36edef9cf35096c9e5c8078) from the [openjdk/jdk](https://git.openjdk.org/jdk) repository. The commit being backported was authored by Ioi Lam on 7 Dec 2026 and was reviewed by Igor Veresov, Alan Bateman and Vladimir Kozlov. Thanks! --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ###"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34267,
+      "title": "8399302: RISC-V: Share one macro for atomic add and swap wrappers",
+      "url": "https://github.com/openjdk/jdk/pull/34267",
+      "author": "albertnetymk",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "新建、8 个 Review、5 条评论",
+      "created_at": "2026-12-08T04:17:26Z",
+      "updated_at": "2026-12-09T01:27:52Z",
+      "merged_at": null,
+      "closed_at": "2026-12-09T01:26:31Z",
+      "labels": [
+        "integrated",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "构建与工具链"
+      ],
+      "architectures": [
+        "RISC-V",
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 8,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/macroAssembler_riscv.cpp"
+      ],
+      "body_excerpt": "Use `ATOMIC_AMO` to define atomic add/xchg, since both use the identical impl. Test: build --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[x\\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer), 1 [Author](https://openjd"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34266,
+      "title": "8393732: Shenandoah: Flatten accesses to regions",
+      "url": "https://github.com/openjdk/jdk/pull/34266",
+      "author": "rgithubli",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、1 个 Review、5 条评论",
+      "created_at": "2026-12-08T01:17:43Z",
+      "updated_at": "2026-12-08T19:17:18Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "C2 编译器",
+        "GC",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.inline.hpp"
+      ],
+      "body_excerpt": "Pretty straightforward: flatten the access to regions, reduce pointer indirection by calculating the region addresses, since all the regions are allocated in a contiguous block. Local micro perf testing ([code](https://gist.githubusercontent.com/rgithubli/09bf125ee79d4c2b6d3d848919202dde/raw/502ef149e76626637c64a9272c0a3df11eedc113/gistfile1.txt)) showed improvements - it loops all the regions and accesses `ShenandoahHeapRegion` fields. - Dependent: CPU cannot look ahead in a loop - it uses the results of ShenandoahHeapRegion field value in the loop in calculation - Sequential: CPU can look ah"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34265,
+      "title": "8396931: Outdated comment in C1_MacroAssembler::scalarized_entry after JDK-8389734",
+      "url": "https://github.com/openjdk/jdk/pull/34265",
+      "author": "johnchinjew",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、6 条评论",
+      "created_at": "2026-12-08T00:28:55Z",
+      "updated_at": "2026-12-08T23:43:34Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "oca-verify",
+        "oca",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86",
+        "s390"
+      ],
+      "comments_today": 6,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/c1_MacroAssembler_aarch64.cpp",
+        "src/hotspot/cpu/s390/c1_MacroAssembler_s390.cpp",
+        "src/hotspot/cpu/x86/c1_MacroAssembler_x86.cpp"
+      ],
+      "body_excerpt": "[JDK-8389734](https://bugs.openjdk.org/browse/JDK-8389734) removed C1 stack repair (i.e. `_c1_needs_stack_repair`) which means that `C1_MacroAssembler::scalarized_entry` no longer extends the stack for buffered arguments. The comments claiming that the verified_value_entry has \"a different real_frame_size\" are no longer true and should be removed. This PR removes the outdated comment for AArch64, x86, and s390. The other architectures have `C1_MacroAssembler::scalarized_entry` as `Unimplemented()` and thus do not contain the outdated comment. --------- - [x] I confirm that I make this contribu"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34264,
+      "title": "8399275: Additional zip entry validation for bootstrap class loading",
+      "url": "https://github.com/openjdk/jdk/pull/34264",
+      "author": "naotoj",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、8 条评论",
+      "created_at": "2026-12-07T23:48:47Z",
+      "updated_at": "2026-12-08T20:48:27Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime",
+        "core-libs"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 8,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/native/libzip/zip_util.c",
+        "test/hotspot/jtreg/runtime/LoadClass/InvalidZip64ClassLoadingTest.java"
+      ],
+      "body_excerpt": "Adding additional size validation checks for ZIP64 entries to ensure that invalid sized entries are ignored during bootstrap class loading. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://openjd"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34263,
+      "title": "8397700: Assertion failure when compiling a VM-generated conflicted method before the interface is initialized",
+      "url": "https://github.com/openjdk/jdk/pull/34263",
+      "author": "shivshah-oracle",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、2 个 Review、6 条评论",
+      "created_at": "2026-12-07T23:46:29Z",
+      "updated_at": "2026-12-09T04:11:25Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 6,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/compiler/compilationPolicy.cpp",
+        "test/hotspot/jtreg/compiler/runtime/TestMethodsOfUninitializedInterface.java"
+      ],
+      "body_excerpt": "A non-static method of an interface can run before the interface is initialized. A superclass static initializer can call a default method on an instance of a subclass, the interface is initialized after the superclass. A method the VM adds for conflicting defaults is another case, nothing initializes that interface. When such a method gets hot the tiered policy asks for a compile and the broker asserts `method holder must be initialized`. `CompilationPolicy::compile` now returns when the holder is not initialized, like `compile_if_required` and `maybe_compile_early`. These methods stay in the"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34262,
+      "title": "8398313: DOM XInclude moves text outside the root after including an element with an unexpanded entity reference",
+      "url": "https://github.com/openjdk/jdk/pull/34262",
+      "author": "JoeWang-Java",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、4 条评论",
+      "created_at": "2026-12-07T22:03:37Z",
+      "updated_at": "2026-12-07T22:28:25Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.xml/share/classes/com/sun/org/apache/xerces/internal/impl/XMLDocumentFragmentScannerImpl.java",
+        "test/jaxp/javax/xml/jaxp/unittest/parsers/xinclude/XInclude1.xml",
+        "test/jaxp/javax/xml/jaxp/unittest/parsers/xinclude/XInclude2.xml",
+        "test/jaxp/javax/xml/jaxp/unittest/parsers/xinclude/XIncludeTest.java"
+      ],
+      "body_excerpt": "This patch registers CREATE_ENTITY_REF_NODES as a recognized scanner feature so the XInclude parser honors the main parser’s entity reference expansion setting (setExpandEntityReferences). --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[ \\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not cont"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34261,
+      "title": "8397691: Cleanup com/sun/jdi/valhalla/FieldWatchpointsTest.java",
+      "url": "https://github.com/openjdk/jdk/pull/34261",
+      "author": "plummercj",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、2 个 Review、4 条评论",
+      "created_at": "2026-12-07T21:10:21Z",
+      "updated_at": "2026-12-08T06:32:08Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "serviceability"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 4,
+      "reviews_today": 2,
+      "changed_files": [
+        "test/jdk/com/sun/jdi/valhalla/FieldWatchpointsTest.java"
+      ],
+      "body_excerpt": "Get rid of of unused code. Tested with tier1, tier2 svc, and tier6 (valhalla) svc. tier6 was the only tier that triggered running the test. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34260,
+      "title": "8392518: Add jcmd VM.security_properties command to man page",
+      "url": "https://github.com/openjdk/jdk/pull/34260",
+      "author": "kieran-farrell",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "新建、已关闭、2 个 Review、17 条评论",
+      "created_at": "2026-12-07T17:37:36Z",
+      "updated_at": "2026-12-08T12:35:56Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T11:47:03Z",
+      "labels": [
+        "integrated",
+        "serviceability"
+      ],
+      "modules": [
+        "运行时与诊断"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 17,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/jdk.jcmd/share/man/jcmd.md"
+      ],
+      "body_excerpt": "update the man page with the new jcmd VM.security_properties command --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue ### Issue * [JDK-8392518](https://bugs.openjdk.o"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34259,
+      "title": "8387716: Unify naming of load_narrow_klass on all architectures",
+      "url": "https://github.com/openjdk/jdk/pull/34259",
+      "author": "fthevenet",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-07T17:36:28Z",
+      "updated_at": "2026-12-07T18:52:54Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86",
+        "PPC",
+        "s390"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/ppc/macroAssembler_ppc.cpp",
+        "src/hotspot/cpu/ppc/macroAssembler_ppc.hpp",
+        "src/hotspot/cpu/s390/macroAssembler_s390.cpp",
+        "src/hotspot/cpu/s390/macroAssembler_s390.hpp",
+        "src/hotspot/cpu/s390/s390.ad"
+      ],
+      "body_excerpt": "[JDK-8387660](https://bugs.openjdk.org/browse/JDK-8387660) introduced a new `MacroAssembler::load_narrow_klass()` alongside the existing `MacroAssembler::load_narrow_klass_compact()`, which allows for loading a narrow klass without attempting to decode it first, on the three following architectures: `riscv`, `aarch64` and `x64`. At the moment, there exists a function on `s390x` with the same name but which does something different (e.g. it loads a 32-bit narrowKlass immediate into a register from a `Klass*` constant), while on `ppc`, there is a function which does the same thing but is called "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34258,
+      "title": "8398645: HttpClient fails with IOOB when HPack internal dynamic table is resized to its current size",
+      "url": "https://github.com/openjdk/jdk/pull/34258",
+      "author": "dfuch",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、4 条评论",
+      "created_at": "2026-12-07T16:37:46Z",
+      "updated_at": "2026-12-07T16:54:18Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "net"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.net.http/share/classes/jdk/internal/net/http/hpack/SimpleHeaderTable.java",
+        "test/jdk/java/net/httpclient/http2/java.net.http/jdk/internal/net/http/hpack/CircularBufferTest.java"
+      ],
+      "body_excerpt": "The internal HPack CircularBuffer has a bug that causes the HttpClient to fail and close the connection if a dynamic table update causes its internal circular buffer to be resized to its current size. The next header added to the table will cause the request to fail and the connection to get closed. The issue is that `resize` sets the `head` pointer to `size` assuming the new capacity is always greater than the current size, when it might not (it could be equal to size). The hpack `CircularBufferTest` is updated to trigger the error. It now fails without the fix and passes with it. --------- -"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34257,
+      "title": "8399251: [Valhalla] Implement a fast path for nullable array allocation in C1",
+      "url": "https://github.com/openjdk/jdk/pull/34257",
+      "author": "fparain",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-12-07T15:01:45Z",
+      "updated_at": "2026-12-09T09:16:06Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "hotspot",
+        "core-libs"
+      ],
+      "modules": [
+        "C2 编译器",
+        "C1 编译器",
+        "运行时与诊断",
+        "核心类库",
+        "构建与工具链",
+        "测试",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86",
+        "PPC",
+        "s390"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/c1_CodeStubs_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/c1_LIRAssembler_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/c1_LIRGenerator_aarch64.cpp",
+        "src/hotspot/cpu/arm/c1_CodeStubs_arm.cpp",
+        "src/hotspot/cpu/ppc/c1_CodeStubs_ppc.cpp",
+        "src/hotspot/cpu/ppc/c1_LIRGenerator_ppc.cpp",
+        "src/hotspot/cpu/riscv/c1_CodeStubs_riscv.cpp",
+        "src/hotspot/cpu/riscv/c1_LIRGenerator_riscv.cpp",
+        "src/hotspot/cpu/s390/c1_CodeStubs_s390.cpp",
+        "src/hotspot/cpu/s390/c1_LIRAssembler_s390.cpp",
+        "src/hotspot/cpu/s390/c1_LIRGenerator_s390.cpp",
+        "src/hotspot/cpu/x86/c1_CodeStubs_x86.cpp",
+        "src/hotspot/cpu/x86/c1_LIRAssembler_x86.cpp",
+        "src/hotspot/cpu/x86/c1_LIRGenerator_x86.cpp",
+        "src/hotspot/share/c1/c1_CodeStubs.hpp",
+        "src/hotspot/share/c1/c1_Compiler.cpp",
+        "src/hotspot/share/c1/c1_GraphBuilder.cpp",
+        "src/hotspot/share/c1/c1_GraphBuilder.hpp",
+        "src/hotspot/share/c1/c1_Instruction.cpp",
+        "src/hotspot/share/c1/c1_Instruction.hpp",
+        "src/hotspot/share/c1/c1_LIR.cpp",
+        "src/hotspot/share/c1/c1_LIR.hpp",
+        "src/hotspot/share/c1/c1_Runtime1.cpp",
+        "src/hotspot/share/ci/ciArrayKlass.cpp",
+        "src/hotspot/share/ci/ciArrayKlass.hpp",
+        "src/hotspot/share/classfile/vmIntrinsics.cpp",
+        "src/hotspot/share/classfile/vmIntrinsics.hpp",
+        "src/hotspot/share/opto/library_call.cpp",
+        "src/java.base/share/classes/jdk/internal/value/ValueClass.java",
+        "test/hotspot/jtreg/compiler/valhalla/valuetypes/TestC1ArrayCreation.java"
+      ],
+      "body_excerpt": "This patch introduces a number of changes to the way C1 is creating arrays, especially flat arrays for JEP 401: - implementation of the `anewarray` bytecode has been stripped from the support for null-restricted arrays, it was a relic from a previous model and it is not possible anymore with the JEP 401 model - implementation of the `anewarray` bytecode now supports the creation of flat arrays without going through the slow path - arrays factory methods from the `jdk.internal.value.ValueClass` class creating nullable arrays now have C1 intrinsics, and those intrinsics share the low level arrat"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34256,
+      "title": "8399078: TestSharedCloseDeopts.java fails with -XX:+DeoptimizeALot",
+      "url": "https://github.com/openjdk/jdk/pull/34256",
+      "author": "JornVernee",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 条评论",
+      "created_at": "2026-12-07T15:00:23Z",
+      "updated_at": "2026-12-08T10:29:43Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T10:29:28Z",
+      "labels": [
+        "integrated",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "test/jdk/java/foreign/TestSharedCloseDeopts.java"
+      ],
+      "body_excerpt": "This test checks for a specific sequence of deoptimizations, so it can not be run with `-XX:+DeoptimizeALot`. Disable the test when that flag is enabled. --------- - [X] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] C"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34255,
+      "title": "8399214: HexDumpEncoder cannot display some printable chars",
+      "url": "https://github.com/openjdk/jdk/pull/34255",
+      "author": "wangweij",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 条评论",
+      "created_at": "2026-12-07T14:22:43Z",
+      "updated_at": "2026-12-07T18:04:08Z",
+      "merged_at": null,
+      "closed_at": "2026-12-07T18:03:48Z",
+      "labels": [
+        "integrated",
+        "security"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/sun/security/util/HexDumpEncoder.java",
+        "test/jdk/sun/security/util/AllHexChars.java"
+      ],
+      "body_excerpt": "Display `{|}~` in `HexDumpEncoder`. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue ### Issue * [JDK-8399214](https://bugs.openjdk.org/browse/JDK-8399214): HexDumpEn"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34254,
+      "title": "8399246: More SecureRandom benchmarking",
+      "url": "https://github.com/openjdk/jdk/pull/34254",
+      "author": "wangweij",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、1 个 Review、3 条评论",
+      "created_at": "2026-12-07T14:19:15Z",
+      "updated_at": "2026-12-07T18:04:55Z",
+      "merged_at": null,
+      "closed_at": "2026-12-07T18:04:40Z",
+      "labels": [
+        "integrated",
+        "security"
+      ],
+      "modules": [
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 3,
+      "reviews_today": 1,
+      "changed_files": [
+        "test/micro/org/openjdk/bench/java/security/SecureRandomBench.java"
+      ],
+      "body_excerpt": "A `SecureRandom` is not seeded until the first `nextAbc` method is called. Also, need dedicated methods for DRBG to measure its performance. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34252,
+      "title": "8399237: RISC-V: Reduce pointer updates in the BigInteger mulAdd intrinsic",
+      "url": "https://github.com/openjdk/jdk/pull/34252",
+      "author": "PeterPtroc",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review、4 条评论",
+      "created_at": "2026-12-07T13:31:06Z",
+      "updated_at": "2026-12-08T03:14:09Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "sponsor",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V",
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/macroAssembler_riscv.cpp"
+      ],
+      "body_excerpt": "Hi, please consider this small RISC-V optimization: use fixed offsets for loads and stores in the eight-way unrolled loop of BigInteger.mulAdd, and update both array pointers once per block. This saves 14 instructions per eight elements. Testing TestMulAdd and TestMulAddSignExtension passed on Lanxin500 (release/fastdebug, ±UseZba). Benchmark on Lanxin500: I generated the chart with https://zifeihan.github.io/seeperf <img width=\"711\" height=\"468\" alt=\"image\" src=\"https://github.com/user-attachments/assets/cfef6a67-a2e1-431e-bde5-4c5a01864ac7\" /> <img width=\"1317\" height=\"235\" alt=\"image\" src=\""
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34251,
+      "title": "8399236: RISC-V: Optimize DESede fused cipher rounds",
+      "url": "https://github.com/openjdk/jdk/pull/34251",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-12-07T13:00:22Z",
+      "updated_at": "2026-12-08T11:34:10Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "security"
+      ],
+      "modules": [
+        "核心类库"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/com/sun/crypto/provider/DESCrypt.java",
+        "src/java.base/share/classes/com/sun/crypto/provider/DESedeCrypt.java"
+      ],
+      "body_excerpt": "## Summary The DESede implementation currently processes the EDE/DED stages through intermediate byte arrays and repeats permutation work between stages. Round-key handling also performs repeated per-round packing and extraction. This change fuses the three DES stages in the cipher core and reduces the per-round key handling overhead. ## Implementation - Keep intermediate values in the permutation domain across the EDE/DED stages. - Remove intermediate byte arrays between DES stages. - Remove redundant IP/FP permutation work between stages. - Pack the eight 6-bit round subkeys into two integer"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34250,
+      "title": "8338697: Data race on java.util.Formatter.DFS",
+      "url": "https://github.com/openjdk/jdk/pull/34250",
+      "author": "olivergillespie",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "3 个 Review、2 条评论",
+      "created_at": "2026-12-07T12:56:50Z",
+      "updated_at": "2026-12-08T20:29:59Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T20:29:27Z",
+      "labels": [
+        "integrated",
+        "core-libs",
+        "i18n"
+      ],
+      "modules": [
+        "核心类库"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 2,
+      "reviews_today": 3,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/Formatter.java"
+      ],
+      "body_excerpt": "Fix unsafe publication of java.util.Formatter.DFS. Re performance concerns: 1. Correctness trumps performance, so we should fix it either way. 2. We shouldn't expect much overhead. Writes to this variable mean someone is missing the cache, which is a much bigger penalty. If no writes, then volatile reads have [relatively low overhead](https://brooker.co.za/blog/2012/09/10/volatile.html). Some basic benchmarking on an x86 host (existing StringFormat benchmarks, run with 16 threads, plus an additional one which uses 3 different locales - heavy writes on DFS) didn't show any significant overhead "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34249,
+      "title": "8348828: Windows dll loading now resolves symlinks",
+      "url": "https://github.com/openjdk/jdk/pull/34249",
+      "author": "tobias-engflow",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-07T12:53:52Z",
+      "updated_at": "2026-12-07T20:50:27Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "oca",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "macOS",
+        "Windows"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/aix/classes/jdk/internal/loader/ClassLoaderHelper.java",
+        "src/java.base/macosx/classes/jdk/internal/loader/ClassLoaderHelper.java",
+        "src/java.base/share/classes/jdk/internal/loader/NativeLibraries.java",
+        "src/java.base/unix/classes/jdk/internal/loader/ClassLoaderHelper.java",
+        "src/java.base/windows/classes/jdk/internal/loader/ClassLoaderHelper.java",
+        "src/java.base/windows/native/libjava/WinNTFileSystem_md.c",
+        "src/java.base/windows/native/libjava/canonicalize_md.c",
+        "test/jdk/java/lang/ClassLoader/loadLibrarySymlinks/LoadLibrarySymlinksTest.java",
+        "test/jdk/java/lang/ClassLoader/loadLibrarySymlinks/libLoadLibrarySymlinks.c"
+      ],
+      "body_excerpt": "For native libraries on Windows, distinguish between the canonical path and the path passed to the platform's native library loader. This fixes an issue related to win32 LoadLibrary appending \".DLL\" to extensionless paths _after_ they had undergone symlink resolution in the JDK, rather than before. This change changes behavior **on Windows only**. The `name` of a native library, as computed in `NativeLibraries.loadLibrary()`, is used for two purposes: - (a) as the identity of the library, e.g. to avoid duplicate loading. - (b) as the path to pass to the platform's native library loader Speakin"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34248,
+      "title": "8399235: RISC-V: Remove C2 immediate-operand rules for atomic get-and-add",
+      "url": "https://github.com/openjdk/jdk/pull/34248",
+      "author": "DingliZhang",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "3 个 Review、1 条评论",
+      "created_at": "2026-12-07T12:30:06Z",
+      "updated_at": "2026-12-09T01:33:26Z",
+      "merged_at": null,
+      "closed_at": "2026-12-09T01:32:59Z",
+      "labels": [
+        "integrated",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64"
+      ],
+      "comments_today": 1,
+      "reviews_today": 3,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/riscv.ad"
+      ],
+      "body_excerpt": "Hi, please consider. RISC-V C2 has four match rules for `GetAndAddI` and `GetAndAddL` with signed 12-bit constant increments. Neither `amoadd.w` nor `amoadd.d` has an immediate form, so each rule loads the constant separately. AArch64 has a reason to keep its immediate rules: the add or subtract in its non-LSE retry loop can use the immediate directly. Remove the four RISC-V rules and use the existing register-operand rules for both used and unused results. With this change, C2 emits one `li` to load `1` for both `amoadd.d.aqrl` instructions, saving one `li` per call. ### Testing - [x] hs tier"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34247,
+      "title": "8399227: RISC-V: Simplify scratch register use in the i2c adapter and call stub",
+      "url": "https://github.com/openjdk/jdk/pull/34247",
+      "author": "DingliZhang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review、1 条评论",
+      "created_at": "2026-12-07T10:04:59Z",
+      "updated_at": "2026-12-09T10:57:20Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V"
+      ],
+      "comments_today": 1,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/sharedRuntime_riscv.cpp",
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp"
+      ],
+      "body_excerpt": "Hi, please consider. The RISC-V i2c adapter keeps the compiled entry point in `t1` while it shuffles arguments. Loading the entry point just before the jump lets the adapter reuse `t1` to copy stack arguments. The stack stores can then use the default scratch register, `t0`, and drop the explicit `t2` argument. ### Testing - [x] hs tier1-tier3 on linux-riscv64 fastdebug build --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit m"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34246,
+      "title": "8396539: Remove expired flags in JDK 29",
+      "url": "https://github.com/openjdk/jdk/pull/34246",
+      "author": "dholmes-ora",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 条评论",
+      "created_at": "2026-12-07T01:04:43Z",
+      "updated_at": "2026-12-07T21:01:38Z",
+      "merged_at": null,
+      "closed_at": "2026-12-07T20:45:43Z",
+      "labels": [
+        "integrated",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/runtime/arguments.cpp",
+        "src/java.base/share/man/java.md"
+      ],
+      "body_excerpt": "Please review this simple start of release update to remove the expired flags in JDK 29, and update the relevant section of the Java command reference. Testing: - tiers -13 (sanity) Thanks --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[x\\] Change must be properly reviewed (2 reviews re"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34245,
+      "title": "8399106: Remove unnecessary @modules dependencies from hotspot serviceability tests",
+      "url": "https://github.com/openjdk/jdk/pull/34245",
+      "author": "shivshah-oracle",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 个 Review、7 条评论",
+      "created_at": "2026-12-06T19:44:35Z",
+      "updated_at": "2026-12-08T05:40:26Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T05:40:03Z",
+      "labels": [
+        "integrated",
+        "serviceability"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "核心类库",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 7,
+      "reviews_today": 3,
+      "changed_files": [
+        "test/hotspot/jtreg/serviceability/ParserTest.java",
+        "test/hotspot/jtreg/serviceability/attach/AttachSetGetFlag.java",
+        "test/hotspot/jtreg/serviceability/attach/AttachWithStalePidFile.java",
+        "test/hotspot/jtreg/serviceability/dcmd/compiler/CodeCacheTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/compiler/CodeHeapAnalyticsMethodNames.java",
+        "test/hotspot/jtreg/serviceability/dcmd/compiler/CodeHeapAnalyticsParams.java",
+        "test/hotspot/jtreg/serviceability/dcmd/compiler/CodelistTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/compiler/CompilerDirectivesDCMDTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/compiler/CompilerMemoryStatisticTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/compiler/CompilerQueueTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/compiler/PerfMapTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/framework/HelpTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/framework/InvalidCommandTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/framework/VMVersionTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/gc/ClassHistogramFlattenedArrayTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/gc/ClassHistogramTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/gc/FinalizerInfoTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/gc/HeapDumpAllTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/gc/HeapDumpCompressedTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/gc/HeapDumpTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/gc/HeapInfoTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/gc/RunFinalizationTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/gc/RunGCTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/jvmti/DataDumpDcmdTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/jvmti/LoadAgentDcmdTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/thread/PrintConcurrentLocksTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/thread/PrintRawMonitorLockTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/thread/PrintTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/ClassHierarchyTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/ClassLoaderHierarchyTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/ClassLoaderStatsTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/CommandLineTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/DictionaryStatsTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/DynLibsTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/EventsTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/FlagsTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/MallocInfoTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/SecurityPropertiesTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/SetVMFlagTest.java",
+        "test/hotspot/jtreg/serviceability/dcmd/vm/SystemDumpMapTest.java"
+      ],
+      "body_excerpt": "Removes `@modules` entries that the hotspot serviceability tests do not use. Same cleanup as the gc tests got. An entry goes when neither the test nor the classes it builds use that module or package. Mostly java.base/jdk.internal.misc, java.compiler, jdk.internal.jvmstat/sun.jvmstat.monitor and java.management. Three changes are more than a header line. RedefineRunningMethodsWithBacktrace checks a source line number. Its header is two lines shorter now, firstLineNumber goes from 82 to 80. ClassLoaderStatsTest loses two --add-exports options on its @run line. The test does not use those packag"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34242,
+      "title": "8399064: AOTLinkedVarHandles.java test fails with --enable-preview after JDK-8398128",
+      "url": "https://github.com/openjdk/jdk/pull/34242",
+      "author": "vnkozlov",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、2 个 Review、4 条评论",
+      "created_at": "2026-12-05T23:35:24Z",
+      "updated_at": "2026-12-07T19:40:27Z",
+      "merged_at": null,
+      "closed_at": "2026-12-07T19:30:44Z",
+      "labels": [
+        "integrated",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/cds/aotMetaspace.cpp",
+        "src/hotspot/share/runtime/threads.cpp",
+        "test/hotspot/jtreg/ProblemList-enable-preview.txt"
+      ],
+      "body_excerpt": "The problem is that finalized (before AOT compilation) AOT metadata is missing `Method*` for some signature-polymorphic method handle intrinsics which were used during training. As a result, AOT compilation for a method which used such MH intrinsic during training is bailed out/skipped. Some MH intrinsics are regenerated during the assembly phase and cached in AOT metadata but not all because we don't execute the application during this phase. Save all method handle intrinsics in the AOT config file, as we need them for doing AOT compilation during the assembly phase. Testing:tier1-3,hs-aot-st"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34240,
+      "title": "8399133: cleanup setting of Metaspace flags, cleanup gc/metaspace/TestMetaspaceSizeFlags.java and add more test cases",
+      "url": "https://github.com/openjdk/jdk/pull/34240",
+      "author": "dcubed-ojdk",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review、5 条评论",
+      "created_at": "2026-12-05T14:43:31Z",
+      "updated_at": "2026-12-08T20:20:03Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime",
+        "hotspot-gc"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 5,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/memory/metaspace.cpp",
+        "src/hotspot/share/runtime/globals.hpp",
+        "test/hotspot/jtreg/gc/metaspace/TestMetaspaceSizeFlags.java",
+        "test/hotspot/jtreg/vmTestbase/metaspace/shrink_grow/ShrinkGrowTest/ShrinkGrowTest.java"
+      ],
+      "body_excerpt": "Here are the cleanups in this RFE: - Metaspace::ergo_initialize() directly set a few Metaspace flags while trying to make sure things are aligned. I've changed those to verify that alignment is providing a new value and, if so, then we use FLAG_SET_ERGO so the origin is set correctly. - In globals.hpp, clarify that the lower range for MaxMetaspaceSize is with CDS and that non-CDS configs will need more. - Add additional test cases to gc/metaspace/TestMetaspaceSizeFlags.java. - Finish refactoring the test support code to use Lists of flags instead of specific values for MaxMetaspaceSize and Met"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34237,
+      "title": "8399167: RISC-V: Optimize RVV Base64 encoding",
+      "url": "https://github.com/openjdk/jdk/pull/34237",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-05T09:40:53Z",
+      "updated_at": "2026-12-08T07:29:13Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp"
+      ],
+      "body_excerpt": "The RISC-V Base64 encoding intrinsic currently forms the 6-bit output indices with separate vector shift and OR sequences and fetches alphabet entries through indexed memory loads. This change: * uses `vmadd.vx` to reduce the instructions needed to form the middle two indices; * keeps the 64-byte Base64 alphabet in a vector register group when VLEN is at least 256; * replaces indexed memory lookups with `vrgather.vv` register lookups; * applies the register-LUT path to complete input groups of at least 48 bytes, while retaining the existing path for smaller inputs. The 48-byte threshold avoids"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34236,
+      "title": "8322177: RISC-V: SHA2, investigate preloading of constants in vector registers for SHA256/SHA512",
+      "url": "https://github.com/openjdk/jdk/pull/34236",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-12-05T08:54:22Z",
+      "updated_at": "2026-12-08T11:34:18Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp"
+      ],
+      "body_excerpt": "The RISC-V SHA-2 multi-block stubs currently load the round constants from memory for every message block. The constants are invariant across the block loop and can remain in vector registers when the register layout uses LMUL=1. This change: * preloads the SHA-256 and SHA-512 round constants into vector registers; * keeps them resident across the multi-block loop; * loads a complete message block with a wider vector load when VLEN is 256; * prepares the next `W + K` value between `vsha2cl` and `vsha2ch`; * retains the streamed-constant layout for the SHA-512 LMUL=2 fallback. The optimized and"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34232,
+      "title": "8399154: jpackage app launchers no longer contain a Windows application manifest",
+      "url": "https://github.com/openjdk/jdk/pull/34232",
+      "author": "crschnick",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-05T00:42:32Z",
+      "updated_at": "2026-12-09T01:33:23Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "build",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "Windows"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "make/modules/jdk.jpackage/Lib.gmk",
+        "test/jdk/tools/jpackage/windows/WinLauncherManifestTest.java"
+      ],
+      "body_excerpt": "This PR fixes the omitted manifest when generating the jpackage launcher. I added a test that fails without this fix and passes with this fix --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://open"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34231,
+      "title": "8396544: Update JCov for class file version 73",
+      "url": "https://github.com/openjdk/jdk/pull/34231",
+      "author": "shurymury",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 条评论",
+      "created_at": "2026-12-05T00:19:58Z",
+      "updated_at": "2026-12-07T22:06:53Z",
+      "merged_at": null,
+      "closed_at": "2026-12-07T22:06:44Z",
+      "labels": [
+        "integrated",
+        "build"
+      ],
+      "modules": [
+        "构建与工具链"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "make/conf/jib-profiles.js"
+      ],
+      "body_excerpt": "Instrumentation does not work for preview classes as of now. Works otherwise. --------- - [X] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue ### Issue * [JDK-8396544](https://bugs."
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34228,
+      "title": "8398440: Fix EVEX instruction length decoding in Assembler::locate_operand and evminmax RIP-relative displacement",
+      "url": "https://github.com/openjdk/jdk/pull/34228",
+      "author": "vamsi-parasa",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-12-04T20:07:42Z",
+      "updated_at": "2026-12-09T05:58:02Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/x86/assembler_x86.cpp",
+        "test/hotspot/gtest/x86/test_assembler_x86.cpp"
+      ],
+      "body_excerpt": "### Problem/bug `Assembler::locate_operand` decoded EVEX instructions by their opcode byte **alone and ignored the opcode map** in P0. Its imm8 list was also incomplete. As a result, it could compute the wrong instruction end, and that skews relocation of RIP-relative operands. `evminmaxps`, `evminmaxpd` and `evminmaxph` passed 0 as the trailing immediate size to `emit_operand`, even though they emit an imm8. With a RIP-relative operand, the displacement was therefore off by one. They now pass 1. ### Fix and Testing This PR fixes the missing support in the decoder and added a new test named `A"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34226,
+      "title": "8398482: Update TestJsonNumber after primitive patterns removal",
+      "url": "https://github.com/openjdk/jdk/pull/34226",
+      "author": "naotoj",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 条评论",
+      "created_at": "2026-12-04T18:20:37Z",
+      "updated_at": "2026-12-07T17:15:58Z",
+      "merged_at": null,
+      "closed_at": "2026-12-07T17:15:46Z",
+      "labels": [
+        "integrated",
+        "core-libs",
+        "backport",
+        "clean"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "test/jdk/ProblemList.txt",
+        "test/jdk/jdk/incubator/json/TestJsonNumber.java"
+      ],
+      "body_excerpt": "Backporting a test fix --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue ### Issue * [JDK-8398482](https://bugs.openjdk.org/browse/JDK-8398482): Update TestJsonNumber "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34225,
+      "title": "8396918: Unaligned MaxMetaspaceSize causes repeated metadata Full GC due to rejected HWM expansion",
+      "url": "https://github.com/openjdk/jdk/pull/34225",
+      "author": "dcubed-ojdk",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "4 个 Review、3 条评论",
+      "created_at": "2026-12-04T17:57:23Z",
+      "updated_at": "2026-12-09T02:28:19Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime",
+        "hotspot-gc"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 3,
+      "reviews_today": 4,
+      "changed_files": [
+        "src/hotspot/share/memory/metaspace.cpp",
+        "test/hotspot/jtreg/gc/metaspace/TestMetaspaceAlignment.java"
+      ],
+      "body_excerpt": "Fix an issue where an unaligned MaxMetaspaceSize value can cause repeated Metadata Full GC operations due to a rejected HWM expansion. The HWM expansion is rejected because an align_up(expand_bytes) call results in a value greater than MaxMetaspaceSize which is correctly rejected. When the minimum_desired_capacity value in MetaspaceGC::compute_new_size() reaches MaxMetaspaceSize, we cannot align_up() the expand_bytes value because it will be larger than an unaligned MaxMetaspaceSize value so we have to align_down() the expand_bytes value. Using an unaligned MaxMetaspaceSize means that we'll be"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34224,
+      "title": "8399077: [Valhalla] Ensure Valhalla is really turned off without --enable-preview",
+      "url": "https://github.com/openjdk/jdk/pull/34224",
+      "author": "mhaessig",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 个 Review、3 条评论",
+      "created_at": "2026-12-04T17:12:55Z",
+      "updated_at": "2026-12-08T15:43:35Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T15:43:21Z",
+      "labels": [
+        "integrated",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "C1 编译器",
+        "测试",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 3,
+      "reviews_today": 3,
+      "changed_files": [
+        "src/hotspot/share/c1/c1_Instruction.cpp",
+        "test/hotspot/jtreg/compiler/valhalla/valuetypes/TestNullFreeProfilingDisabledWithoutValhalla.java"
+      ],
+      "body_excerpt": "Valhalla specific functions should behave such that Valhalla specific code is not generated when preview features are not enabled. In C1, `Instruction::maybe_null_free_arrray()` does not do that. It may return `true` even though preview features are disabled, because it is missing a similar guard to `Instruction::maybe_flat_array()`. This PR adds this guard, such that C1 will not profile the null-free bit of the mark word when Valhalla is disabled. To test this change, I wrote a test that sets the null-free bit using `Unsafe` to make this bug observable with `-XX:+PrintMethodData`. A thorough "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34223,
+      "title": "8399047: TestUpgradeToFullGC fails on ppc64",
+      "url": "https://github.com/openjdk/jdk/pull/34223",
+      "author": "TheRealMDoerr",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、1 个 Review、5 条评论",
+      "created_at": "2026-12-04T16:25:23Z",
+      "updated_at": "2026-12-08T14:10:39Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T12:09:22Z",
+      "labels": [
+        "integrated",
+        "hotspot-gc"
+      ],
+      "modules": [
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "PPC"
+      ],
+      "comments_today": 5,
+      "reviews_today": 1,
+      "changed_files": [
+        "test/hotspot/jtreg/gc/serial/TestUpgradeToFullGC.java"
+      ],
+      "body_excerpt": "Some platforms (PPC64) don't accept heap sizes below 32MB. This is a size adaptation proposal. Test has passed on all SAP supported platforms. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[x\\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://ope"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34222,
+      "title": "8397264: Superfluous warning messages when recording a very large Exception",
+      "url": "https://github.com/openjdk/jdk/pull/34222",
+      "author": "devnexen",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-04T14:43:40Z",
+      "updated_at": "2026-12-08T12:21:30Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "macOS"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/utilities/events.cpp",
+        "test/hotspot/jtreg/runtime/exceptionMsgs/LongExceptionEventLogTest.java"
+      ],
+      "body_excerpt": "ExceptionsEventLog::log printed the exception message with \"%.*s\", which goes through outputStream's 2000-byte formatting buffer, so in debug builds any VM-thrown exception with a message over ~2000 chars triggers an \"output truncated\" warning. The message is now written raw into the 512-byte event record with print_raw/write, so it is truncated silently. Testing: - [x] new runtime/exceptionMsgs/LongExceptionEventLogTest.java (fastdebug, macOS aarch64) - [x] runtime/exceptionMsgs --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34217,
+      "title": "8399072: HotSpot copies SourceDebugExtension before validating its length",
+      "url": "https://github.com/openjdk/jdk/pull/34217",
+      "author": "Sovtouch",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭",
+      "created_at": "2026-12-04T12:25:21Z",
+      "updated_at": "2026-12-08T05:16:25Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T05:16:25Z",
+      "labels": [
+        "rfr",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/classfile/classFileParser.cpp",
+        "test/hotspot/jtreg/runtime/classFileParser/TruncatedSourceDebugExtension.java"
+      ],
+      "body_excerpt": "ClassFileParser::parse_classfile_source_debug_extension_attribute() copies attribute_length bytes from the class-file stream before verifying that the attribute body is present. When a JVMTI agent with the can_get_source_debug_extension capability is attached, a class file whose final SourceDebugExtension attribute declares a length larger than the remaining input causes an out-of-bounds read. A sufficiently large declared length results in SIGSEGV during class loading. The issue is reproducible with JDWP attached; without the relevant JVMTI capability, the copy is not performed. The stream bo"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34216,
+      "title": "8384096: Unsound instanceof conversion allowed by javac",
+      "url": "https://github.com/openjdk/jdk/pull/34216",
+      "author": "mcimadamore",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review",
+      "created_at": "2026-12-04T12:18:43Z",
+      "updated_at": "2026-12-07T18:14:19Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "csr",
+        "rfr",
+        "net",
+        "compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/java.net.http/share/classes/jdk/internal/net/http/Http3ExchangeImpl.java",
+        "src/java.net.http/share/classes/jdk/internal/net/http/Http3PushPromiseStream.java",
+        "src/java.net.http/share/classes/jdk/internal/net/http/Stream.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/code/Types.java",
+        "test/langtools/tools/javac/cast/DisjointUnbound.java",
+        "test/langtools/tools/javac/cast/DisjointUnbound.out",
+        "test/langtools/tools/javac/cast/NestedWildcardBounds.java",
+        "test/langtools/tools/javac/cast/RedundantWildcardBound.java",
+        "test/langtools/tools/javac/cast/UnconstrainedTypeVars.java",
+        "test/langtools/tools/javac/cast/UnconstrainedTypeVars.out"
+      ],
+      "body_excerpt": "The cast conversion code in javac uses a couple of methods, namely `Types::asSub` and `Types::adapt` which have been superseded by the more general machinery in JLS 18.5.5, implemented in `Infer::instantiatePatternType`. For instance, for unchecked casts, we need to establish whether a downcast to a generic type target is statically safe -- that is, whether the input expression type admits parameterizations that are not covered by the target type. For instance, casting `List<?>` to `ArrayList<String>` produces an unchecked warning, because the narrowing conversion between `List<?>` and `List<S"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34215,
+      "title": "8364043: C2 does not optimize String.charAt loop well",
+      "url": "https://github.com/openjdk/jdk/pull/34215",
+      "author": "franz1981",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-12-04T12:12:12Z",
+      "updated_at": "2026-12-08T14:54:27Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "C2 编译器",
+        "核心类库",
+        "构建与工具链"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/lang/AbstractStringBuilder.java",
+        "src/java.base/share/classes/java/lang/StringUTF16.java"
+      ],
+      "body_excerpt": "Once a `charAt` on a non-Latin-1 String has been profiled, C2 stops inlining the UTF-16 side of `String.charAt`: @ 21 java.lang.StringUTF16::charAt (11 bytes) failed to inline: low call site frequency The call stays in every Latin-1 `charAt` loop and prevents range check elimination, unrolling and vectorization. This change: - force-inlines `StringUTF16.charAt` and makes it call its two intrinsics directly. With the annotation alone the refusal moves to `StringUTF16::checkIndex`. - force-inlines `AbstractStringBuilder.isLatin1(byte)`, the call refused in `BenchmarkPolluted.java`. `Benchmark.ja"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34213,
+      "title": "8398889: JMX stub deserialization: certificate-byte rejection and null-callback NPE",
+      "url": "https://github.com/openjdk/jdk/pull/34213",
+      "author": "kevinjwalls",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review",
+      "created_at": "2026-12-04T11:23:05Z",
+      "updated_at": "2026-12-07T17:51:54Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "serviceability"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/java.management.rmi/share/classes/javax/management/remote/rmi/RMIConnector.java",
+        "test/jdk/javax/management/security/SecurityTest.java"
+      ],
+      "body_excerpt": "An RMI encoded JMXServiceURL can contain a socketfactory, which is handled by the filter. But when additionally containing a certificate, the filter fails. The filter needs to permit primitives and certificate classes. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[ \\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34212,
+      "title": "8394258: Remove redundant strlen along async UL logging path",
+      "url": "https://github.com/openjdk/jdk/pull/34212",
+      "author": "devnexen",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-12-04T06:53:56Z",
+      "updated_at": "2026-12-08T06:00:47Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86",
+        "macOS"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/logging/logAsyncWriter.cpp",
+        "src/hotspot/share/logging/logAsyncWriter.hpp",
+        "src/hotspot/share/logging/logFileOutput.cpp",
+        "src/hotspot/share/logging/logFileOutput.hpp",
+        "src/hotspot/share/logging/logFileStreamOutput.cpp",
+        "src/hotspot/share/logging/logFileStreamOutput.hpp",
+        "src/hotspot/share/logging/logMessageBuffer.cpp",
+        "src/hotspot/share/logging/logMessageBuffer.hpp",
+        "src/hotspot/share/logging/logOutput.hpp",
+        "src/hotspot/share/logging/logTagSet.cpp",
+        "src/hotspot/share/logging/logTagSet.hpp"
+      ],
+      "body_excerpt": "The async UL path calls strlen twice per message (enqueue_locked() and Message::size()), although LogTagSet::vwrite() already has the length from vsnprintf. This passes the length down to AsyncLogWriter and stores it in Message. Debug builds assert it matches strlen. Testing: - [x] gtest AsyncLogTest*, LogMessage*, LogTagSet*, LogFileOutput* (macOS aarch64, fastdebug) - [x] jtreg runtime/logging --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34208,
+      "title": "8365196: [Windows] EPYC 9J14 AVX vector corruption during polling-page safepoint handling",
+      "url": "https://github.com/openjdk/jdk/pull/34208",
+      "author": "Auties00",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-04T05:46:41Z",
+      "updated_at": "2026-12-08T05:08:54Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "C1 编译器",
+        "运行时与诊断",
+        "Vector API",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86",
+        "PPC",
+        "s390",
+        "Windows"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64.ad",
+        "src/hotspot/cpu/aarch64/c2_CodeStubs_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/matcher_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/sharedRuntime_aarch64.cpp",
+        "src/hotspot/cpu/arm/matcher_arm.hpp",
+        "src/hotspot/cpu/ppc/matcher_ppc.hpp",
+        "src/hotspot/cpu/riscv/matcher_riscv.hpp",
+        "src/hotspot/cpu/s390/matcher_s390.hpp",
+        "src/hotspot/cpu/x86/c1_CodeStubs_x86.cpp",
+        "src/hotspot/cpu/x86/c1_FrameMap_x86.hpp",
+        "src/hotspot/cpu/x86/c1_LIRAssembler_x86.cpp",
+        "src/hotspot/cpu/x86/c1_LinearScan_x86.hpp",
+        "src/hotspot/cpu/x86/c2_CodeStubs_x86.cpp",
+        "src/hotspot/cpu/x86/c2_MacroAssembler_x86.cpp",
+        "src/hotspot/cpu/x86/c2_intelJccErratum_x86.cpp",
+        "src/hotspot/cpu/x86/c2_intelJccErratum_x86.hpp",
+        "src/hotspot/cpu/x86/macroAssembler_x86.cpp",
+        "src/hotspot/cpu/x86/macroAssembler_x86.hpp",
+        "src/hotspot/cpu/x86/matcher_x86.hpp",
+        "src/hotspot/cpu/x86/sharedRuntime_x86_64.cpp",
+        "src/hotspot/cpu/x86/upcallLinker_x86_64.cpp",
+        "src/hotspot/cpu/x86/vm_version_x86.hpp",
+        "src/hotspot/cpu/x86/x86.ad",
+        "src/hotspot/os/windows/os_windows.cpp",
+        "src/hotspot/share/c1/c1_CodeStubs.hpp",
+        "src/hotspot/share/code/aotCodeCache.hpp",
+        "src/hotspot/share/opto/c2_CodeStubs.hpp",
+        "src/hotspot/share/opto/c2compiler.cpp",
+        "src/hotspot/share/opto/c2compiler.hpp",
+        "src/hotspot/share/opto/chaitin.cpp",
+        "src/hotspot/share/opto/chaitin.hpp",
+        "src/hotspot/share/opto/compile.cpp",
+        "src/hotspot/share/opto/compile.hpp",
+        "src/hotspot/share/opto/graphKit.cpp",
+        "src/hotspot/share/opto/lcm.cpp",
+        "src/hotspot/share/opto/library_call.cpp",
+        "src/hotspot/share/opto/machnode.cpp",
+        "src/hotspot/share/opto/machnode.hpp"
+      ],
+      "body_excerpt": "#### This is a draft: the change is complete and tested on GitHub Actions, but I'd like input on benchmarking before marking it ready. # Summary of the underlying cause Windows kernels of build 26100 (Windows 11 24H2 and 25H2 before kernel revision 26100.7920, and Windows Server 2025, where Microsoft's fix ships disabled) can zero extended register state when a thread resumes from a hardware exception: the upper halves of ymm/zmm, xmm16-31 and k1-k7 on x64, SVE state on AArch64. HotSpot resumes such exceptions in compiled code all the time (polling page safepoints, implicit null checks, faults"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34206,
+      "title": "8395682: runtime/stack tests should create their worker threads with TestThreadFactory",
+      "url": "https://github.com/openjdk/jdk/pull/34206",
+      "author": "shivshah-oracle",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-04T01:29:09Z",
+      "updated_at": "2026-12-07T20:21:50Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "test/hotspot/jtreg/runtime/stack/StackOverflowAbstractCallThreads.java",
+        "test/hotspot/jtreg/runtime/stack/StackOverflowContendedMonitor.java",
+        "test/hotspot/jtreg/runtime/stack/StackOverflowInfiniteThreads.java",
+        "test/hotspot/jtreg/runtime/stack/StackOverflowInstanceThreads.java",
+        "test/hotspot/jtreg/runtime/stack/StackOverflowNestedRecovery.java",
+        "test/hotspot/jtreg/runtime/stack/StackOverflowReflectionThreads.java",
+        "test/hotspot/jtreg/runtime/stack/StackOverflowStaticThreads.java",
+        "test/hotspot/jtreg/runtime/stack/StackOverflowSynchronizedThreads.java",
+        "test/hotspot/jtreg/runtime/stack/StackOverflowTimedRepeat.java"
+      ],
+      "body_excerpt": "The worker classes in the runtime/stack tests now extend `ThreadWrapper` instead of `Thread`. With the virtual thread factory the workers are virtual too. Until now only the main thread was. Two things stay on platform threads. The workers of `StackOverflowContendedMonitor`. A virtual thread that blocks on the monitor is unmounted and its frames move to the heap. With virtual workers the recursion went about 14 times past the depth the test had measured. Platform workers stop at it. The timer of `StackOverflowTimedRepeat`. The tester never blocks. With a single carrier a virtual timer would ne"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34188,
+      "title": "8347009: Speed ​​up parseInt and parseLong",
+      "url": "https://github.com/openjdk/jdk/pull/34188",
+      "author": "wenshao",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-12-03T01:57:35Z",
+      "updated_at": "2026-12-08T03:28:39Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/lang/Integer.java",
+        "src/java.base/share/classes/java/lang/Long.java",
+        "test/jdk/java/lang/Integer/ParsingTest.java",
+        "test/jdk/java/lang/Long/ParsingTest.java",
+        "test/micro/org/openjdk/bench/java/lang/Longs.java"
+      ],
+      "body_excerpt": "Reopening #22919 as a new PR since the original PR could not be reopened. Changes: - Redirect `radix == 10` in `Integer.parseInt(String, int)` and `Long.parseLong(String, int)` to `parseInt(String)` and `parseLong(String)`, and call `parseInt(s)` / `parseLong(s)` directly from `valueOf(String)` and the deprecated `String` constructors. - Add a Latin1 decimal fast path in `Integer.parseInt(String)` and `Long.parseLong(String)` without using `Unsafe`, parsing two ASCII digits per iteration directly from `String.value()` without `Character.digit` table lookups. - Accumulate up to 9 digits (`int`)"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34183,
+      "title": "8394833: Parallel: Large allocations during startup may cause deadlock with pretouch threads",
+      "url": "https://github.com/openjdk/jdk/pull/34183",
+      "author": "AlexanderKillen",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review、4 条评论",
+      "created_at": "2026-12-02T15:41:43Z",
+      "updated_at": "2026-12-09T09:00:59Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc"
+      ],
+      "modules": [
+        "GC",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/gc/parallel/psYoungGen.cpp",
+        "test/hotspot/jtreg/gc/parallel/TestPreTouchWithExpandingHeap.java"
+      ],
+      "body_excerpt": "From Java Bug System: > assert(false) failed: Attempting to wait on monitor startThread_lock/event while holding lock InitCompleted_lock/nosafepoint -- possible deadlock. Should not block(wait) while holding a lock of rank nosafepoint or below when running -XX:+UseParallelGC -XX:+AlwaysPreTouch -XX:AutoBoxCacheMax=124892876 -version. Avoid lock violation assertion triggered by Java main thread waiting for new workers. Just block this behaviour, and only let the VM thread utilise workers when expanding Eden in the same manner as done in psOldGen.cpp line 365. The flag in jtreg: -XX:PreTouchPara"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34181,
+      "title": "8397488: AArch64: Implement constant vector rotates with SVE2 XAR",
+      "url": "https://github.com/openjdk/jdk/pull/34181",
+      "author": "fg1417",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-12-02T10:22:12Z",
+      "updated_at": "2026-12-08T12:31:17Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "Vector API",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64_vector.ad",
+        "src/hotspot/cpu/aarch64/aarch64_vector_ad.m4",
+        "src/hotspot/cpu/aarch64/assembler_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.hpp",
+        "test/hotspot/gtest/aarch64/aarch64-asmtest.py",
+        "test/hotspot/gtest/aarch64/asmtest.out.h",
+        "test/hotspot/jtreg/compiler/lib/ir_framework/IRNode.java",
+        "test/hotspot/jtreg/compiler/vectorapi/TestVectorRotateConstantAArch64.java"
+      ],
+      "body_excerpt": "This patch adds `AArch64 SVE2` support for constant-count vector rotate operations. For SVE2, it emits `DUP`+`XAR` for non-zero rotate counts and `ORR` for zero rotate counts. Microbenchmark testing on `Arm Neoverse V2` (`128-bit SVE2`) covers [1] ``` jdk.incubator.vector.operation.*MaxVector.ROL* jdk.incubator.vector.operation.*MaxVector.ROR* ``` The results show clear performance improvements in some microbenchmarks, with no significant regressions observed in the remaining. The performance data: ``` Mode: thrpt Cnt: 5 size: 1024 Units: ops/ms Positive values indicate improvement Benchmark U"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34178,
+      "title": "8398806: Mismatch between ML-KEM's AddPoly_3 output range for AArch64 intrinsics vs. Java",
+      "url": "https://github.com/openjdk/jdk/pull/34178",
+      "author": "smemery",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 条评论",
+      "created_at": "2026-12-02T06:56:23Z",
+      "updated_at": "2026-12-07T17:58:22Z",
+      "merged_at": null,
+      "closed_at": "2026-12-07T17:58:16Z",
+      "labels": [
+        "integrated",
+        "security",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/stubGenerator_aarch64.cpp"
+      ],
+      "body_excerpt": "This bug fix brings into parity the offset for the sums of 3 polynomials for ML-KEM AArch64 intrinsics with Java and x86_64 intrinsics. By offsetting by `2*q` instead of `q`, this fix guarantees that the sum will be greater than `-q`, which aligns with output ranges [0, q) as commented in methods such as `mlKemAddPoly()`. After Barrett reduction, `-q` is reduced out of range to `q`. --------- - [X] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34165,
+      "title": "8398713: Parallel: Optimize Full GC mark bitmap iteration",
+      "url": "https://github.com/openjdk/jdk/pull/34165",
+      "author": "olivergillespie",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review、1 条评论",
+      "created_at": "2026-12-01T18:22:57Z",
+      "updated_at": "2026-12-09T11:33:09Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "sponsor",
+        "hotspot-gc"
+      ],
+      "modules": [
+        "GC"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/gc/parallel/parMarkBitMap.hpp",
+        "src/hotspot/share/gc/parallel/parMarkBitMap.inline.hpp",
+        "src/hotspot/share/gc/parallel/psParallelCompact.cpp"
+      ],
+      "body_excerpt": "Speed up Parallel Full GC forwarding by avoiding repeated work in bitmap iteration. The current implementation doesn't keep track of the current index in bits, so it must recalculate it. This new iterate (copied substantially from G1CMBitMap::iterate) technique avoids that recalculation. Overall, I measure around 25% reduction in time for the forwarding phase on a heap with many small objects on my x86 host. ```java // GC forwarding/compaction benchmark static java.util.ArrayList<Object> objects = new java.util.ArrayList<>(100_000_000); void main(String[] args) { for (int i = 0; i < 100_000_00"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34161,
+      "title": "8398439: CFArrayCreateMutable followed by CFArraySetValueAtIndex can lead to errors",
+      "url": "https://github.com/openjdk/jdk/pull/34161",
+      "author": "MBaesken",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "1 个 Review、2 条评论",
+      "created_at": "2026-12-01T15:57:22Z",
+      "updated_at": "2026-12-08T16:46:21Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T16:23:41Z",
+      "labels": [
+        "integrated",
+        "security"
+      ],
+      "modules": [
+        "核心类库"
+      ],
+      "architectures": [
+        "macOS"
+      ],
+      "comments_today": 2,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/java.base/macosx/native/libosxsecurity/KeystoreImpl.m"
+      ],
+      "body_excerpt": "The array created by CFArrayCreateMutable could potentially be empty, according to https://developer.apple.com/de/documentation/corefoundation/cfarraycreatemutable(_:_:_:) --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous wh"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34156,
+      "title": "8397046: C2: simplify addr_mark in LoadNode::Ideal_load_common since narrow oops are not pointers",
+      "url": "https://github.com/openjdk/jdk/pull/34156",
+      "author": "xiaotaonan",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review",
+      "created_at": "2026-12-01T11:32:15Z",
+      "updated_at": "2026-12-08T11:40:13Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "security",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/opto/memnode.cpp"
+      ],
+      "body_excerpt": "In `LoadNode::Ideal_load_common`, the code checks whether the address type is either an oopptr or a narrowoop, then casts it to `TypePtr` and checks the offset. However, a narrowoop is not a pointer: casting to `TypePtr` asserts that the type's base is between `AnyPtr` and `AryKlassPtr`, while `isa_narrowoop()` checks for `NarrowOop` base. These are mutually exclusive, so `isa_narrowoop()` can never be true here without triggering the cast assertion. Since the address of a load must be a pointer (a narrow oop would need to be decoded first), the `isa_narrowoop()` check is redundant and can be "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34149,
+      "title": "8398333: C2: Large ArrayCopyLoadStoreMaxElem value hits live node limit",
+      "url": "https://github.com/openjdk/jdk/pull/34149",
+      "author": "xiaotaonan",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review、1 条评论",
+      "created_at": "2026-12-01T07:07:36Z",
+      "updated_at": "2026-12-08T08:19:17Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/opto/arraycopynode.cpp"
+      ],
+      "body_excerpt": "When `ArrayCopyLoadStoreMaxElem` is set to a very large value, C2's `ArrayCopyNode::Ideal()` attempts to expand an array copy into many individual load/store nodes. The expanded node count can exceed the compiler's live node limit, triggering `assert(C->live_nodes() <= C->max_node_limit())` in debug builds (or a compile bailout in product builds). This fix adds a conservative check before expansion: if the estimated number of new nodes plus the current live node count would exceed the limit, skip the expansion and fall back to the runtime stub call. Testing: - Ran with `-XX:ArrayCopyLoadStoreM"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34144,
+      "title": "8398559: Set.ofLazy evaluates the lookup argument instead of the stored candidate",
+      "url": "https://github.com/openjdk/jdk/pull/34144",
+      "author": "PeyaPeyaPeyang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review、2 条评论",
+      "created_at": "2026-12-01T04:03:30Z",
+      "updated_at": "2026-12-09T10:35:51Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 2,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/LazyCollections.java",
+        "src/java.base/share/classes/java/util/Map.java",
+        "src/java.base/share/classes/java/util/Set.java",
+        "test/jdk/java/lang/LazyConstant/LazyMapTest.java",
+        "test/jdk/java/lang/LazyConstant/LazySetTest.java"
+      ],
+      "body_excerpt": "Please review this fix for `Set.ofLazy` and `Map.ofLazy` behaviour. When looking up an object that is equal to a stored candidate but is a different instance, `Set.contains()` and `Map.get()` pass the lookup argument to the computing function instead of the stored candidate. This change stores the candidates in an array and uses the lookup index to retrieve the corresponding candidate before calling the computing function. Regression tests have been added for both `Set` and `Map` to verify that the computing function receives the stored candidate. Tests: - `LazySetTest` - `tier1` --------- - ["
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34140,
+      "title": "8389875: java.lang javadoc should summarize object distinguishability",
+      "url": "https://github.com/openjdk/jdk/pull/34140",
+      "author": "dlsmith-dev",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "4 个 Review",
+      "created_at": "2026-12-01T00:58:53Z",
+      "updated_at": "2026-12-09T03:33:03Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs",
+        "javadoc"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "核心类库",
+        "构建与工具链",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 4,
+      "changed_files": [
+        "src/java.base/share/classes/java/lang/Class.java",
+        "src/java.base/share/classes/java/lang/Double.java",
+        "src/java.base/share/classes/java/lang/IdentityException.java",
+        "src/java.base/share/classes/java/lang/Object.java",
+        "src/java.base/share/classes/java/lang/Record.java",
+        "src/java.base/share/classes/java/lang/System.java",
+        "src/java.base/share/classes/java/lang/doc-files/ValueBased.html",
+        "src/java.base/share/classes/java/lang/ref/PhantomReference.java",
+        "src/java.base/share/classes/java/lang/ref/Reference.java",
+        "src/java.base/share/classes/java/lang/ref/SoftReference.java",
+        "src/java.base/share/classes/java/lang/ref/WeakReference.java",
+        "src/java.base/share/classes/java/lang/runtime/ValueObjectMethods.java",
+        "src/java.base/share/classes/java/util/IdentityHashMap.java",
+        "src/java.base/share/classes/java/util/Objects.java"
+      ],
+      "body_excerpt": "The primary enhancement here is a more fleshed-out discussion about value objects, and particularly their interaction with `==`, in the `java.lang.Object` javadoc. Then I've done some cleanup of links, directing discussion about \"value objects\" to `Object##value-objects`, \"indistinguishable\" to `Object##comparing-objects`. In some situations, it's more appropriate to link \"has identity\" to `Objects##hasIdentity` and \"value class\" to `Class#isValue`, but I've reduced reliance on those. Browsable docs build here: https://cr.openjdk.org/~dlsmith/8389875/8389875-20261130/api/index.html (Timeline n"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34137,
+      "title": "8385144: Improve FileInputStream, FileOutputStream, and RandomAccessFile toString()",
+      "url": "https://github.com/openjdk/jdk/pull/34137",
+      "author": "coffeys",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 个 Review、2 条评论",
+      "created_at": "2026-11-30T20:27:12Z",
+      "updated_at": "2026-12-08T17:22:38Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "csr",
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 2,
+      "reviews_today": 3,
+      "changed_files": [
+        "src/java.base/share/classes/java/io/FileInputStream.java",
+        "src/java.base/share/classes/java/io/FileOutputStream.java",
+        "src/java.base/share/classes/java/io/RandomAccessFile.java",
+        "test/jdk/java/io/FileInputStream/ToString.java"
+      ],
+      "body_excerpt": "This patch overrides toString() in FileInputStream, FileOutputStream, and RandomAccessFile to return the file's base name followed by its identity hash. It follows similar changes made a few years ago for ZipFile (JDK-8319626). Filename retrieval shares the existing File.getName() logic, while streams constructed from a file descriptor retain their previous behaviour. --------- - [X] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually!"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34125,
+      "title": "8397188: JFR: No monitor blocked event for virtual threads",
+      "url": "https://github.com/openjdk/jdk/pull/34125",
+      "author": "pchilano",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review、1 条评论",
+      "created_at": "2026-11-30T16:40:21Z",
+      "updated_at": "2026-12-09T08:54:44Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/jfr/recorder/stacktrace/jfrVframeStream.inline.hpp",
+        "src/hotspot/share/runtime/objectMonitor.cpp",
+        "src/hotspot/share/runtime/objectMonitor.hpp",
+        "test/jdk/jdk/jfr/event/runtime/StressJavaMonitorEvents.java",
+        "test/jdk/jdk/jfr/event/runtime/TestJavaBlockedEvent.java",
+        "test/jdk/jdk/jfr/event/runtime/TestJavaMonitorWaitEvent.java",
+        "test/jdk/jdk/jfr/event/runtime/TestJavaMonitorWaitTimeOut.java"
+      ],
+      "body_excerpt": "The following patch adds the missing `jdk.JavaMonitorEnter` event for virtual threads unmounted on monitor contention. This was missed from the changes in JDK-8338383. There are also two issues with the `jdk.JavaMonitorWait` event for the vthread path that are fixed with this patch. First, the start time for the event needs to be computed when the operation starts. For that, I added an extra field in the `ObjectWaiter` node. Second, at the point where we commit these events no frames have been thawed yet so the top frame in the stack is `enterSpecial`. To allow the event to capture the correct"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34123,
+      "title": "8398467: JVMTI GetStackTrace with a negative start_depth crashes on an unmounted virtual thread",
+      "url": "https://github.com/openjdk/jdk/pull/34123",
+      "author": "rkennke",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、2 个 Review、3 条评论",
+      "created_at": "2026-11-30T13:58:37Z",
+      "updated_at": "2026-12-08T12:05:29Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T12:04:48Z",
+      "labels": [
+        "integrated",
+        "serviceability",
+        "hotspot"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 3,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/prims/jvmtiEnvBase.cpp",
+        "test/hotspot/jtreg/serviceability/jvmti/thread/GetStackTrace/GetStackTraceNegativeDepthTest/GetStackTraceNegativeDepthTest.java",
+        "test/hotspot/jtreg/serviceability/jvmti/thread/GetStackTrace/GetStackTraceNegativeDepthTest/libGetStackTraceNegativeDepthTest.cpp"
+      ],
+      "body_excerpt": "For a negative `start_depth`, `GetStackTrace` walks to the bottom of the stack, then resumes from an earlier `javaVFrame`. The `RegisterMap` copies share a mutable stack-chunk handle. By the time the walk resumes from the saved frame, that handle may point to a different chunk or have been cleared. This can cause HotSpot to walk a heap-backed frame as though it were on the native stack. Before resuming the walk, compare the map’s current chunk with the chunk saved by the frame. If they differ, give the map a fresh mutable handle initialized to the saved chunk, leaving the chunk index and regis"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34111,
+      "title": "8397474: C2 corrupts arraycopy results with mismatched loads",
+      "url": "https://github.com/openjdk/jdk/pull/34111",
+      "author": "dev-jonghoonpark",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-11-28T20:59:18Z",
+      "updated_at": "2026-12-08T17:40:39Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/cfgnode.hpp",
+        "src/hotspot/share/opto/loopopts.cpp",
+        "src/hotspot/share/opto/macro.cpp",
+        "src/hotspot/share/opto/memnode.cpp",
+        "test/hotspot/jtreg/compiler/arraycopy/TestCopyOfGrowZeroShrink.java"
+      ],
+      "body_excerpt": "With compact object headers, C2-compiled code can return a `byte[]` from `Arrays.copyOf()` whose bytes 1..3 are zero instead of the copied values. ### Cause With compact object headers, the base offset of a `byte[]` is 12 bytes, so the array data is not 8-byte aligned. To reach alignment, `generate_block_arraycopy()` copies the first 4 bytes separately as a mismatched `LoadI`/`StoreI` pair. `LoadNode::Identity()` can replace this `LoadI` with an existing data phi that was created for a `LoadUB` at the same offset. This happens because `PhiNode::is_same_inst_field()` does not check the width of"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34110,
+      "title": "8394686: ZGC: `ZThreadLocalAllocBuffer::_stats` update race between old and young",
+      "url": "https://github.com/openjdk/jdk/pull/34110",
+      "author": "devnexen",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-11-28T12:21:50Z",
+      "updated_at": "2026-12-08T07:46:34Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc"
+      ],
+      "modules": [
+        "GC",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "macOS"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/gc/z/zMark.cpp",
+        "src/hotspot/share/gc/z/zThreadLocalAllocBuffer.cpp",
+        "src/hotspot/share/gc/z/zThreadLocalAllocBuffer.hpp"
+      ],
+      "body_excerpt": "Young and old root marking share one per-worker `ZThreadLocalAllocBuffer::_stats`, so workers with the same id in the two generations can update, reset and publish the same slots. Keep one set of stats per generation instead. Additional testing: - [x] macOS aarch64 fastdebug, test/hotspot/jtreg/gc/z - [ ] Regular testing pipelines --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Ch"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34089,
+      "title": "8398335: JVMTI frame walks miss frames on platform and carrier threads",
+      "url": "https://github.com/openjdk/jdk/pull/34089",
+      "author": "rkennke",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-11-26T11:33:37Z",
+      "updated_at": "2026-12-08T15:15:33Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "csr",
+        "rfr",
+        "serviceability",
+        "hotspot"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/prims/jvmtiEnvBase.cpp",
+        "test/hotspot/jtreg/serviceability/jvmti/thread/GetStackTrace/GetStackTraceStackChunkTest/GetStackTraceStackChunkTest.java",
+        "test/hotspot/jtreg/serviceability/jvmti/thread/GetStackTrace/GetStackTraceStackChunkTest/libGetStackTraceStackChunkTest.cpp",
+        "test/hotspot/jtreg/serviceability/jvmti/vthread/StackTraceTransitionStressTest/StackTraceTransitionStressTest.java",
+        "test/hotspot/jtreg/serviceability/jvmti/vthread/StackTraceTransitionStressTest/libStackTraceTransitionStressTest.cpp",
+        "test/hotspot/jtreg/serviceability/jvmti/vthread/YieldedVThreadStackTest/YieldedVThreadStackTest.java",
+        "test/hotspot/jtreg/serviceability/jvmti/vthread/YieldedVThreadStackTest/libYieldedVThreadStackTest.cpp"
+      ],
+      "body_excerpt": "JVMTI stack and monitor queries on a platform or carrier thread can miss frames. The issue describes three cases. For virtual threads, the visible problem is case 2: a carrier thread during a virtual thread mount or unmount, for which JVMTI can return an empty or cut-off stack trace. Cases 1 and 3 need frames in a stack chunk of a platform thread, so only code that uses `jdk.internal.vm.Continuation` directly can reach them. This PR fixes all three in `JvmtiEnvBase`. This PR depends on JDK-8398467 (#34123), which is now intergrated and included in this branch. Without that fix, a negative-dept"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34083,
+      "title": "8398416: [ARM32] compiler/stringopts/TestStackedConcatsMany.java fails with live node limit exceeded",
+      "url": "https://github.com/openjdk/jdk/pull/34083",
+      "author": "egor-chursin",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-11-26T05:38:25Z",
+      "updated_at": "2026-12-07T21:22:55Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "构建与工具链"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/stringopts.cpp"
+      ],
+      "body_excerpt": "PhaseStringOpts builds the index into the result buffer with IdealKit::AddI. IdealKit is created with delay_all_transforms, so the AddI nodes are not folded and form a long chain. On 32-bit platforms AddPNode::Ideal walks this chain for each store address and creates new AddP nodes at every step, creating a total of O(n^2) nodes for n positions, which exceeds the node limit. On 64-bit platforms ConvI2L sits between AddI and AddP, so idealization does not happen and no extra nodes creates. The fix uses GraphKit::AddI, which calls gvn.transform immediately: (x + c1) + c2 folds into x + (c1 + c2)"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34016,
+      "title": "8396943: SIGSEGV in DefaultMethods::generate_default_methods while redefining a default method",
+      "url": "https://github.com/openjdk/jdk/pull/34016",
+      "author": "dholmes-ora",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "8 个 Review、2 条评论",
+      "created_at": "2026-11-23T04:47:13Z",
+      "updated_at": "2026-12-08T20:06:41Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T20:02:03Z",
+      "labels": [
+        "integrated",
+        "serviceability",
+        "hotspot",
+        "hotspot-jfr"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 2,
+      "reviews_today": 8,
+      "changed_files": [
+        "src/hotspot/share/classfile/classFileParser.cpp",
+        "src/hotspot/share/classfile/classFileParser.hpp",
+        "src/hotspot/share/classfile/defaultMethods.cpp",
+        "src/hotspot/share/classfile/defaultMethods.hpp",
+        "src/hotspot/share/oops/klassVtable.cpp",
+        "src/hotspot/share/oops/klassVtable.hpp",
+        "test/hotspot/jtreg/TEST.groups",
+        "test/hotspot/jtreg/serviceability/jvmti/RedefineClasses/RedefineDefaultMethods.java",
+        "test/hotspot/jtreg/serviceability/jvmti/RedefineClasses/RedefineIntf.java"
+      ],
+      "body_excerpt": "The raw `Method*` stored in `_all_mirandas` were unsafe as the `Method` could be reclaimed when class redefinition occurs. The original proposed fix was as follows: Using the code from `JfrMethodProcessor` we extracted a new helper class, `ProtectedMethods` to preserve the lifetime of the `Method`s whilst they are in use. This is used across classfile parsing, and was also needed in `JfrClassTransformer::create_new_instance_klass`. @mgronlun then suggested an alternative approach, used elsewhere in CFP and in JFR: track the klass and method id and only resolve the `Method*` when needed. That i"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33989,
+      "title": "8397379: Recursive assertions in os::print_location can prevent hs_err generation",
+      "url": "https://github.com/openjdk/jdk/pull/33989",
+      "author": "dholmes-ora",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "2 个 Review",
+      "created_at": "2026-11-20T02:29:54Z",
+      "updated_at": "2026-12-08T20:06:28Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T20:00:45Z",
+      "labels": [
+        "integrated",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/runtime/os.cpp"
+      ],
+      "body_excerpt": "Very simple fix to check the potential `markWord` is not marked prior to checking if it has a hash value. This avoids triggering the assert within `has_hash()`. Testing - tier 1 sanity Thanks --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[x\\] Change must be properly reviewed (2 reviews"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33982,
+      "title": "8397722: [REDO] Disable automatic integer spills to floating point registers on Intel platforms",
+      "url": "https://github.com/openjdk/jdk/pull/33982",
+      "author": "missa-prime",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-11-19T21:23:37Z",
+      "updated_at": "2026-12-07T18:48:20Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/x86/vm_version_x86.cpp",
+        "src/hotspot/share/opto/coalesce.cpp",
+        "src/hotspot/share/opto/reg_split.cpp"
+      ],
+      "body_excerpt": "This update consists of two parts that are described below. 1. By default, disable automatic integer spills to floating point register on Intel platforms. The rationale behind it is described in #32031. 2. Remove the `UseFPUForSpilling` flag as a guard on compiler heuristic blocks in `coalesce.cpp` and `reg_split.cpp` source files to ensure no performance regression occurs in certain corner cases. The key details are located in #33834. Please note that this is targeted for integration after the JDK v28 fork. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJD"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33979,
+      "title": "8394840: C2: assert(!value->obj_is_scalar_replaced() || realloc_failures) failed: object should be reallocated already",
+      "url": "https://github.com/openjdk/jdk/pull/33979",
+      "author": "JohnTortugo",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-11-19T20:01:16Z",
+      "updated_at": "2026-12-08T08:46:11Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/opto/output.cpp",
+        "test/hotspot/jtreg/compiler/escapeAnalysis/TestReduceAllocationAndMergeInCallee.java"
+      ],
+      "body_excerpt": "Currently, when a scalar replaced merge exists only in the JVMS of an inlined callee but its inputs are referenced by the caller, we clear `_is_root` on those inputs while building the merge in the callee scope, after an older (caller) scope had already marked them as roots. Nothing marks them back, so during a deoptimization we rematerialize only the input selected by the merge and leaves the other one null. The fix I'm proposing clears `_is_root` only for objects newly created for the merge; an input already in the object pool keeps the flag status that its older scope gave it. Tested on Lin"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33947,
+      "title": "8396868: C2: ZGC barrier elision fails for variable-index array stores on PPC64",
+      "url": "https://github.com/openjdk/jdk/pull/33947",
+      "author": "suchismith1993",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "4 条评论",
+      "created_at": "2026-11-18T14:15:19Z",
+      "updated_at": "2026-12-07T16:46:23Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "GC"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86",
+        "PPC"
+      ],
+      "comments_today": 4,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/gc/shared/c2/barrierSetC2.cpp"
+      ],
+      "body_excerpt": "JBS Issue : [JDK-8396868](https://bugs.openjdk.org/browse/JDK-8396868) `BarrierSetC2::get_base_and_offset` has a branch that walks through an AddP node when the memory operand's base is an AddP: ```cpp if (offset == 0 && base->is_Mach() && base->as_Mach()->ideal_Opcode() == Op_AddP) { ``` The `offset == 0` guard assumes that when the matcher uses an AddP as the memory operand's base, the AddP has absorbed all offset information and the operand itself contributes no displacement. This holds on x86 and aarch64, where scaled-indexed addressing lets the matcher fold the entire address expression i"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33894,
+      "title": "8397204: Turn off THPStackMitigation if MAP_STACK is mapped to VM_NOHUGEPAGE in the kernel",
+      "url": "https://github.com/openjdk/jdk/pull/33894",
+      "author": "shqking",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-11-13T14:41:26Z",
+      "updated_at": "2026-12-08T07:53:23Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/os/linux/globals_linux.hpp",
+        "src/hotspot/os/linux/os_linux.cpp",
+        "test/hotspot/jtreg/runtime/os/THPsInThreadStackPreventionTest.java"
+      ],
+      "body_excerpt": "Please help review this patch. Thanks. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer), 1 [Author](https://openjdk.org/bylaws#author)) ### Issue * [JDK-8397204](http"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33863,
+      "title": "8393511: Optimize x86 vector count trailing zeros using popcount instructions",
+      "url": "https://github.com/openjdk/jdk/pull/33863",
+      "author": "jatin-bhateja",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review、1 条评论",
+      "created_at": "2026-11-12T07:25:42Z",
+      "updated_at": "2026-12-08T09:36:52Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "Vector API",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/x86/x86.ad",
+        "test/hotspot/jtreg/compiler/lib/ir_framework/IRNode.java",
+        "test/hotspot/jtreg/compiler/lib/ir_framework/test/ApplicableIRRulesPrinter.java",
+        "test/hotspot/jtreg/compiler/vectorapi/TestVectorCountTrailingZeros.java",
+        "test/micro/org/openjdk/bench/jdk/incubator/vector/VectorCountTrailingZerosBenchmark.java"
+      ],
+      "body_excerpt": "Hi All, On x86, C2 currently implements vector count trailing zeros using following formula :- ` ctz(x) = width - clz((x - 1) & ~x) ` On targets supporting AVX-512 BITALG or AVX512_VPOPCNTDQ features , we can use following shorter identity:- ` ctz(x) = popcount(~(x | -x)) ` This will enable `vpopcntb/w` for byte/short lanes and `vpopcntd/q` for int/long lanes. Existing lowering should remain as the fallback when these CPU features are unavailable. Following are the performance number of benchmark included with the patch. ``` System: AMD EPYC 9755 128-Core Processor (Turin) Fixed frequency 2.5G"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33823,
+      "title": "8392155: [Valhalla] C2: buffer allocation elimination may lead to unsafe initialization",
+      "url": "https://github.com/openjdk/jdk/pull/33823",
+      "author": "dlunde",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、2 个 Review、11 条评论",
+      "created_at": "2026-11-10T14:55:40Z",
+      "updated_at": "2026-12-08T14:28:52Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T11:15:08Z",
+      "labels": [
+        "integrated",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 11,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/opto/callnode.cpp",
+        "src/hotspot/share/opto/callnode.hpp",
+        "src/hotspot/share/opto/escape.cpp",
+        "src/hotspot/share/opto/escape.hpp",
+        "src/hotspot/share/opto/idealGraphPrinter.cpp",
+        "src/hotspot/share/opto/loopnode.cpp",
+        "src/hotspot/share/opto/macro.cpp",
+        "src/hotspot/share/opto/valuetypenode.cpp",
+        "test/hotspot/jtreg/compiler/valhalla/valuetypes/TestValueBufferEscapeState.java"
+      ],
+      "body_excerpt": "### Issue Summary Replacing a buffer allocation by a dominating buffer allocation extends the lifetime of the dominating allocation and can, in certain cases, break the (currently implicit) C2 escape state monotonicity invariant: the escape state of an allocation can never become worse, only better. Breaking the invariant can invalidate earlier optimizations. For example, consider the below. ``` static value class Value { int field = 42; } static Object test(int index) { Value first = new Value(); // Non-escaping buffer allocation `first` Object[] array = new Object[2]; // Ensure no trivial sc"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33764,
+      "title": "8396859: SA should refer PT_NOTE to obtain Build ID",
+      "url": "https://github.com/openjdk/jdk/pull/33764",
+      "author": "YaSuenag",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "2 个 Review",
+      "created_at": "2026-11-06T02:49:35Z",
+      "updated_at": "2026-12-09T00:14:39Z",
+      "merged_at": null,
+      "closed_at": "2026-12-09T00:11:31Z",
+      "labels": [
+        "integrated",
+        "build",
+        "serviceability"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 2,
+      "changed_files": [
+        "make/common/native/DebugSymbols.gmk",
+        "make/test/JtregNativeHotspot.gmk",
+        "src/jdk.hotspot.agent/linux/native/libsaproc/salibelf.c",
+        "test/hotspot/jtreg/serviceability/sa/LingeredAppForDebuginfoTest.java",
+        "test/hotspot/jtreg/serviceability/sa/TestELFDebuginfo.java",
+        "test/hotspot/jtreg/serviceability/sa/libDebuginfoTest.c"
+      ],
+      "body_excerpt": "Currently SA would find Build ID from `SHT_NOTE` to load debuginfo file. However it does not work in some case for example, ELF binaries which does not have `.note.gnu.build-id`section. I see this case in vDSO (vdso64.so) in Linux Kernel 7.2.15-300.fc45.x86_64. This file can be handled in `debuginfod-find` - it can identify Build ID, and can download appropriate debuginfo file, but SA cannot identify it. It might not be a common case, but we can create such ELF binaries with `strip -R .note.gnu.build-id`, and it works. So it is better to support such binaries in SA. In this case, the Build ID "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33703,
+      "title": "8396567: [Valhalla] native methods can cause return calling convention mismatch",
+      "url": "https://github.com/openjdk/jdk/pull/33703",
+      "author": "rwestrel",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 个 Review、1 条评论",
+      "created_at": "2026-11-03T16:50:50Z",
+      "updated_at": "2026-12-09T11:33:27Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "C1 编译器",
+        "运行时与诊断",
+        "测试",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86",
+        "PPC",
+        "s390"
+      ],
+      "comments_today": 1,
+      "reviews_today": 3,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/c1_LIRAssembler_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/c1_MacroAssembler_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/c1_Runtime1_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/frame_aarch64.inline.hpp",
+        "src/hotspot/cpu/aarch64/gc/shared/barrierSetNMethod_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/interp_masm_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/interp_masm_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/sharedRuntime_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/templateInterpreterGenerator_aarch64.cpp",
+        "src/hotspot/cpu/arm/c1_MacroAssembler_arm.cpp",
+        "src/hotspot/cpu/arm/c1_MacroAssembler_arm.hpp",
+        "src/hotspot/cpu/arm/macroAssembler_arm.cpp",
+        "src/hotspot/cpu/arm/macroAssembler_arm.hpp",
+        "src/hotspot/cpu/arm/sharedRuntime_arm.cpp",
+        "src/hotspot/cpu/ppc/c1_MacroAssembler_ppc.cpp",
+        "src/hotspot/cpu/ppc/c1_MacroAssembler_ppc.hpp",
+        "src/hotspot/cpu/ppc/c1_Runtime1_ppc.cpp",
+        "src/hotspot/cpu/ppc/macroAssembler_ppc.cpp",
+        "src/hotspot/cpu/ppc/macroAssembler_ppc.hpp",
+        "src/hotspot/cpu/ppc/sharedRuntime_ppc.cpp",
+        "src/hotspot/cpu/riscv/c1_MacroAssembler_riscv.cpp",
+        "src/hotspot/cpu/riscv/c1_MacroAssembler_riscv.hpp",
+        "src/hotspot/cpu/riscv/c1_Runtime1_riscv.cpp",
+        "src/hotspot/cpu/riscv/macroAssembler_riscv.cpp",
+        "src/hotspot/cpu/riscv/macroAssembler_riscv.hpp",
+        "src/hotspot/cpu/riscv/sharedRuntime_riscv.cpp",
+        "src/hotspot/cpu/s390/c1_MacroAssembler_s390.cpp",
+        "src/hotspot/cpu/s390/c1_MacroAssembler_s390.hpp",
+        "src/hotspot/cpu/s390/c1_Runtime1_s390.cpp",
+        "src/hotspot/cpu/s390/macroAssembler_s390.cpp",
+        "src/hotspot/cpu/s390/macroAssembler_s390.hpp",
+        "src/hotspot/cpu/s390/sharedRuntime_s390.cpp",
+        "src/hotspot/cpu/x86/c1_LIRAssembler_x86.cpp",
+        "src/hotspot/cpu/x86/c1_MacroAssembler_x86.cpp",
+        "src/hotspot/cpu/x86/c1_Runtime1_x86.cpp",
+        "src/hotspot/cpu/x86/frame_x86.inline.hpp",
+        "src/hotspot/cpu/x86/gc/shared/barrierSetNMethod_x86.cpp",
+        "src/hotspot/cpu/x86/interp_masm_x86.cpp"
+      ],
+      "body_excerpt": "With the following classes: ``` value record V1(int x) { } class A1 { static V1 fieldV1 = new V1(42); V1 m2() { return fieldV1; } } class B1 extends A1 { native V1 m2(); } class C1 extends A1 { } ``` The following method: ``` static public int test3(A1 a) { return a.m2().x(); } ``` when compiled uses a scalarized return calling convention but if it's passed an object of type `B1`, the method `m2()` that's invoked is native and so doesn't use a scalarized calling convention. To fix that, I refactored the code so logic similar to `check_arg_supers_and_deoptimize()` can be used for return values."
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33678,
+      "title": "8396375: JFR: JNI-attached threads are missed from CPU-time sampling",
+      "url": "https://github.com/openjdk/jdk/pull/33678",
+      "author": "apangin",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "1 个 Review、2 条评论",
+      "created_at": "2026-11-02T15:06:43Z",
+      "updated_at": "2026-12-08T19:49:30Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T19:47:14Z",
+      "labels": [
+        "integrated",
+        "build",
+        "hotspot-jfr"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 2,
+      "reviews_today": 1,
+      "changed_files": [
+        "make/test/JtregNativeJdk.gmk",
+        "src/hotspot/share/jfr/support/jfrThreadLocal.cpp",
+        "test/jdk/jdk/jfr/event/profiling/TestCPUTimeSamplingJNIAttach.java",
+        "test/jdk/jdk/jfr/event/profiling/libSamplingAttach.c"
+      ],
+      "body_excerpt": "A change in JDK-8364258 broke CPU-time sampling for threads that call JNI `AttachCurrentThread` or `AttachCurrentThreadAsDaemon` while profiler is active. This PR restores the correct behavior, allowing JNI-attached threads to be sampled, whether they attach before or after enabling profiler. When a native thread is attached to the JVM, it goes directly to `_thread_in_vm` state, but `JfrThreadLocal::on_start` enabled CPU-time sampling only for `_thread_new` threads. This fix moves CPU-time sampling enablement under the `_thread_in_vm` branch, which runs both for newly created Java threads and "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33665,
+      "title": "8394577: VectorAPI: Serviceability agent is missing type support for Location::vector",
+      "url": "https://github.com/openjdk/jdk/pull/33665",
+      "author": "dev-jonghoonpark",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "1 个 Review、1 条评论",
+      "created_at": "2026-11-01T20:50:32Z",
+      "updated_at": "2026-12-09T07:35:07Z",
+      "merged_at": null,
+      "closed_at": "2026-12-09T07:34:49Z",
+      "labels": [
+        "integrated",
+        "serviceability",
+        "hotspot-runtime",
+        "compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "Vector API",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/runtime/vmStructs.cpp",
+        "src/jdk.hotspot.agent/share/classes/sun/jvm/hotspot/code/Location.java",
+        "src/jdk.hotspot.agent/share/classes/sun/jvm/hotspot/ui/classbrowser/HTMLGenerator.java",
+        "test/hotspot/jtreg/serviceability/sa/LingeredAppWithVector.java",
+        "test/hotspot/jtreg/serviceability/sa/TestVectorDebugInfoDecode.java"
+      ],
+      "body_excerpt": "When C2 scalar-replaces a Vector API object, its payload is recorded in debug info as a `Location::vector`. SA's `Location.getType()` does not recognize this type and throws \"should not reach here\" when it decodes such a location. The cause is that `vmStructs` does not export HotSpot's `Location::vector`, and SA's `Location` has no corresponding type. ## Changes - `vmStructs.cpp`: export `Location::vector` - SA `Location.java`: add `Type.VECTOR` and handle it in `getType()`, `Type.getValue()` and `printOn()` - `HTMLGenerator.java`: handle `VECTOR` in `locationAsString()` ## Testing - New test "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33624,
+      "title": "8396097: [s390] C2: Implement missing Vector nodes",
+      "url": "https://github.com/openjdk/jdk/pull/33624",
+      "author": "Harshit470250",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-10-29T06:56:48Z",
+      "updated_at": "2026-12-08T04:15:54Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "s390"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/s390/assembler_s390.hpp",
+        "src/hotspot/cpu/s390/assembler_s390.inline.hpp",
+        "src/hotspot/cpu/s390/s390.ad",
+        "test/hotspot/jtreg/compiler/vectorization/runner/BasicDoubleOpTest.java",
+        "test/hotspot/jtreg/compiler/vectorization/runner/BasicFloatOpTest.java",
+        "test/hotspot/jtreg/compiler/vectorization/runner/BasicLongOpTest.java"
+      ],
+      "body_excerpt": "This PR implements the following missing match nodes: - AbsVF, AbsVD, AbsVB, AbsVS, AbsVI, AbsVL - NegVF, NegVD - MaxV, MinV, UMaxV, UMinV - AndV, OrV, XorV - FmaVF, FmaVD - LShiftCntV, RShiftCntV, LShiftVI, LShiftVL, RShiftVI, RShiftVL, URShiftVI, URShiftVL Also some of the s390 instructions which are needed for the above match nodes are also implemented here. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33444,
+      "title": "8394869: MLKEM AVX2 and AVX512 intrinsics and improvements",
+      "url": "https://github.com/openjdk/jdk/pull/33444",
+      "author": "vpaprotsk",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review、4 条评论",
+      "created_at": "2026-10-19T16:40:02Z",
+      "updated_at": "2026-12-09T06:45:03Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot",
+        "security"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/x86/assembler_x86.cpp",
+        "src/hotspot/cpu/x86/assembler_x86.hpp",
+        "src/hotspot/cpu/x86/stubGenerator_x86_64_kyber.cpp",
+        "src/hotspot/cpu/x86/vm_version_x86.cpp",
+        "test/jdk/sun/security/provider/pqc/ML_KEM_Intrinsic_Test.java"
+      ],
+      "body_excerpt": "This provides AVX2 intrinsics for MLKEM operations. I also refactored AVX512 for code sharing. (A lot of this is similar to the MLDSA refactoring I did, and general shape follows that design) Performance: - KEMBench.MLKEM.(en|de)capsulate on AVX2 got 50-80% faster (depending on keysize and operation) - On AVX512, the intrinsics themselves were ~10-30% faster, but it doesnt really show on the top-level KEMBench.MLKEM.(en|de)capsulate (other parts of the benchmark take over, eg SHA3 which we optimized previously) --------- - [X] I confirm that I make this contribution in accordance with the [Ope"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33437,
+      "title": "8394825: C2: Use non-temporal stores for large primitive array copies in AVX2 stubs",
+      "url": "https://github.com/openjdk/jdk/pull/33437",
+      "author": "LangruiZhou",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-10-19T13:05:05Z",
+      "updated_at": "2026-12-08T04:28:27Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/x86/assembler_x86.cpp",
+        "src/hotspot/cpu/x86/assembler_x86.hpp",
+        "src/hotspot/cpu/x86/globals_x86.hpp",
+        "src/hotspot/cpu/x86/stubGenerator_x86_64_arraycopy.cpp",
+        "src/hotspot/cpu/x86/vm_version_x86.cpp",
+        "src/hotspot/cpu/x86/vm_version_x86.hpp",
+        "src/hotspot/share/code/aotCodeCache.hpp",
+        "test/hotspot/jtreg/compiler/arraycopy/TestArrayCopyNonTemporal.java",
+        "test/hotspot/jtreg/compiler/arraycopy/TestArrayCopyNonTemporalThreshold.java",
+        "test/micro/org/openjdk/bench/java/lang/ArrayCopyNonTemporal.java"
+      ],
+      "body_excerpt": "### Summary This PR adds a non-temporal store path to the x86_64 AVX2 forward primitive arraycopy stubs, extending the existing AVX-512 streaming-store approach to the AVX2 implementation and improving throughput for large streaming copies. ### Problem The existing AVX2 arraycopy implementation suffers from two major performance issues: - Unnecessary write-allocate traffic: temporal destination stores for streaming copies introduce write-allocate traffic and cache pollution - Missing streaming path in AVX2: the AVX-512 implementation already provides a streaming store path for large copies, bu"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33403,
+      "title": "8393875: [s390] Vectorise array copy stubs",
+      "url": "https://github.com/openjdk/jdk/pull/33403",
+      "author": "Harshit470250",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-10-16T08:45:43Z",
+      "updated_at": "2026-12-08T09:30:12Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "GC"
+      ],
+      "architectures": [
+        "x86",
+        "s390"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/s390/gc/z/zBarrierSetAssembler_s390.cpp",
+        "src/hotspot/cpu/s390/gc/z/zBarrierSetAssembler_s390.hpp",
+        "src/hotspot/cpu/s390/stubGenerator_s390.cpp"
+      ],
+      "body_excerpt": "This PR victorizes the conjoint copy as well as disjoint and conjoint arraycopy for zgc. For disjoint copy we are already using the mvc instructions which will out perform the vector implementation. ``` Conjoint copy Before the patch Benchmark (size) Mode Cnt Score Error Units ArrayCopyObject.conjoint_micro 31 thrpt 15 74059.126 ± 13629.810 ops/ms ArrayCopyObject.conjoint_micro 63 thrpt 15 52312.586 ± 5375.413 ops/ms ArrayCopyObject.conjoint_micro 127 thrpt 15 31167.686 ± 2310.882 ops/ms ArrayCopyObject.conjoint_micro 2047 thrpt 15 2301.107 ± 76.089 ops/ms ArrayCopyObject.conjoint_micro 4095 t"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33233,
+      "title": "8305503: Shenandoah: Adaptive Heuristics should also consider humongous free and allocation rate",
+      "url": "https://github.com/openjdk/jdk/pull/33233",
+      "author": "rgithubli",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review、1 条评论",
+      "created_at": "2026-10-06T21:19:14Z",
+      "updated_at": "2026-12-09T06:40:09Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "GC",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 1,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahAdaptiveHeuristics.cpp",
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahAdaptiveHeuristics.hpp",
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahGenerationalHeuristics.cpp",
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahHeuristics.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahFreeSet.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahFreeSet.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoah_globals.hpp",
+        "test/hotspot/jtreg/gc/shenandoah/TestHumongousHeuristics.java"
+      ],
+      "body_excerpt": "WIP. Working on stabilizing the test. The rest is ready for review. The current adaptive heuristicsin Shenandoah only considers the overall allocation. When there are humongous objects coming to the heap, it's possible that while the demand is high, it's not high enough to trigger concurrent gc and the heap is left too fragmented to accommodate requested humongous objects. We had an internal customer who experienced the scenario and Shenandoah had to rely on degen to clear out more memory. This PR introduced 3 triggers: - if the max requested humongous objects in the past gc cycle is greater t"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33197,
+      "title": "8393490: Do not scalarize allocation which has inlined OOME handler",
+      "url": "https://github.com/openjdk/jdk/pull/33197",
+      "author": "vnkozlov",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review、3 条评论",
+      "created_at": "2026-10-04T18:03:45Z",
+      "updated_at": "2026-12-09T05:35:43Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "build",
+        "hotspot",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "核心类库",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 3,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/opto/escape.cpp",
+        "src/hotspot/share/opto/escape.hpp",
+        "src/hotspot/share/opto/macro.cpp",
+        "src/hotspot/share/opto/macro.hpp",
+        "test/hotspot/jtreg/compiler/c2/irTests/scalarReplacement/AllocationMergesTests.java",
+        "test/hotspot/jtreg/compiler/c2/irTests/scalarReplacement/ScalarReplacementWithHandlerTests.java",
+        "test/jdk/ProblemList-AotJdk.txt"
+      ],
+      "body_excerpt": "The test [java/util/concurrent/locks/Lock/OOMEInAQS.java](https://github.com/openjdk/jdk/blob/master/test/jdk/java/util/concurrent/locks/Lock/OOMEInAQS.java) timed out when run with \"-XX:-TieredCompilation -XX:+UnlockDiagnosticVMOptions -XX:CompileThresholdScaling=0.01\" flags. The test checks that AQS-based locks, conditions, and `CountDownLatches` do not fail when encountering OOME. It intentionally fills Java heap to get OOME. With `-XX:CompileThresholdScaling=0.01` C2 compiles test's code and scalarize new `ConditionNode` object in `AbstractQueuedSynchronizer::newConditionNode()` using `Red"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32790,
+      "title": "8389627: Overflow in AbstractMemorySegmentImpl.copy leads to wrong behavior",
+      "url": "https://github.com/openjdk/jdk/pull/32790",
+      "author": "minborg",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-09-09T12:37:37Z",
+      "updated_at": "2026-12-07T23:34:40Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/jdk/internal/foreign/AbstractMemorySegmentImpl.java",
+        "src/java.base/share/classes/jdk/internal/foreign/Utils.java",
+        "test/jdk/java/foreign/TestSegmentCopy.java"
+      ],
+      "body_excerpt": "This PR proposes to fix a bug when dealing with overflows in one of the `AMSI::copy` overloads. The PR further proposes to relieve the inlining pressure by consolidating exception suppliers into separate static methods. Additionally, a reproducing test is proposed. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[ \\] Change must be properly reviewed (1 review required, with at least 1 "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32766,
+      "title": "8391909: Improve ConfinedSegmentPool Performance",
+      "url": "https://github.com/openjdk/jdk/pull/32766",
+      "author": "minborg",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-09-08T14:20:12Z",
+      "updated_at": "2026-12-07T23:36:49Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/jdk/internal/foreign/ArenaImpl.java",
+        "src/java.base/share/classes/jdk/internal/foreign/ConfinedSegmentPool.java",
+        "test/jdk/java/foreign/TestConfinedSegmentPool.java",
+        "test/jdk/java/foreign/TestConfinedSegmentPoolDefensiveRelease.java"
+      ],
+      "body_excerpt": "This PR proposes to improve the performance of the newly integrated confined arena cache. Confined arenas now remember the platform pool array and the pool array index used for pool acquisition. Upon closing the arena, the pool can be returned (in most cases) directly to the correct index in the confined arena cache. If the opportunistic pool index is occupied, the logic falls back to the regular path, which scans the array for an empty slot. The PR additionally proposes to add a test to make sure the unusual release path works correctly. --------- - [x] I confirm that I make this contribution"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32716,
+      "title": "8391789: Collector for ListFormat",
+      "url": "https://github.com/openjdk/jdk/pull/32716",
+      "author": "amaembo",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-09-05T10:06:30Z",
+      "updated_at": "2026-12-07T23:51:48Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "csr",
+        "rfr",
+        "core-libs",
+        "i18n"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/text/ListFormat.java",
+        "src/java.base/share/classes/java/util/stream/Collectors.java",
+        "test/jdk/java/text/Format/ListFormat/TestListFormat.java",
+        "test/jdk/java/util/stream/CollectorJoiningLocalizedTest.java"
+      ],
+      "body_excerpt": "Collectors joiningConjunctively and joiningDisjunctively were added to Collectors. In addition, we have ListFormat.toCollector to convert any ListFormat. For testing, I tested a couple of scenarios and a few corner cases (empty stream, null element, parallel stream) in a simple non-parameterized JUnit test. I believe that it's enough, given that the implementation is trivial, and ListFormat itself, as well as Stream API is already thoroughly tested by other tests. Tell me if you feel that some testing scenarios are missing, I'll happily add them. --------- - [x] I confirm that I make this cont"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32682,
+      "title": "8391745: Shenandoah: Improve heap uncommit elasticity",
+      "url": "https://github.com/openjdk/jdk/pull/32682",
+      "author": "shipilev",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "6 个 Review",
+      "created_at": "2026-09-03T13:08:50Z",
+      "updated_at": "2026-12-08T10:56:40Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "GC"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 0,
+      "reviews_today": 6,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahCompactHeuristics.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahControlThread.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalControlThread.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeapRegion.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeapRegion.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahUncommitThread.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahUncommitThread.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahUtils.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahUtils.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoah_globals.hpp"
+      ],
+      "body_excerpt": "I noticed in workloads that have explicit GCs and low (or unset) Xms that we uncommit very aggressively, which eats performance. This change rewrites uncommit code, to improve on these: 1. Immediate uncommits are harmful, make them softer. On explicit or soft-max request, we immediately uncommit all eligible regions. This is very prominently seen in Dacapo tests that request explicit GC for the sake of pre-iteration cleanup. This shows that well-intended request can have major impact on application performance. New code drives uncommit within `ShenandoahUncommitDuration` time window, allowing "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32229,
+      "title": "8323421: IsSameObject keeps the referent of a weak global reference alive with -Xcheck:jni",
+      "url": "https://github.com/openjdk/jdk/pull/32229",
+      "author": "shivshah-oracle",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、4 个 Review、9 条评论",
+      "created_at": "2026-08-06T05:52:57Z",
+      "updated_at": "2026-12-08T15:32:01Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T15:31:46Z",
+      "labels": [
+        "integrated",
+        "serviceability",
+        "hotspot-runtime",
+        "hotspot",
+        "hotspot-gc"
+      ],
+      "modules": [
+        "GC",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 9,
+      "reviews_today": 4,
+      "changed_files": [
+        "src/hotspot/share/prims/jniCheck.cpp",
+        "test/hotspot/jtreg/runtime/jni/checked/TestCheckedIsSameObject.java",
+        "test/hotspot/jtreg/runtime/jni/checked/libTestCheckedIsSameObject.c",
+        "test/hotspot/jtreg/serviceability/jvmti/HeapMonitor/MyPackage/HeapMonitorThreadTest.java"
+      ],
+      "body_excerpt": "The test can run out of heap with -Xcheck:jni and ZGC. The cause is in the checked IsSameObject, not in the test. The checked wrapper validates its arguments by resolving them, and for a weak global ref that keeps the referent alive while a GC is marking. The unchecked IsSameObject has not done that since JDK 12. The HeapMonitor agent keeps a weak global ref for every sampled object and compares them against null after a GC. With -Xcheck:jni those compares kept the sampled objects alive. Now the wrapper only checks that the handles are valid. It does not resolve them. A bad handle gets the sam"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32118,
+      "title": "8388713: CodeCache initialization asserts when rounding up boundary values for CodeHeap flags",
+      "url": "https://github.com/openjdk/jdk/pull/32118",
+      "author": "Sorna-Sarathi",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-07-31T05:33:57Z",
+      "updated_at": "2026-12-08T05:58:29Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/runtime/flags/jvmFlagAccess.cpp",
+        "src/hotspot/share/runtime/flags/jvmFlagConstraintsRuntime.cpp",
+        "src/hotspot/share/runtime/flags/jvmFlagConstraintsRuntime.hpp",
+        "src/hotspot/share/runtime/globals.hpp",
+        "test/hotspot/jtreg/compiler/codecache/CheckSegmentedCodeCache.java",
+        "test/hotspot/jtreg/compiler/codecache/CheckUpperLimit.java"
+      ],
+      "body_excerpt": "Validate code heap size flags using flag constraints to prevent assertion crash. Allows graceful exit with proper error message. Affected flags: ProfiledCodeHeapSize, NonProfiledCodeHeapSize, NonNMethodCodeHeapSize, HotCodeHeapSize CodeCacheExpansionSize. Before this fix, passing an extremely large value (e.g. SIZE_MAX) caused a JVM crash with assert(can_align_up(size, alignment)) failed: precondition. After this fix, the same input is rejected at flag parse time before any initialization runs, and the JVM exits gracefully with descriptive error message: > size_t ProfiledCodeHeapSize=184467440"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32113,
+      "title": "8396056: Ship Vector classes as value classes for preview",
+      "url": "https://github.com/openjdk/jdk/pull/32113",
+      "author": "liach",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-07-31T01:46:02Z",
+      "updated_at": "2026-12-09T04:37:37Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "build",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "Vector API",
+        "核心类库",
+        "构建与工具链",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "make/modules/java.base/gensrc/GensrcValueClasses.gmk",
+        "make/modules/jdk.incubator.vector/Gensrc.gmk",
+        "make/modules/jdk.incubator.vector/gensrc/GensrcValueClasses.gmk",
+        "src/hotspot/share/opto/graphKit.cpp",
+        "src/hotspot/share/opto/graphKit.hpp",
+        "src/hotspot/share/opto/node.hpp",
+        "src/hotspot/share/opto/phaseX.cpp",
+        "src/hotspot/share/opto/vector.cpp",
+        "src/hotspot/share/opto/vectornode.cpp",
+        "src/hotspot/share/opto/vectornode.hpp",
+        "src/java.base/share/classes/jdk/internal/vm/vector/VectorSupport.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/AbstractMask.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/AbstractShuffle.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/AbstractVector.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/ByteVector.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/ByteVector128.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/ByteVector256.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/ByteVector512.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/ByteVector64.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/ByteVectorMax.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/DoubleVector.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/DoubleVector128.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/DoubleVector256.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/DoubleVector512.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/DoubleVector64.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/DoubleVectorMax.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/Float16.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/Float16Vector.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/Float16Vector128.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/Float16Vector256.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/Float16Vector512.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/Float16Vector64.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/Float16VectorMax.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/FloatVector.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/FloatVector128.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/FloatVector256.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/FloatVector512.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/FloatVector64.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/FloatVectorMax.java",
+        "src/jdk.incubator.vector/share/classes/jdk/incubator/vector/IntVector.java"
+      ],
+      "body_excerpt": "Represent Vector API payload objects (`Vector`, `VectorMask`, `VectorShuffle`) and `Float16` as value objects when preview features are enabled. This makes them more closely resemble the SIMD registers they try to model. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32103,
+      "title": "8389453: [unix] Avoid unused variables warnings in libj2pkcs11 and adjust malloc rv handling",
+      "url": "https://github.com/openjdk/jdk/pull/32103",
+      "author": "MBaesken",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "7 个 Review",
+      "created_at": "2026-07-30T12:49:24Z",
+      "updated_at": "2026-12-08T14:35:39Z",
+      "merged_at": null,
+      "closed_at": "2026-08-03T06:48:09Z",
+      "labels": [
+        "integrated",
+        "build",
+        "security"
+      ],
+      "modules": [
+        "构建与工具链"
+      ],
+      "architectures": [
+        "Windows"
+      ],
+      "comments_today": 0,
+      "reviews_today": 7,
+      "changed_files": [
+        "make/modules/jdk.crypto.cryptoki/Lib.gmk",
+        "src/jdk.crypto.cryptoki/unix/native/libj2pkcs11/p11_md.c"
+      ],
+      "body_excerpt": "[JDK-8388872](https://bugs.openjdk.org/browse/JDK-8388872) fixed some issues in the windows pkcs11 native coding, but seems they are also present in the separate unix coding. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 31742,
+      "title": "8380361: Display -XshowSettings configuration data via jcmd",
+      "url": "https://github.com/openjdk/jdk/pull/31742",
+      "author": "kieran-farrell",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "2 个 Review、5 条评论",
+      "created_at": "2026-07-01T18:18:56Z",
+      "updated_at": "2026-12-08T16:14:21Z",
+      "merged_at": null,
+      "closed_at": "2026-12-08T16:13:55Z",
+      "labels": [
+        "integrated",
+        "serviceability",
+        "hotspot",
+        "core-libs",
+        "security"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/share/classfile/vmSymbols.hpp",
+        "src/hotspot/share/services/diagnosticCommand.cpp",
+        "src/hotspot/share/services/diagnosticCommand.hpp",
+        "src/java.base/share/classes/jdk/internal/settings/SecuritySettings.java",
+        "src/java.base/share/classes/jdk/internal/settings/ShowSettings.java",
+        "src/java.base/share/classes/sun/launcher/LauncherHelper.java",
+        "src/java.base/share/native/libjli/java.c",
+        "src/jdk.jcmd/share/man/jcmd.md",
+        "test/jdk/java/security/Security/SecurityPropFile/ExtraFileAndIncludes.java",
+        "test/jdk/sun/tools/jcmd/TestJcmdShowSettings.java",
+        "test/jdk/tools/launcher/Settings.java"
+      ],
+      "body_excerpt": "This patch adds a new jcmd diagnostic command, `VM.show_settings`, to make the existing -`XshowSettings` output available from a running VM. The command accepts the same sections as`XshowSettings` (all, vm, properties, locale, security, system, security:all, security:properties, security:providers, security:tls). HotSpot registers the new diagnostic command, validates the requested section, then calls into `sun.launcher.LauncherHelper` to reuse the existing show settings formatting and return the result as bytes for the jcmd stream. The VM settings path also passes hotspots `InitialHeapSize`, "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 31479,
+      "title": "8384135: C2: AArch64: Implement compressed jump table support with relative offsets",
+      "url": "https://github.com/openjdk/jdk/pull/31479",
+      "author": "fg1417",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-06-11T12:36:08Z",
+      "updated_at": "2026-12-08T03:02:59Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "merge-conflict",
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86",
+        "PPC",
+        "s390"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64.ad",
+        "src/hotspot/cpu/aarch64/c2_MacroAssembler_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/c2_MacroAssembler_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/matcher_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/vm_version_aarch64.cpp",
+        "src/hotspot/cpu/arm/matcher_arm.hpp",
+        "src/hotspot/cpu/ppc/matcher_ppc.hpp",
+        "src/hotspot/cpu/riscv/matcher_riscv.hpp",
+        "src/hotspot/cpu/s390/matcher_s390.hpp",
+        "src/hotspot/cpu/x86/matcher_x86.hpp",
+        "src/hotspot/share/adlc/output_c.cpp",
+        "src/hotspot/share/asm/assembler.cpp",
+        "src/hotspot/share/asm/assembler.hpp",
+        "src/hotspot/share/asm/codeBuffer.cpp",
+        "src/hotspot/share/asm/codeBuffer.hpp",
+        "src/hotspot/share/opto/c2_globals.hpp",
+        "src/hotspot/share/opto/constantTable.cpp",
+        "src/hotspot/share/opto/machnode.cpp",
+        "src/hotspot/share/opto/machnode.hpp",
+        "src/hotspot/share/opto/output.cpp",
+        "src/hotspot/share/opto/output.hpp",
+        "src/hotspot/share/opto/parse2.cpp",
+        "test/hotspot/jtreg/compiler/c2/TestJumpTable.java",
+        "test/micro/org/openjdk/bench/vm/compiler/JumpTableSwitch.java"
+      ],
+      "body_excerpt": "8384135: C2: AArch64: Implement compressed jump table support with relative offsets This patch adds jump table support to the `AArch64` backend in C2. In the current implementation, jump table entries stored full target addresses, which increased constant table size and code cache pressure. This change introduces a more compact encoding on `AArch64` by storing offsets relative to the beginning of the jump table, which locates after the jump instruction: ``` compressed_offset = (target_address - jump_table_address) >> exact_log2(instruction_size) ``` The jump table entry size is selected based "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 31301,
+      "title": "8380448: Split VM_Version::get_processor_features() in vm_version_x86.cpp into multiple helper routines",
+      "url": "https://github.com/openjdk/jdk/pull/31301",
+      "author": "ashu-mehra",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-05-27T20:19:36Z",
+      "updated_at": "2026-12-07T19:44:38Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/x86/globals_x86.hpp",
+        "src/hotspot/cpu/x86/vm_version_x86.cpp",
+        "src/hotspot/cpu/x86/vm_version_x86.hpp"
+      ],
+      "body_excerpt": "This patch is reorganizing the code to split `get_processor_features()` into multiple helper functions. Details are present in the issue https://bugs.openjdk.org/browse/JDK-8380448. It should not change the behavior of any VM flag, except `UseVectorizedHashCodeIntrinsic`. The earlier code always set `UseVectorizedHashCodeIntrinsic` to `true` if UseAVX >= 2. That means specifying `-XX:-UseVectorizedHashCodeIntrinsic` on command line wouldn't disable use of this intrinsic. This looks like a bug and has been fixed in this patch. --------- - [x] I confirm that I make this contribution in accordanc"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 31011,
+      "title": "8378084: Implement JEP 528: Post-Mortem Crash Analysis with jcmd",
+      "url": "https://github.com/openjdk/jdk/pull/31011",
+      "author": "kevinjwalls",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-05-01T15:37:12Z",
+      "updated_at": "2026-12-08T10:48:08Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "build",
+        "serviceability",
+        "hotspot"
+      ],
+      "modules": [
+        "GC",
+        "运行时与诊断",
+        "构建与工具链",
+        "测试",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "x86",
+        "macOS",
+        "Windows"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "make/modules/jdk.attach/Lib.gmk",
+        "src/hotspot/os/linux/os_linux.cpp",
+        "src/hotspot/os/linux/os_linux.hpp",
+        "src/hotspot/os/posix/mutex_posix.hpp",
+        "src/hotspot/os/posix/os_posix.cpp",
+        "src/hotspot/os/posix/threadLocalStorage_posix.cpp",
+        "src/hotspot/os/windows/mutex_windows.hpp",
+        "src/hotspot/os/windows/os_windows.cpp",
+        "src/hotspot/os/windows/threadLocalStorage_windows.cpp",
+        "src/hotspot/share/classfile/stringTable.cpp",
+        "src/hotspot/share/classfile/stringTable.hpp",
+        "src/hotspot/share/classfile/symbolTable.cpp",
+        "src/hotspot/share/classfile/symbolTable.hpp",
+        "src/hotspot/share/gc/shared/gcVMOperations.cpp",
+        "src/hotspot/share/jfr/periodic/jfrPeriodic.cpp",
+        "src/hotspot/share/runtime/abstract_vm_version.cpp",
+        "src/hotspot/share/runtime/javaThread.cpp",
+        "src/hotspot/share/runtime/mutex.cpp",
+        "src/hotspot/share/runtime/mutex.hpp",
+        "src/hotspot/share/runtime/os.hpp",
+        "src/hotspot/share/runtime/revivalDiagnostic.cpp",
+        "src/hotspot/share/runtime/revivalDiagnostic.hpp",
+        "src/hotspot/share/runtime/thread.cpp",
+        "src/hotspot/share/runtime/thread.hpp",
+        "src/hotspot/share/runtime/threadLocalStorage.hpp",
+        "src/hotspot/share/runtime/vmThread.cpp",
+        "src/hotspot/share/services/diagnosticCommand.cpp",
+        "src/hotspot/share/services/diagnosticFramework.cpp",
+        "src/hotspot/share/services/diagnosticFramework.hpp",
+        "src/hotspot/share/services/heapDumper.cpp",
+        "src/hotspot/share/utilities/debug.hpp",
+        "src/hotspot/share/utilities/defaultStream.hpp",
+        "src/hotspot/share/utilities/exceptions.cpp",
+        "src/hotspot/share/utilities/ostream.cpp",
+        "src/hotspot/share/utilities/ostream.hpp",
+        "src/hotspot/share/utilities/vmError.cpp",
+        "src/hotspot/share/utilities/vmError.hpp",
+        "src/jdk.attach/aix/classes/sun/tools/attach/CoreDumpAttachProviderImpl.java",
+        "src/jdk.attach/aix/classes/sun/tools/attach/VirtualMachineImpl.java",
+        "src/jdk.attach/linux/classes/sun/tools/attach/AttachProviderImpl.java"
+      ],
+      "body_excerpt": "This implements \"jcmd on core files\" for Linux, and for MiniDumps on Windows (MacOS is \"future work\"). jcmd \"revives\" the VM memory and .so/.dll from the core/minidump, and runs the existing native diagnostic command parser and command implementations. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 26093,
+      "title": "8361207: Build native Windows ARM64 MSI packages",
+      "url": "https://github.com/openjdk/jdk/pull/26093",
+      "author": "infeo",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "4 个 Review、2 条评论",
+      "created_at": "2025-07-02T11:15:00Z",
+      "updated_at": "2026-12-08T17:46:13Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86",
+        "Windows"
+      ],
+      "comments_today": 2,
+      "reviews_today": 4,
+      "changed_files": [
+        "src/jdk.jpackage/share/classes/jdk/jpackage/internal/summary/StandardProperty.java",
+        "src/jdk.jpackage/windows/classes/jdk/jpackage/internal/WinBundlingEnvironment.java",
+        "src/jdk.jpackage/windows/classes/jdk/jpackage/internal/WinMsiPackageBuilder.java",
+        "src/jdk.jpackage/windows/classes/jdk/jpackage/internal/WinMsiPackager.java",
+        "src/jdk.jpackage/windows/classes/jdk/jpackage/internal/WixPipeline.java",
+        "src/jdk.jpackage/windows/classes/jdk/jpackage/internal/resources/WinResources.properties",
+        "src/jdk.jpackage/windows/classes/jdk/jpackage/internal/resources/main.wxs",
+        "src/jdk.jpackage/windows/classes/jdk/jpackage/internal/resources/overrides.wxi",
+        "test/jdk/tools/jpackage/helpers/jdk/jpackage/test/MsiDatabase.java",
+        "test/jdk/tools/jpackage/helpers/jdk/jpackage/test/WindowsHelper.java",
+        "test/jdk/tools/jpackage/junit/share/jdk.jpackage/jdk/jpackage/internal/summary/StandardSummaryTest.java",
+        "test/jdk/tools/jpackage/junit/windows/jdk.jpackage/jdk/jpackage/internal/WinMsiPackageBuilderTest.java",
+        "test/jdk/tools/jpackage/junit/windows/junit.java",
+        "test/jdk/tools/jpackage/resources/msi-export.js",
+        "test/jdk/tools/jpackage/windows/WinMsiPlatformTest.java",
+        "test/jdk/tools/jpackage/windows/WinUpgradeUUIDTest.java"
+      ],
+      "body_excerpt": "Add support for native ARM64 Windows MSI pacakges to jpackage. For some reasoning and more info, check out the ticket on JBS: https://bugs.openjdk.org/browse/JDK-8361207. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whi"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 23934,
+      "title": "8351351: Pre-hash mode, context string, etc for ML-DSA",
+      "url": "https://github.com/openjdk/jdk/pull/23934",
+      "author": "wangweij",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2025-03-06T15:12:54Z",
+      "updated_at": "2026-12-09T04:19:11Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "security"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/sun/security/provider/ML_DSA.java",
+        "src/java.base/share/classes/sun/security/provider/ML_DSA_Impls.java",
+        "src/java.base/share/classes/sun/security/provider/NamedSignature.java",
+        "src/java.base/share/classes/sun/security/provider/SignatureMessageAccumulator.java",
+        "src/java.base/share/classes/sun/security/util/InternalSignatureParameterSpec.java",
+        "test/jdk/sun/security/provider/ML-DSA/Parameters.java",
+        "test/jdk/sun/security/provider/acvp/Launcher.java",
+        "test/jdk/sun/security/provider/acvp/ML_DSA_Test.java",
+        "test/jdk/sun/security/provider/named/NamedEdDSA.java"
+      ],
+      "body_excerpt": "Add a new `SignatureParameterSpec` internal API to fully utilize the capabilities of ML-DSA. The updated ACVP test demonstrates its usage. The new API is internal because it's not yet clear how to provide this feature to users. A key should not be shared between plain ML-DSA and HashML-DSA, but context can. Features like `internal` and `externalMu` should only be used for very special occasions. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 21656,
+      "title": "8342870: Errors related to unused code on Windows after 8339120 in accessibility",
+      "url": "https://github.com/openjdk/jdk/pull/21656",
+      "author": "TheShermanTanker",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2024-10-23T05:17:33Z",
+      "updated_at": "2026-12-08T08:31:15Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "merge-conflict",
+        "client"
+      ],
+      "modules": [
+        "其他"
+      ],
+      "architectures": [
+        "x86",
+        "Windows"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/jdk.accessibility/windows/native/bridge/AccessBridgeCalls.c",
+        "src/jdk.accessibility/windows/native/jabswitch/jabswitch.cpp",
+        "src/jdk.accessibility/windows/native/jaccessinspector/jaccessinspector.cpp",
+        "src/jdk.accessibility/windows/native/jaccesswalker/jaccesswalker.cpp",
+        "src/jdk.accessibility/windows/native/libjavaaccessbridge/AccessBridgeATInstance.cpp",
+        "src/jdk.accessibility/windows/native/libjavaaccessbridge/AccessBridgeJavaEntryPoints.cpp",
+        "src/jdk.accessibility/windows/native/libjavaaccessbridge/JavaAccessBridge.cpp",
+        "src/jdk.accessibility/windows/native/libwindowsaccessbridge/AccessBridgeEventHandler.cpp",
+        "src/jdk.accessibility/windows/native/libwindowsaccessbridge/AccessBridgeJavaVMInstance.cpp"
+      ],
+      "body_excerpt": "After 8339120, gcc began catching many different instances of unused code in the Windows specific codebase. Some of these seem to be bugs. I've taken the effort to mark out all the relevant globals and locals that trigger the unused warnings and addressed all of them by commenting out the code as appropriate. I am confident that in many cases this simplistic approach of commenting out code does not fix the underlying issue, and the warning actually found a bug that should be fixed. In these instances, I will be aiming to fix these bugs with help from reviewers, so I recommend anyone reviewing "
+    }
+  ]
+}

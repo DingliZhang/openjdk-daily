@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 GITHUB_API = "https://api.github.com"
 MODELS_API = "https://models.github.ai/inference/chat/completions"
+OPENAI_RESPONSES_API = "https://api.openai.com/v1/responses"
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 DATA = ROOT / "data"
@@ -433,7 +434,29 @@ def build_model_input(
     return compact, encoded_size
 
 
-def call_model(token: str, model: str, report_day: date, pulls: list[PullActivity]) -> str:
+def model_json(response: requests.Response, provider: str) -> dict[str, Any]:
+    if not response.ok:
+        raise RuntimeError(f"{provider} 返回 HTTP {response.status_code}")
+    try:
+        payload = response.json()
+    except ValueError:
+        raise RuntimeError(
+            f"{provider} 返回 HTTP {response.status_code}，但响应不是有效 JSON"
+        ) from None
+    if not isinstance(payload, dict):
+        raise RuntimeError(f"{provider} 返回的 JSON 结构无效")
+    return payload
+
+
+def call_model(
+    token: str,
+    model: str,
+    report_day: date,
+    pulls: list[PullActivity],
+    *,
+    openai_key: str = "",
+) -> str:
+    provider = "OpenAI API" if openai_key else "GitHub Models"
     system_prompt = """你是 OpenJDK 技术日报编辑。只能根据输入 JSON 中的事实写作。
 不得虚构 PR、Issue、作者、公司、性能数据、评审结论或技术影响。
 厂商字段为“未归属”时，不得猜测作者所属公司。
@@ -462,7 +485,6 @@ def call_model(token: str, model: str, report_day: date, pulls: list[PullActivit
         (15, 24_000),
         (8, 12_000),
     )
-    last_error = ""
 
     for attempt_number, (max_pulls, max_json_bytes) in enumerate(attempts, start=1):
         compact, compact_bytes = build_model_input(
@@ -479,70 +501,67 @@ def call_model(token: str, model: str, report_day: date, pulls: list[PullActivit
             f"{json.dumps(compact, ensure_ascii=False, separators=(',', ':'))}"
         )
 
-        request_payload = {
-            "model": model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": 0.2,
-            "max_tokens": 1800,
-        }
-        request_bytes = len(
-            json.dumps(request_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-        )
-
-        print(
-            "GitHub Models request "
-            f"{attempt_number}/{len(attempts)}: "
-            f"{len(compact)}/{len(pulls)} PRs, "
-            f"{compact_bytes} JSON bytes, "
-            f"{request_bytes} total request bytes"
-        )
-
-        response = requests.post(
-            MODELS_API,
-            headers={
+        if openai_key:
+            endpoint = OPENAI_RESPONSES_API
+            headers = {"Authorization": f"Bearer {openai_key}"}
+            request_payload = {
+                "model": os.environ.get("OPENAI_MODEL", "").strip() or "gpt-5.4-mini",
+                "instructions": system_prompt,
+                "input": user_prompt,
+                "max_output_tokens": 2200,
+                "store": False,
+            }
+        else:
+            endpoint = MODELS_API
+            headers = {
                 "Accept": "application/vnd.github+json",
                 "Authorization": f"Bearer {token}",
-                "Content-Type": "application/json",
                 "X-GitHub-Api-Version": "2022-11-28",
-            },
-            json=request_payload,
-            timeout=120,
+            }
+            request_payload = {
+                "model": model,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                "temperature": 0.2,
+                "max_tokens": 1800,
+            }
+
+        print(
+            f"{provider} request {attempt_number}/{len(attempts)}: "
+            f"{len(compact)}/{len(pulls)} PRs, {compact_bytes} JSON bytes"
         )
+        try:
+            response = requests.post(
+                endpoint, headers=headers, json=request_payload, timeout=120, allow_redirects=False
+            )
+        except requests.RequestException as exc:
+            raise RuntimeError(f"{provider} 请求失败（{type(exc).__name__}）") from None
 
         if response.status_code == 413:
-            last_error = (
-                f"HTTP 413 on attempt {attempt_number}: "
-                f"{safe_text(response.text, 500) or 'Payload Too Large'}"
-            )
-            print(
-                f"Warning: {last_error}; retrying with a smaller payload.",
-                file=sys.stderr,
-            )
+            print(f"Warning: {provider} returned HTTP 413; reducing the payload.", file=sys.stderr)
             continue
 
-        if not response.ok:
-            raise RuntimeError(
-                f"GitHub Models returned HTTP {response.status_code}: "
-                f"{safe_text(response.text, 1000)}"
+        payload = model_json(response, provider)
+        if openai_key:
+            if payload.get("status") != "completed":
+                raise RuntimeError(f"{provider} 未返回完整的技术观察")
+            value = "\n".join(
+                part["text"]
+                for item in payload.get("output", [])
+                if item.get("type") == "message"
+                for part in item.get("content", [])
+                if part.get("type") == "output_text" and isinstance(part.get("text"), str)
             )
+        else:
+            choices = payload.get("choices") or []
+            value = choices[0].get("message", {}).get("content") if choices else None
+        if not isinstance(value, str) or not value.strip():
+            raise RuntimeError(f"{provider} 返回空的技术观察")
+        return value.strip()
 
-        payload = response.json()
-        choices = payload.get("choices") or []
-        if not choices:
-            raise RuntimeError("GitHub Models returned no choices")
-
-        content = choices[0].get("message", {}).get("content", "").strip()
-        if not content:
-            raise RuntimeError("GitHub Models returned empty content")
-        return content
-
-    raise RuntimeError(
-        "GitHub Models request remained too large after three reductions. "
-        f"Last error: {last_error}"
-    )
+    raise RuntimeError(f"{provider} 在三次缩减输入后仍返回 HTTP 413")
 
 
 def fallback_observation(pulls: list[PullActivity], error: str) -> str:
@@ -552,7 +571,7 @@ def fallback_observation(pulls: list[PullActivity], error: str) -> str:
         "## 三、当日技术观察",
         "",
         "!!! warning \"AI 分析暂不可用\"",
-        f"    本次 GitHub Models 调用失败，已保留确定性统计和 PR 明细。错误摘要：`{safe_text(error, 220)}`",
+        f"    本次 AI 分析失败，已保留确定性统计和 PR 明细。错误摘要：`{safe_text(error, 220)}`",
         "",
         "### 值得关注的变化",
         "",
@@ -582,7 +601,7 @@ def fallback_observation(pulls: list[PullActivity], error: str) -> str:
             "",
             "### 后续关注",
             "",
-            "- 等待下一次定时运行重试 GitHub Models。",
+            "- 等待下一次定时运行重试 AI 分析。",
         ]
     )
     return "\n".join(lines)
@@ -594,6 +613,7 @@ def write_report(
     repositories: list[str],
     pulls: list[PullActivity],
     ai_section: str,
+    ai_source: str,
 ) -> Path:
     total = len(pulls)
     merged = [pull for pull in pulls if pull.state == "已合并"]
@@ -625,7 +645,7 @@ def write_report(
 
 > 数据范围：`{", ".join(repositories)}`  
 > 报告时区：`{timezone_name}`  
-> 生成方式：GitHub API 确定性统计 + GitHub Models 技术观察
+> 生成方式：GitHub API 确定性统计 · {ai_source}
 
 ## 一、当日概览
 
@@ -818,16 +838,21 @@ def main() -> int:
     pulls.sort(key=lambda item: (item.repository, -item.number))
     print(f"Collected {len(pulls)} active PRs.")
 
+    openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    provider = "OpenAI API" if openai_key else "GitHub Models"
+    ai_source = f"{provider} 技术观察"
     try:
-        ai_section = call_model(token, args.model, report_day, pulls)
+        ai_section = call_model(token, args.model, report_day, pulls, openai_key=openai_key)
         if not ai_section.startswith("## 三、当日技术观察"):
             ai_section = "## 三、当日技术观察\n\n" + ai_section
     except Exception as exc:
-        failures.append(f"GitHub Models: {exc}")
-        print(f"Warning: model call failed: {exc}", file=sys.stderr)
-        ai_section = fallback_observation(pulls, str(exc))
+        error = str(exc) if isinstance(exc, RuntimeError) else f"{provider} 响应异常（{type(exc).__name__}）"
+        failures.append(error)
+        print(f"Warning: {error}", file=sys.stderr)
+        ai_section = fallback_observation(pulls, error)
+        ai_source = "基础日报（AI 分析不可用）"
 
-    report_path = write_report(report_day, args.timezone, repositories, pulls, ai_section)
+    report_path = write_report(report_day, args.timezone, repositories, pulls, ai_section, ai_source)
     data_path = write_data(report_day, pulls)
     update_archive(report_day, pulls)
 

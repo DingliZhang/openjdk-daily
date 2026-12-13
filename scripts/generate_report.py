@@ -769,6 +769,13 @@ def main() -> int:
         print("--date must use YYYY-MM-DD", file=sys.stderr)
         return 2
 
+    report_path = DOCS / "reports" / str(report_day.year) / f"{report_day.isoformat()}.md"
+    if report_path.is_file() and report_path.read_text(encoding="utf-8").startswith(
+        "<!-- openjdk-daily: imported multi-source report -->"
+    ):
+        print(f"Keeping imported report {report_path.relative_to(ROOT)} for Pages deployment.")
+        return 0
+
     day_start_local = datetime.combine(report_day, time.min, tzinfo=zone)
     day_end_local = day_start_local + timedelta(days=1)
     day_start = day_start_local.astimezone(timezone.utc)

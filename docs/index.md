@@ -4,24 +4,23 @@
 
 ## 最新日报
 
-### [2026-12-12](reports/2026/2026-12-12.md)
+### [2026-12-13](reports/2026/2026-12-13.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 42 |
+| 有活动的 PR | 27 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 3 |
-| 活跃贡献者 | 32 |
+| RISC-V 相关 PR | 2 |
+| 活跃贡献者 | 13 |
 
 ## 今日关注
 
-- [#34208](https://github.com/openjdk/jdk/pull/34208) 8365196: [Windows] EPYC 9J14 AVX vector corruption during polling-page safepoint handling（2 条评论）
-- [#34097](https://github.com/openjdk/jdk/pull/34097) 8353851: [Valhalla] C1: Branches added for check_flat_array are opaque to the register allocator（有更新）
-- [#32973](https://github.com/openjdk/jdk/pull/32973) 8392333: RISC-V: Use RVV to improve indexof intrinsic（1 条评论）
-- [#34362](https://github.com/openjdk/jdk/pull/34362) 8399819: HotSpot calls abs() on jlong, float and double values, which is int abs(int) where the C++ overloads are not in scope（新建、5 条评论）
-- [#34361](https://github.com/openjdk/jdk/pull/34361) 8399750: (coll) Reversed LinkedHashSet does not preserve encounter order in parallel streams（新建、4 条评论）
-- [#34360](https://github.com/openjdk/jdk/pull/34360) 8399813: Bound heap growth to commit headroom on Windows（新建、5 条评论）
-- [#34359](https://github.com/openjdk/jdk/pull/34359) 8399230: [Valhalla] x64: C1 scalarized entry loads a 32-bit int stack argument with a 64-bit mov（新建、1 个 Review、8 条评论）
-- [#34358](https://github.com/openjdk/jdk/pull/34358) 8399719: Add support for mold linker（新建、5 个 Review、6 条评论）
+- [#34367](https://github.com/openjdk/jdk/pull/34367) 8399841: RISC-V: Fix NativeCall verification race during JAL/JALR patching（新建、5 条评论）
+- [#33644](https://github.com/openjdk/jdk/pull/33644) 8396162: RISC-V: Optimize ZGC stores of constant null（2 个 Review、1 条评论）
+- [#34372](https://github.com/openjdk/jdk/pull/34372) 8399761: [Valhalla] C2: checkcast to an unrelated value class replaces a nullable value object with a null object of the target class（新建、6 条评论）
+- [#34371](https://github.com/openjdk/jdk/pull/34371) 8399837: Zero release build with clang fails on unused labels in bytecodeInterpreter.cpp（新建、6 条评论）
+- [#34370](https://github.com/openjdk/jdk/pull/34370) 8399838: A build without C2 fails with clang on the MethodHot comparison in CodeCache::heap_available()（新建、6 条评论）
+- [#34369](https://github.com/openjdk/jdk/pull/34369) 8399843: ZGC: AArch64: Use Instruction_aarch64::patch to patch nmethod barriers（新建、5 条评论）
+- [#34368](https://github.com/openjdk/jdk/pull/34368) 8399842: AArch64: Align MacroAssembler::compare_eq with declaration/convention（新建、5 条评论）
 
-[查看完整日报](reports/2026/2026-12-12.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-13.md) · [浏览全部历史](reports/index.md)

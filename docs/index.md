@@ -4,24 +4,24 @@
 
 ## 最新日报
 
-### [2026-12-15](reports/2026/2026-12-15.md)
+### [2026-12-16](reports/2026/2026-12-16.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 122 |
+| 有活动的 PR | 113 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 10 |
-| 活跃贡献者 | 76 |
+| RISC-V 相关 PR | 7 |
+| 活跃贡献者 | 81 |
 
 ## 今日关注
 
-- [#34414](https://github.com/openjdk/jdk/pull/34414) 8400059: RISC-V: Use direct jumps for targets within JAL range in MacroAssembler::far_jump（新建、5 条评论）
-- [#34401](https://github.com/openjdk/jdk/pull/34401) 8400037: RISC-V: Fix carry propagation in MacroAssembler::cadc（新建、3 个 Review、6 条评论）
-- [#34367](https://github.com/openjdk/jdk/pull/34367) 8399841: RISC-V: Fix NativeCall verification race during JAL/JALR patching（2 个 Review）
-- [#34333](https://github.com/openjdk/jdk/pull/34333) 8396044: C2: Align the type system with the standard terminology（6 个 Review）
-- [#34273](https://github.com/openjdk/jdk/pull/34273) 8399326: RISC-V: Speed up encode_iso_array_v with paired blocks（2 条评论）
-- [#34257](https://github.com/openjdk/jdk/pull/34257) 8399251: [Valhalla] Implement a fast path for nullable array allocation in C1（1 条评论）
-- [#34236](https://github.com/openjdk/jdk/pull/34236) 8322177: RISC-V: SHA2, investigate preloading of constants in vector registers for SHA256/SHA512（1 个 Review、1 条评论）
-- [#34208](https://github.com/openjdk/jdk/pull/34208) 8365196: [Windows] EPYC 9J14 AVX vector corruption during polling-page safepoint handling（有更新）
+- [#34429](https://github.com/openjdk/jdk/pull/34429) 8400216: RISC-V: Remove unused instruction checks from NativeInstruction（新建、4 个 Review、7 条评论）
+- [#34425](https://github.com/openjdk/jdk/pull/34425) 8399840: C1: Redundant OSR-entry nmethod entry barrier（新建、2 个 Review、5 条评论）
+- [#34367](https://github.com/openjdk/jdk/pull/34367) 8399841: RISC-V: Fix NativeCall verification race during JAL/JALR patching（8 个 Review）
+- [#34257](https://github.com/openjdk/jdk/pull/34257) 8399251: [Valhalla] Implement a fast path for nullable array allocation in C1（3 条评论）
+- [#34236](https://github.com/openjdk/jdk/pull/34236) 8322177: RISC-V: Optimize SHA-2 vector intrinsics with resident round constants（6 个 Review）
+- [#33849](https://github.com/openjdk/jdk/pull/33849) 8397183: RISC-V: Synchronize CPU features with finalized flags（1 条评论）
+- [#32624](https://github.com/openjdk/jdk/pull/32624) 8391545: RISC-V: Implement Zibi extension (branch with immediate)（1 个 Review）
+- [#34440](https://github.com/openjdk/jdk/pull/34440) 8399538: [AArch64] Wrong result from two-vector byte selection with SVE（新建、5 条评论）
 
-[查看完整日报](reports/2026/2026-12-15.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-16.md) · [浏览全部历史](reports/index.md)

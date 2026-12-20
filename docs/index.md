@@ -4,24 +4,24 @@
 
 ## 最新日报
 
-### [2026-12-18](reports/2026/2026-12-18.md)
+### [2026-12-19](reports/2026/2026-12-19.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 101 |
+| 有活动的 PR | 44 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 11 |
-| 活跃贡献者 | 69 |
+| RISC-V 相关 PR | 2 |
+| 活跃贡献者 | 33 |
 
 ## 今日关注
 
-- [#34482](https://github.com/openjdk/jdk/pull/34482) 8400452: RISC-V: Remove redundant enc_cmpEqNe_imm0_branch helper（新建、5 条评论）
-- [#34472](https://github.com/openjdk/jdk/pull/34472) 8400429: RISC-V: Implement arraySort intrinsic for int arrays using RVV（新建、7 条评论）
-- [#34425](https://github.com/openjdk/jdk/pull/34425) 8399840: C1: Redundant OSR-entry nmethod entry barrier（2 个 Review、3 条评论）
-- [#34409](https://github.com/openjdk/jdk/pull/34409) 8400058: HotSpot calls ctype.h functions with values outside unsigned char range（1 个 Review、5 条评论）
-- [#34362](https://github.com/openjdk/jdk/pull/34362) 8399819: HotSpot calls abs() on jlong, float and double values, which is int abs(int) where the C++ overloads are not in scope（3 条评论）
-- [#34333](https://github.com/openjdk/jdk/pull/34333) 8396044: C2: Align the type system with the standard terminology（3 条评论）
-- [#34257](https://github.com/openjdk/jdk/pull/34257) 8399251: [Valhalla] Implement a fast path for nullable array allocation in C1（1 条评论）
-- [#34097](https://github.com/openjdk/jdk/pull/34097) 8353851: [Valhalla] C1: Branches added for check_flat_array are opaque to the register allocator（已关闭、5 条评论）
+- [#34425](https://github.com/openjdk/jdk/pull/34425) 8399840: C1: Redundant OSR-entry nmethod entry barrier（1 个 Review）
+- [#34271](https://github.com/openjdk/jdk/pull/34271) 8399311: RISC-V: Fix incorrect vector length selection in the array hashCode intrinsic（1 条评论）
+- [#34500](https://github.com/openjdk/jdk/pull/34500) 8400607: TestBitShuffleOpers and TestMissingCompressBitsAndExpandBitsIdeal fail on AMD pre-Zen 3 CPUs（新建、5 条评论）
+- [#34499](https://github.com/openjdk/jdk/pull/34499) JVM crashes in KlassFactory::check_shared_class_file_load_hook for archived BoundMethodHandle$Species classes（新建、6 条评论）
+- [#34498](https://github.com/openjdk/jdk/pull/34498) JVM crashes in KlassFactory::check_shared_class_file_load_hook for archived BoundMethodHandle$Species classes（新建、已关闭、5 条评论）
+- [#34497](https://github.com/openjdk/jdk/pull/34497) 8399589: C2 SuperWord: Float.intBitsToFloat(shortArray[i]) is vectorized as a numeric conversion（新建、7 条评论）
+- [#34496](https://github.com/openjdk/jdk/pull/34496) 8400557: ProblemList jdk/jfr/jvm/TestChunkIntegrity.java on linux-x64 in Xcomp mode（新建、已关闭、1 个 Review、14 条评论）
+- [#34495](https://github.com/openjdk/jdk/pull/34495) 8400557: ProblemList jdk/jfr/jvm/TestChunkIntegrity.java on linux-x64 in Xcomp mode（新建、已关闭、1 个 Review、23 条评论）
 
-[查看完整日报](reports/2026/2026-12-18.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-19.md) · [浏览全部历史](reports/index.md)

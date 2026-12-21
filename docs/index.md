@@ -4,24 +4,23 @@
 
 ## 最新日报
 
-### [2026-12-19](reports/2026/2026-12-19.md)
+### [2026-12-20](reports/2026/2026-12-20.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 44 |
+| 有活动的 PR | 14 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 2 |
-| 活跃贡献者 | 33 |
+| RISC-V 相关 PR | 1 |
+| 活跃贡献者 | 13 |
 
 ## 今日关注
 
-- [#34425](https://github.com/openjdk/jdk/pull/34425) 8399840: C1: Redundant OSR-entry nmethod entry barrier（1 个 Review）
-- [#34271](https://github.com/openjdk/jdk/pull/34271) 8399311: RISC-V: Fix incorrect vector length selection in the array hashCode intrinsic（1 条评论）
-- [#34500](https://github.com/openjdk/jdk/pull/34500) 8400607: TestBitShuffleOpers and TestMissingCompressBitsAndExpandBitsIdeal fail on AMD pre-Zen 3 CPUs（新建、5 条评论）
-- [#34499](https://github.com/openjdk/jdk/pull/34499) JVM crashes in KlassFactory::check_shared_class_file_load_hook for archived BoundMethodHandle$Species classes（新建、6 条评论）
-- [#34498](https://github.com/openjdk/jdk/pull/34498) JVM crashes in KlassFactory::check_shared_class_file_load_hook for archived BoundMethodHandle$Species classes（新建、已关闭、5 条评论）
-- [#34497](https://github.com/openjdk/jdk/pull/34497) 8399589: C2 SuperWord: Float.intBitsToFloat(shortArray[i]) is vectorized as a numeric conversion（新建、7 条评论）
-- [#34496](https://github.com/openjdk/jdk/pull/34496) 8400557: ProblemList jdk/jfr/jvm/TestChunkIntegrity.java on linux-x64 in Xcomp mode（新建、已关闭、1 个 Review、14 条评论）
-- [#34495](https://github.com/openjdk/jdk/pull/34495) 8400557: ProblemList jdk/jfr/jvm/TestChunkIntegrity.java on linux-x64 in Xcomp mode（新建、已关闭、1 个 Review、23 条评论）
+- [#34409](https://github.com/openjdk/jdk/pull/34409) 8400058: HotSpot calls ctype.h functions with values outside unsigned char range（2 条评论）
+- [#34503](https://github.com/openjdk/jdk/pull/34503) 8400622: Undefined behavior in Guard::verify() leads to SIGSEGV（新建、5 条评论）
+- [#34502](https://github.com/openjdk/jdk/pull/34502) 8400624: [PP64] SIGSEV in frame::describe_pd() with -Xlog:continuations*=trace（新建、5 条评论）
+- [#34501](https://github.com/openjdk/jdk/pull/34501) 8400385: AArch64: FFM downcall stub with captureCallState clobbers the target address when spilling argument registers (SIGBUS, JDK 27+)（新建、1 个 Review、8 条评论）
+- [#34487](https://github.com/openjdk/jdk/pull/34487) 8400249: (coll) ReverseOrderSortedMapView collection views does not report Spliterator.ORDERED（有更新）
+- [#34486](https://github.com/openjdk/jdk/pull/34486) 8399102: Add a “CA” disabled algorithm constraint（1 个 Review）
+- [#34388](https://github.com/openjdk/jdk/pull/34388) 8390946: C2: inaccurate results with Float16.fma and specific inputs（1 条评论）
 
-[查看完整日报](reports/2026/2026-12-19.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-20.md) · [浏览全部历史](reports/index.md)

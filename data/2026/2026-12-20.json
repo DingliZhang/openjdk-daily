@@ -1,0 +1,556 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-21T06:12:23.106542+00:00",
+  "pulls": [
+    {
+      "repository": "openjdk/jdk",
+      "number": 34503,
+      "title": "8400622: Undefined behavior in Guard::verify() leads to SIGSEGV",
+      "url": "https://github.com/openjdk/jdk/pull/34503",
+      "author": "bsdkurt",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-20T14:41:44Z",
+      "updated_at": "2026-12-20T21:24:41Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "GC",
+        "运行时与诊断",
+        "构建与工具链"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/memory/guardedMemory.cpp",
+        "src/hotspot/share/memory/guardedMemory.hpp"
+      ],
+      "body_excerpt": "On OpenBSD/aarch64 which uses Clang 22.1.6 `gtest:GuardedMemory` segfaults in `GuardedMemory::verify_guards()` ``` # # A fatal error has been detected by the Java Runtime Environment: # # SIGSEGV (0xb) at pc=0x0000000f2d68d28c, pid=55405, tid=569502 # # JRE version: OpenJDK Runtime Environment (29.0) (fastdebug build 29-internal-adhoc.truk.jdk) # Java VM: OpenJDK 64-Bit Server VM (fastdebug 29-internal-adhoc.truk.jdk, mixed mode, sharing, tiered, compressed oops, compact obj headers, g1 gc, bsd-aarch64) # Problematic frame: # V [libjvm.so+0xcb6284] GuardedMemory::verify_guards() const+0x3c ```"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34502,
+      "title": "8400624: [PP64] SIGSEV in frame::describe_pd() with -Xlog:continuations*=trace",
+      "url": "https://github.com/openjdk/jdk/pull/34502",
+      "author": "reinrich",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-20T11:12:13Z",
+      "updated_at": "2026-12-20T11:48:49Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断"
+      ],
+      "architectures": [
+        "PPC"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/ppc/frame_ppc.cpp"
+      ],
+      "body_excerpt": "This pr changes the DEBUG_ONLY code in `frame::describe_pd()` to handle `_cb == nullptr`. `_cb == nullptr` is possible, e.g. for interpreted frames in a stack chunk on the heap: See https://github.com/openjdk/jdk/blob/d585b835cce15ea42910d0c61e31d067679eeb04/src/hotspot/share/runtime/stackChunkFrameStream.inline.hpp#L273 --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34501,
+      "title": "8400385: AArch64: FFM downcall stub with captureCallState clobbers the target address when spilling argument registers (SIGBUS, JDK 27+)",
+      "url": "https://github.com/openjdk/jdk/pull/34501",
+      "author": "devnexen",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、1 个 Review、8 条评论",
+      "created_at": "2026-12-20T07:58:37Z",
+      "updated_at": "2026-12-21T02:40:33Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86",
+        "macOS"
+      ],
+      "comments_today": 8,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/downcallLinker_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/upcallLinker_aarch64.cpp",
+        "test/hotspot/gtest/aarch64/test_assembler_aarch64.cpp",
+        "test/hotspot/jtreg/gtest/AssemblerGtests.java",
+        "test/jdk/java/foreign/capturecallstate/TestCaptureCallState.java",
+        "test/jdk/java/foreign/capturecallstate/libCaptureCallState.c"
+      ],
+      "body_excerpt": "On AArch64 a downcall with captureCallState and enough arguments (8 integer, 8 floating-point, 9 on the stack) jumps to a stack address. Regression from JDK-8378559: the target address is in r9, which is also the temp the register spiller uses for Q register slots at large unaligned offsets, so the fill around capture_state_pre overwrites it. The fix keeps the target address in the shuffle register (r19) across that call. TestCaptureCallState gets a case with that argument shape, which crashes without the fix. Additional testing: - [x] macosx-aarch64-server-fastdebug, test/jdk/java/foreign - ["
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34487,
+      "title": "8400249: (coll) ReverseOrderSortedMapView collection views does not report Spliterator.ORDERED",
+      "url": "https://github.com/openjdk/jdk/pull/34487",
+      "author": "PeyaPeyaPeyang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-12-18T15:07:06Z",
+      "updated_at": "2026-12-20T02:06:51Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/ReverseOrderSortedMapView.java",
+        "test/jdk/java/util/SequencedCollection/BasicMap.java",
+        "test/jdk/java/util/Spliterator/SpliteratorCharacteristics.java"
+      ],
+      "body_excerpt": "Please review this fix for an issue where the collection views of `ReverseOrderSortedMapView` fail to report `Spliterator.ORDERED`. This patch overrides `spliterator()` in `keySet()`, `values()`, and `entrySet()` to report `Spliterator.ORDERED`, while preserving `Spliterator.DISTINCT` for the key and entry sets. The following regression tests have been added: - `SpliteratorCharacteristics.java` confirms the spliterator characteristics of both the ordinary and sequenced collection views. - `BasicMap.java` confirms that `parallelStream().findFirst()` respects the reverse encounter order across a"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34486,
+      "title": "8399102: Add a “CA” disabled algorithm constraint",
+      "url": "https://github.com/openjdk/jdk/pull/34486",
+      "author": "artur-oracle",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-12-18T14:16:01Z",
+      "updated_at": "2026-12-19T17:08:45Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "csr",
+        "rfr",
+        "security"
+      ],
+      "modules": [
+        "核心类库",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/java.base/share/classes/sun/security/provider/certpath/AlgorithmChecker.java",
+        "src/java.base/share/classes/sun/security/provider/certpath/Builder.java",
+        "src/java.base/share/classes/sun/security/provider/certpath/CertPathConstraintsParameters.java",
+        "src/java.base/share/classes/sun/security/provider/certpath/ForwardBuilder.java",
+        "src/java.base/share/classes/sun/security/provider/certpath/PKIXCertPathValidator.java",
+        "src/java.base/share/classes/sun/security/provider/certpath/SunCertPathBuilder.java",
+        "src/java.base/share/classes/sun/security/util/ConstraintsParameters.java",
+        "src/java.base/share/classes/sun/security/util/DisabledAlgorithmConstraints.java",
+        "src/java.base/share/classes/sun/security/validator/PKIXValidator.java",
+        "src/java.base/share/conf/security/java.security",
+        "test/jdk/sun/security/provider/certpath/DisabledAlgorithms/CAConstraint.java",
+        "test/jdk/sun/security/provider/certpath/DisabledAlgorithms/TLSCAConstraint.java",
+        "test/jdk/sun/security/tools/keytool/WeakSecretKeyTest.java"
+      ],
+      "body_excerpt": "The new constraint allows algorithms to be disabled for CA certificates while remaining available for end-entity certificates for compatibility reasons. For example, adding secp256r1 CA & jdkCA prohibits P-256 public keys in trust anchors and intermediate CA certificates in certification paths terminating at a marked trust anchor. P-256 remains available for end-entity certificates and TLS key exchange. ## Additional related changes This change also addresses several existing issues exposed while implementing the new constraint. - **Trust anchor selection.** Prefer an exact certificate match o"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34409,
+      "title": "8400058: HotSpot calls ctype.h functions with values outside unsigned char range",
+      "url": "https://github.com/openjdk/jdk/pull/34409",
+      "author": "zakinko",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 条评论",
+      "created_at": "2026-12-15T09:01:09Z",
+      "updated_at": "2026-12-20T08:04:22Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "serviceability",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V",
+        "Windows"
+      ],
+      "comments_today": 2,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/vm_version_riscv.cpp",
+        "src/hotspot/os/linux/cgroupSubsystem_linux.cpp",
+        "src/hotspot/os/linux/os_linux.cpp",
+        "src/hotspot/os/posix/perfMemory_posix.cpp",
+        "src/hotspot/os/windows/os_windows.cpp",
+        "src/hotspot/os/windows/perfMemory_windows.cpp",
+        "src/hotspot/os_cpu/linux_riscv/vm_version_linux_riscv.cpp",
+        "src/hotspot/share/classfile/classLoader.cpp",
+        "src/hotspot/share/classfile/compactHashtable.cpp",
+        "src/hotspot/share/compiler/methodMatcher.cpp",
+        "src/hotspot/share/jfr/periodic/jfrRedactedEvents.cpp",
+        "src/hotspot/share/logging/logFileOutput.cpp",
+        "src/hotspot/share/nmt/memMapPrinter.cpp",
+        "src/hotspot/share/oops/typeArrayKlass.cpp",
+        "src/hotspot/share/prims/nativeLookup.cpp",
+        "src/hotspot/share/runtime/arguments.cpp",
+        "src/hotspot/share/runtime/fieldDescriptor.cpp",
+        "src/hotspot/share/runtime/frame.cpp",
+        "src/hotspot/share/runtime/os.cpp",
+        "src/hotspot/share/runtime/sharedRuntime.cpp",
+        "src/hotspot/share/services/diagnosticArgument.cpp",
+        "src/hotspot/share/services/diagnosticFramework.cpp",
+        "src/hotspot/share/utilities/characters.hpp",
+        "src/hotspot/share/utilities/forbiddenFunctions.hpp",
+        "src/hotspot/share/utilities/parseInteger.hpp",
+        "src/hotspot/share/utilities/permitForbiddenFunctions.hpp",
+        "src/hotspot/share/utilities/stringUtils.cpp",
+        "test/hotspot/gtest/logging/test_logDecorations.cpp",
+        "test/hotspot/gtest/logging/test_logDecorators.cpp",
+        "test/hotspot/gtest/runtime/test_os.cpp",
+        "test/hotspot/gtest/utilities/test_characters.cpp"
+      ],
+      "body_excerpt": "isalnum(), isdigit(), isprint() and the rest of `<ctype.h>` take a value representable as unsigned char, or EOF. A number of HotSpot call sites pass a plain char, which is negative for bytes 0x80 and up, and a few pass a jchar. This is the same problem JDK-8332400 fixed for isspace(). The plain char sites now cast to unsigned char. A jchar does not fit in an unsigned char at all, so the jchar sites check the range before calling isprint(). glibc does not notice. NetBSD's libc checks the argument and aborts, so on NetBSD (openjdk25 from pkgsrc) an unknown option with a non-ASCII character kills"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34388,
+      "title": "8390946: C2: inaccurate results with Float16.fma and specific inputs",
+      "url": "https://github.com/openjdk/jdk/pull/34388",
+      "author": "danielogh",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-14T12:49:02Z",
+      "updated_at": "2026-12-20T08:58:44Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/stubGenerator_aarch64.cpp",
+        "src/hotspot/cpu/x86/macroAssembler_x86.hpp",
+        "src/hotspot/cpu/x86/stubGenerator_x86_64.cpp",
+        "src/hotspot/cpu/x86/stubGenerator_x86_64.hpp",
+        "src/hotspot/share/opto/mulnode.cpp",
+        "src/hotspot/share/runtime/stubDeclarations.hpp",
+        "src/hotspot/share/runtime/stubRoutines.hpp",
+        "test/hotspot/jtreg/compiler/c2/irTests/TestFloat16ScalarOperations.java"
+      ],
+      "body_excerpt": "This PR intends to fix a double rounding error in C2 FMA Value() calculation. C2 refines FMA calls for known constant inputs. For half float FMA, it uses the math library FMA in 32-bits and then uses a stub call to convert the result to 16 bits. For some input values, the transformation is not sound as double rounding can give a wrong result when the 32-bit result is both rounded and lands on an fp16 midpoint. There are known analogous bugs in core libraries in JDK-8253409 and JDK-8394644. The proposed solution is to expose 16-bit fma directly as a compiler stub and use that instead. Testing: "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34362,
+      "title": "8399819: HotSpot calls abs() on jlong, float and double values, which is int abs(int) where the C++ overloads are not in scope",
+      "url": "https://github.com/openjdk/jdk/pull/34362",
+      "author": "zakinko",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-12-12T13:18:39Z",
+      "updated_at": "2026-12-21T00:30:34Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot",
+        "shenandoah"
+      ],
+      "modules": [
+        "C2 编译器",
+        "GC",
+        "运行时与诊断",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86",
+        "macOS"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.cpp",
+        "src/hotspot/share/cppstdlib/cmath.hpp",
+        "src/hotspot/share/cppstdlib/cstdlib.hpp",
+        "src/hotspot/share/gc/g1/g1HeapSizingPolicy.cpp",
+        "src/hotspot/share/gc/shared/gcUtil.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahUtils.hpp",
+        "src/hotspot/share/gc/z/zDirector.cpp",
+        "src/hotspot/share/logging/logSelection.cpp",
+        "src/hotspot/share/opto/subnode.cpp",
+        "src/hotspot/share/opto/vectorization.hpp",
+        "src/hotspot/share/runtime/sharedRuntimeTrans.cpp",
+        "src/hotspot/share/runtime/sharedRuntimeTrig.cpp",
+        "src/hotspot/share/runtime/threadHeapSampler.cpp",
+        "src/hotspot/share/utilities/globalDefinitions.hpp",
+        "test/hotspot/gtest/runtime/test_os.cpp"
+      ],
+      "body_excerpt": "AbsNode::Value(), VPointer's scale and stride check, aarch64's ldst_can_merge() and an assert in threadHeapSampler.cpp call abs() with a float, double, jlong or int64_t. HotSpot gets abs() from <stdlib.h>, which in C is int abs(int); the C++ overloads are in the global namespace on Linux and macOS only because libstdc++ and libc++ put them there. On NetBSD they are not, and abs(NaN) comes back as -2147483648 and abs(1L << 40) as 0, with clang and with gcc. I hit this building the BSD port. The change uses fabsd() for the floating-point values, as the rest of the shared code does, and g_uabs() "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34352,
+      "title": "8397437: AArch64: Remove unnecessary effects from VectorCastX2X",
+      "url": "https://github.com/openjdk/jdk/pull/34352",
+      "author": "fg1417",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-11T11:28:02Z",
+      "updated_at": "2026-12-19T22:35:25Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "AArch64"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64_vector.ad",
+        "src/hotspot/cpu/aarch64/aarch64_vector_ad.m4"
+      ],
+      "body_excerpt": "Some AArch64 VectorCastX2X rules mark the destination register as `TEMP_DEF` even when the instruction sequence does not need that constraint. This forces the register allocator to use different registers for the source and destination. Remove the unnecessary `TEMP_DEF` effects from the affected rules. For SVE rules that need an intermediate conversion result, split the compact rule into separate convert and narrow steps. This lets each step declare only the effects that it needs and gives the register allocator more freedom. For example, vector cast double-to-byte used to generate: ``` fcvtzs"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34215,
+      "title": "8364043: C2 does not optimize String.charAt loop well",
+      "url": "https://github.com/openjdk/jdk/pull/34215",
+      "author": "franz1981",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "1 条评论",
+      "created_at": "2026-12-04T12:12:12Z",
+      "updated_at": "2026-12-20T22:52:25Z",
+      "merged_at": null,
+      "closed_at": "2026-12-17T14:21:43Z",
+      "labels": [
+        "integrated",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "核心类库",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/lang/AbstractStringBuilder.java",
+        "src/java.base/share/classes/java/lang/String.java",
+        "src/java.base/share/classes/java/lang/StringLatin1.java",
+        "src/java.base/share/classes/java/lang/StringUTF16.java",
+        "test/hotspot/jtreg/compiler/inlining/TestStringCharAtInlining.java"
+      ],
+      "body_excerpt": "Once a `charAt` on a non-Latin-1 String has been profiled, C2 stops inlining the UTF-16 side of `String.charAt`: @ 21 java.lang.StringUTF16::charAt (11 bytes) failed to inline: low call site frequency The call stays in every Latin-1 `charAt` loop and prevents range check elimination, unrolling and vectorization. This change force-inlines: - `StringUTF16.charAt` and the two `checkIndex` methods it goes through (`StringUTF16.checkIndex`, `String.checkIndex`), so the bounds check reaches its intrinsic. - `StringLatin1.charAt`, refused the same way when most `charAt` calls are on UTF-16 Strings. -"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34182,
+      "title": "8398834: [AArch64] Acquire ordering is lost when an atomic-add result is unused",
+      "url": "https://github.com/openjdk/jdk/pull/34182",
+      "author": "xiaotaonan",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review、3 条评论",
+      "created_at": "2026-12-02T13:19:17Z",
+      "updated_at": "2026-12-20T12:06:36Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 3,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.cpp",
+        "test/hotspot/jtreg/compiler/c2/aarch64/Test8398834.java",
+        "test/hotspot/jtreg/compiler/membars/TestUnusedAtomicAdd.java"
+      ],
+      "body_excerpt": "In the UseLSE branch of src/hotspot/cpu/aarch64/macroAssembler_aarch64.cpp, modify the logic of atomic addition and atomic exchange. # Problem Under AArch64 + LSE, C2 downgrades \"getAndAdd/getAndSet\" with discarded return values to LDADDAL/SWPAL; these macros rely on the return (old value) register to carry out acquire loads. When the old value is dead (prev == invalid), the original code uses zr as the destination register, and the instruction degenerates into a no-result form, losing the acquire semantics and disrupting the release/acquire synchronization. # Solution When prev is invalid, us"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33958,
+      "title": "8378589: Implement 2-element vector masks for the x86-64 C2 Vector API",
+      "url": "https://github.com/openjdk/jdk/pull/33958",
+      "author": "vamsi-parasa",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 条评论",
+      "created_at": "2026-11-19T00:18:37Z",
+      "updated_at": "2026-12-19T19:04:17Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "GC",
+        "Vector API",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 2,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/x86/c2_MacroAssembler_x86.cpp",
+        "src/hotspot/cpu/x86/x86.ad"
+      ],
+      "body_excerpt": "**Summary** - Enable 2-element vector masks in the x86-64 C2 Vector API. - Allow 2-byte vector lengths and map them to the 32-bit vector register class. - Add 16-bit mask payload load/store support and remove the restriction rejecting 2-element `VectorStoreMask` operations. **Testing** Ran `VectorSliceBenchmark.double128ConstOriginMasked` and `long128ConstOriginMasked` against a stock JDK baseline and the PR on an Intel Core i7-11700. | Benchmark | Baseline | PR | Speedup | |---|---:|---:|---:| |` double128ConstOriginMasked `| 146.022 ops/ms | 8313.873 ops/ms | 56.94× | | `long128ConstOriginMa"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 30070,
+      "title": "8351409: Reassociate reduction chains for long Min/Max",
+      "url": "https://github.com/openjdk/jdk/pull/30070",
+      "author": "galderz",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-03-05T07:59:37Z",
+      "updated_at": "2026-12-20T00:35:01Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/loopnode.cpp",
+        "src/hotspot/share/opto/loopnode.hpp",
+        "src/hotspot/share/opto/loopopts.cpp",
+        "test/hotspot/jtreg/compiler/loopopts/TestReductionReassociation.java"
+      ],
+      "body_excerpt": "The following PR reassociates reduction chains for long Min/Max nodes to improve performance of unrolled reduction loops. # Testing It includes an IR test with 2 run targets that uses commoning to verify that an hand-crafted IR shape gets reassociated successfully. Special thanks to @rwestrel for coming up with this idea. One of the run target runs template generated tests for different long Min/Max combinations. This test can easily be extended to support other combos (e.g. int Min/Max) and in fact that's how other `AddNode` implementations where validated (see \"Research and Exploration\" sect"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 21655,
+      "title": "8342869: Errors related to unused code on Windows after 8339120 in awt",
+      "url": "https://github.com/openjdk/jdk/pull/21655",
+      "author": "TheShermanTanker",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2024-10-23T05:07:37Z",
+      "updated_at": "2026-12-20T12:41:47Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "merge-conflict",
+        "build",
+        "client"
+      ],
+      "modules": [
+        "核心类库",
+        "构建与工具链"
+      ],
+      "architectures": [
+        "x86",
+        "Windows"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "make/modules/java.base/Lib.gmk",
+        "src/java.desktop/share/native/common/awt/debug/debug_trace.h",
+        "src/java.desktop/windows/native/libawt/windows/awt_Component.cpp",
+        "src/java.desktop/windows/native/libawt/windows/awt_Component.h",
+        "src/java.desktop/windows/native/libawt/windows/awt_Font.cpp",
+        "src/java.desktop/windows/native/libawt/windows/awt_PrintControl.cpp",
+        "src/java.desktop/windows/native/libawt/windows/awt_PrintJob.cpp"
+      ],
+      "body_excerpt": "After 8339120, gcc began catching many different instances of unused code in the Windows specific codebase. Some of these seem to be bugs. I've taken the effort to mark out all the relevant globals and locals that trigger the unused warnings and addressed all of them by commenting out the code as appropriate. I am confident that in many cases this simplistic approach of commenting out code does not fix the underlying issue, and the warning actually found a bug that should be fixed. In these instances, I will be aiming to fix these bugs with help from reviewers, so I recommend anyone reviewing "
+    }
+  ]
+}

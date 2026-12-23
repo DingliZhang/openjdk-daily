@@ -4,24 +4,24 @@
 
 ## 最新日报
 
-### [2026-12-21](reports/2026/2026-12-21.md)
+### [2026-12-22](reports/2026/2026-12-22.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 93 |
+| 有活动的 PR | 98 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 15 |
-| 活跃贡献者 | 60 |
+| RISC-V 相关 PR | 11 |
+| 活跃贡献者 | 57 |
 
 ## 今日关注
 
-- [#34521](https://github.com/openjdk/jdk/pull/34521) 8400652: RISC-V: Detect RVA23U64 profile via Linux hwprobe（新建、5 条评论）
-- [#34518](https://github.com/openjdk/jdk/pull/34518) 8389307: C1: remove remaining patch_verified_entry support（新建、6 条评论）
-- [#34512](https://github.com/openjdk/jdk/pull/34512) 8400640: RISC-V: Detect Zihintpause via Linux hwprobe（新建、1 个 Review、6 条评论）
-- [#34510](https://github.com/openjdk/jdk/pull/34510) 8400633: RISC-V: Fold unsigned comparisons with zero into the general branch helper（新建、5 条评论）
-- [#34507](https://github.com/openjdk/jdk/pull/34507) 8400632: RISC-V: Remove unused function declarations in HotSpot（新建、3 个 Review、5 条评论）
-- [#34482](https://github.com/openjdk/jdk/pull/34482) 8400452: RISC-V: Remove redundant enc_cmpEqNe_imm0_branch helper（已关闭、2 个 Review、3 条评论）
-- [#34425](https://github.com/openjdk/jdk/pull/34425) 8399840: C1: Redundant OSR-entry nmethod entry barrier（1 条评论）
-- [#34409](https://github.com/openjdk/jdk/pull/34409) 8400058: HotSpot calls ctype.h functions with values outside unsigned char range（1 个 Review）
+- [#34543](https://github.com/openjdk/jdk/pull/34543) 8400745: RISC-V: C1 ignores the BreakAtExecute compiler directive（新建、1 个 Review、5 条评论）
+- [#34533](https://github.com/openjdk/jdk/pull/34533) 8400674: Update copyright year to 2026 for hotspot in files where it was missed（新建、3 个 Review、5 条评论）
+- [#34532](https://github.com/openjdk/jdk/pull/34532) 8400673: Class.forName pins virtual thread to carrier when waiting for other thread to execute clinit（新建、5 个 Review、11 条评论）
+- [#34518](https://github.com/openjdk/jdk/pull/34518) 8389307: C1: remove remaining patch_verified_entry support（已关闭、2 个 Review、5 条评论）
+- [#34507](https://github.com/openjdk/jdk/pull/34507) 8400632: RISC-V: Remove unused function declarations in HotSpot（已关闭、3 条评论）
+- [#34401](https://github.com/openjdk/jdk/pull/34401) 8400037: RISC-V: Fix carry propagation in MacroAssembler::cadc（1 个 Review）
+- [#34271](https://github.com/openjdk/jdk/pull/34271) 8399311: RISC-V: Fix incorrect vector length selection in the array hashCode intrinsic（已关闭、5 条评论）
+- [#34018](https://github.com/openjdk/jdk/pull/34018) 8398024: RISC-V: Use agnostic vector policies by default（7 个 Review、3 条评论）
 
-[查看完整日报](reports/2026/2026-12-21.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-22.md) · [浏览全部历史](reports/index.md)

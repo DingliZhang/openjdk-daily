@@ -4,24 +4,24 @@
 
 ## 最新日报
 
-### [2026-12-23](reports/2026/2026-12-23.md)
+### [2026-12-24](reports/2026/2026-12-24.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 69 |
+| 有活动的 PR | 66 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 11 |
-| 活跃贡献者 | 50 |
+| RISC-V 相关 PR | 12 |
+| 活跃贡献者 | 42 |
 
 ## 今日关注
 
-- [#34561](https://github.com/openjdk/jdk/pull/34561) 8400902: RISC-V: Encapsulate mask policy in the vector cast helper（新建、4 个 Review、5 条评论）
-- [#34560](https://github.com/openjdk/jdk/pull/34560) 8400865: RISC-V: Remove unused masked VectorLoadMask rule（新建、3 个 Review、6 条评论）
-- [#34543](https://github.com/openjdk/jdk/pull/34543) 8400745: RISC-V: C1 ignores the BreakAtExecute compiler directive（已关闭、3 个 Review、3 条评论）
-- [#34533](https://github.com/openjdk/jdk/pull/34533) 8400674: Update copyright year to 2026 for hotspot in files where it was missed（已关闭、3 条评论）
-- [#34532](https://github.com/openjdk/jdk/pull/34532) 8400673: Class.forName pins virtual thread to carrier when waiting for other thread to execute clinit（3 个 Review）
-- [#34521](https://github.com/openjdk/jdk/pull/34521) 8400652: RISC-V: Detect RVA23U64 profile via Linux hwprobe（1 条评论）
-- [#34510](https://github.com/openjdk/jdk/pull/34510) 8400633: RISC-V: Fold unsigned comparisons with zero into the general branch helper（已关闭、3 个 Review、3 条评论）
-- [#34401](https://github.com/openjdk/jdk/pull/34401) 8400037: RISC-V: Fix carry propagation in MacroAssembler::cadc（已关闭、2 个 Review、4 条评论）
+- [#34584](https://github.com/openjdk/jdk/pull/34584) 8401017: RISC-V: Remove dead branch rules for unsigned < 0 and >= 0（新建、5 条评论）
+- [#34577](https://github.com/openjdk/jdk/pull/34577) 8400746: RISC-V: Work around SiFive erratum MAL-9174 in RVV indexed loads（新建、4 条评论）
+- [#34576](https://github.com/openjdk/jdk/pull/34576) 8401005: RISC-V: Reuse add2_with_carry in multiply_128_x_128_loop（新建、4 条评论）
+- [#34575](https://github.com/openjdk/jdk/pull/34575) 8400864: RISC-V: C2 vector stack-to-stack spill copy corrupts data on overlapping slots（新建、4 条评论）
+- [#34573](https://github.com/openjdk/jdk/pull/34573) 8401000: RISC-V: Optimize CRC32C intrinsic with Zvbc extension（新建、5 条评论）
+- [#34561](https://github.com/openjdk/jdk/pull/34561) 8400902: RISC-V: Encapsulate mask policy in the vector cast helper（已关闭、3 条评论）
+- [#34532](https://github.com/openjdk/jdk/pull/34532) 8400673: Class.forName pins virtual thread to carrier when waiting for other thread to execute clinit（6 个 Review）
+- [#34512](https://github.com/openjdk/jdk/pull/34512) 8400640: RISC-V: Detect Zihintpause via Linux hwprobe（2 个 Review、1 条评论）
 
-[查看完整日报](reports/2026/2026-12-23.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-24.md) · [浏览全部历史](reports/index.md)

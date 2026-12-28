@@ -1,0 +1,574 @@
+{
+  "date": "2026-12-27",
+  "generated_at": "2026-12-28T07:19:47.184970+00:00",
+  "pulls": [
+    {
+      "repository": "openjdk/jdk",
+      "number": 34609,
+      "title": "8399848: (coll) ReverseOrderSortedSetView.Subset iterator does not support removal",
+      "url": "https://github.com/openjdk/jdk/pull/34609",
+      "author": "PeyaPeyaPeyang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、4 条评论",
+      "created_at": "2026-12-27T09:51:20Z",
+      "updated_at": "2026-12-28T05:44:23Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/ReverseOrderSortedSetView.java",
+        "test/jdk/java/util/SequencedCollection/Basic.java"
+      ],
+      "body_excerpt": "Please review my fix for `Iterator.remove()` in `ReverseOrderSortedSetView.Subset`. Previously, iterators returned by `ReverseOrderSortedSetView.Subset.iterator()` did not override `remove()`. As a result, `Iterator`'s default implementation threw `UnsupportedOperationException`. Since `hasNext()` performs lookahead, we cannot simply delegate removal to the underlying iterator. This change overrides `remove()`, keeping track of the last element returned by `next()` and removing it directly from the backing set. The new regression test in `SequencedCollection/Basic.java` checks: - Normal remova"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34608,
+      "title": "8401095: RISC-V: Fix carry propagation in Montgomery normalization",
+      "url": "https://github.com/openjdk/jdk/pull/34608",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、2 个 Review、7 条评论",
+      "created_at": "2026-12-27T06:02:36Z",
+      "updated_at": "2026-12-28T07:16:37Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V"
+      ],
+      "comments_today": 7,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp",
+        "test/hotspot/jtreg/compiler/intrinsics/bigInteger/MontgomeryMultiplyTest.java"
+      ],
+      "body_excerpt": "Hi all, Please review this fix for incorrect carry propagation in the RISC-V Montgomery normalization loop. ### Problem The `normalize()` routine, shared by the Montgomery multiplication and squaring intrinsics, implements multi-word subtraction using two additions per word: ```cpp notr(Rn, Rn); add(Rm, Rm, t0); add(Rm, Rm, Rn); sltu(t0, Rm, Rn); ``` The current implementation only checks the carry from the second addition. When `Rm` is `UINT64_MAX` and the incoming carry is 1, the first addition wraps to zero and its carry is lost. This causes an incorrect borrow to propagate to the next word"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34607,
+      "title": "7064402: (cs) javadoc for MalformedInputException.getInputLength() is missing",
+      "url": "https://github.com/openjdk/jdk/pull/34607",
+      "author": "1222hxy",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-27T05:51:52Z",
+      "updated_at": "2026-12-27T06:19:14Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "oca-verify",
+        "oca",
+        "nio"
+      ],
+      "modules": [
+        "核心类库"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/nio/charset/MalformedInputException.java"
+      ],
+      "body_excerpt": "The current wording could refer to the entire input. This change clarifies in the constructor and getter that the length refers to the malformed sequence. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[ \\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34606,
+      "title": "8401065: Some ArrayList's sublist methods do not fail if the original list is modified",
+      "url": "https://github.com/openjdk/jdk/pull/34606",
+      "author": "thakurnilesh307",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、1 个 Review、4 条评论",
+      "created_at": "2026-12-27T04:21:10Z",
+      "updated_at": "2026-12-28T06:09:54Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/ArrayList.java",
+        "test/jdk/java/util/ArrayList/SubListComodification.java"
+      ],
+      "body_excerpt": "`ArrayList.SubList` is fail-fast, but four methods skipped the comodification check when the root list had been structurally modified: - `replaceAll` delegated straight to `root.replaceAllRange`, which only detects modifications made during the loop, so a stale sublist could write past the root's size. - `addAll` returned early for an empty collection before checking. - `equals` returned `true` on identity before checking. - `subList` created a child view without checking the parent. Each now calls `checkForComodification()` first. Added a regression test covering direct and nested sublists. -"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34605,
+      "title": "8401091: C2: with -XX:StressSeed=0 the stress generator returns 0 forever, and a compilation with a late inline never ends under -XX:+StressIncrementalInlining",
+      "url": "https://github.com/openjdk/jdk/pull/34605",
+      "author": "hgqxjj",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、6 条评论",
+      "created_at": "2026-12-27T03:52:13Z",
+      "updated_at": "2026-12-27T09:39:42Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 6,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/compile.cpp",
+        "test/hotspot/jtreg/compiler/inlining/TestIncrementalInliningWithZeroStressSeed.java"
+      ],
+      "body_excerpt": "Please review this change. Thanks! **Description:** When `StressSeed` is explicitly set to 0, `Stress::random()` always returns 0. As a result, `should_stress_inlining()` always returns true when `StressIncrementalInlining` is enabled, as shown below: https://github.com/openjdk/jdk/blob/1cd7520c011b59faf9c5204c5a50e0c1c6a3e8de/src/hotspot/share/opto/compile.hpp#L1209 This causes `Compile::inline_incrementally_one()` to repeatedly defer inline attempts by adding call nodes to the IGVN worklist. IGVN then repeatedly re-registers these calls for late inlining by adding them back to _late_inlines."
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34604,
+      "title": "8401080: C2: Missed Ideal optimization opportunity in PhaseIterGVN for AndL and AndI: (base + cast(i << c)) & mask is not put on the worklist when the input of the cast changes (missing IGVN notification, left over after JDK-8393645)",
+      "url": "https://github.com/openjdk/jdk/pull/34604",
+      "author": "hgqxjj",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-27T02:48:24Z",
+      "updated_at": "2026-12-27T03:04:43Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/phaseX.cpp",
+        "test/hotspot/jtreg/compiler/c2/igvn/TestMissingAndAfterCastIdealization.java"
+      ],
+      "body_excerpt": "Please review this change. Thanks! **Description:** IGVN currently fails to enqueue AndI/AndL nodes for the pattern (base + cast(i << c)) & mask when the input of a ConstraintCast or ConvI2L changes. This may lead to a missed optimization opportunity. **Solution:** Traverse the chain of ConstraintCast and ConvI2L nodes and enqueue the AndI/AndL users of any AddI/AddL nodes reached during the traversal. **Test:** GHA --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be au"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34603,
+      "title": "Issue XXXXXXX: AArch64: Use strw when restoring the lock stack top in C2 fast_unlock",
+      "url": "https://github.com/openjdk/jdk/pull/34603",
+      "author": "m-cro",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、1 个 Review、4 条评论",
+      "created_at": "2026-12-26T23:50:19Z",
+      "updated_at": "2026-12-27T09:28:10Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "oca",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86",
+        "macOS"
+      ],
+      "comments_today": 4,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/c2_MacroAssembler_aarch64.cpp"
+      ],
+      "body_excerpt": "`LockStack::_top` is a `uint32_t`, but `C2_MacroAssembler::fast_unlock` uses a 64-bit store when restoring the lock stack top before branching to the slow path. This also writes the four bytes following `_top`. Instead, we should use `strw` here, consistent with the other stores to `_top` in `fast_lock` and `fast_unlock`. Testing: linux-aarch64 tier1 passed. On macos-aarch64, both release and debug builds passed, along with five tier1 jobs, including hs/tier1 runtime. The remaining seven jobs were cancelled. There is not yet a JBS issue for this change - [x] I confirm that I make this contribu"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34602,
+      "title": "8401092: ZipFile.getEntry can return the wrong entry on hash collision",
+      "url": "https://github.com/openjdk/jdk/pull/34602",
+      "author": "cl4es",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-26T12:45:16Z",
+      "updated_at": "2026-12-27T14:08:54Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/zip/ZipCoder.java",
+        "test/jdk/java/util/zip/ZipFile/ReadZip.java"
+      ],
+      "body_excerpt": "Fixes a hash collision bug introduced by the ZipCoder handling of normalized directory entries in [JDK-8301873](https://bugs.openjdk.org/browse/JDK-8301873) which could make certain lookups return the wrong stored entry. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[ \\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewe"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34539,
+      "title": "8400625: Gatherer.andThen may lose elements emitted by a finisher during parallel evaluation",
+      "url": "https://github.com/openjdk/jdk/pull/34539",
+      "author": "PeyaPeyaPeyang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-12-22T02:48:27Z",
+      "updated_at": "2026-12-27T13:55:34Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/stream/Gatherers.java",
+        "test/jdk/java/util/stream/GathererShortCircuitTest.java"
+      ],
+      "body_excerpt": "Please review my fix for an issue with `Gatherer.andThen`. Previously, `joinLeft` in `Gatherers.Composite` incorrectly combined the `leftProceed` and `rightProceed` flags. As a result, elements emitted by the left gatherer's finisher could be lost during parallel evaluation. This patch fixes the issue by combining the corresponding flags across the two states. I have also added a regression test to `GathererShortCircuitTest`. Tests: - `GathererShortCircuitTest` - `tier1` --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.o"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34532,
+      "title": "8400673: Class.forName pins virtual thread to carrier when waiting for other thread to execute clinit",
+      "url": "https://github.com/openjdk/jdk/pull/34532",
+      "author": "AlanBateman",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 条评论",
+      "created_at": "2026-12-21T17:56:41Z",
+      "updated_at": "2026-12-27T06:25:29Z",
+      "merged_at": null,
+      "closed_at": "2026-12-27T06:25:11Z",
+      "labels": [
+        "integrated",
+        "hotspot",
+        "core-libs"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "核心类库",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86",
+        "PPC",
+        "s390"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/continuationFreezeThaw_aarch64.inline.hpp",
+        "src/hotspot/cpu/aarch64/continuationHelper_aarch64.inline.hpp",
+        "src/hotspot/cpu/aarch64/sharedRuntime_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/templateInterpreterGenerator_aarch64.cpp",
+        "src/hotspot/cpu/ppc/continuationHelper_ppc.inline.hpp",
+        "src/hotspot/cpu/ppc/sharedRuntime_ppc.cpp",
+        "src/hotspot/cpu/ppc/templateInterpreterGenerator_ppc.cpp",
+        "src/hotspot/cpu/riscv/continuationFreezeThaw_riscv.inline.hpp",
+        "src/hotspot/cpu/riscv/continuationHelper_riscv.inline.hpp",
+        "src/hotspot/cpu/riscv/sharedRuntime_riscv.cpp",
+        "src/hotspot/cpu/riscv/templateInterpreterGenerator_riscv.cpp",
+        "src/hotspot/cpu/s390/continuationHelper_s390.inline.hpp",
+        "src/hotspot/cpu/s390/sharedRuntime_s390.cpp",
+        "src/hotspot/cpu/s390/templateInterpreterGenerator_s390.cpp",
+        "src/hotspot/cpu/x86/continuationHelper_x86.inline.hpp",
+        "src/hotspot/cpu/x86/sharedRuntime_x86_64.cpp",
+        "src/hotspot/cpu/x86/templateInterpreterGenerator_x86.cpp",
+        "src/hotspot/share/classfile/vmSymbols.hpp",
+        "src/hotspot/share/include/jvm.h",
+        "src/hotspot/share/oops/method.cpp",
+        "src/hotspot/share/oops/method.hpp",
+        "src/hotspot/share/prims/jvm.cpp",
+        "src/hotspot/share/runtime/continuationFreezeThaw.cpp",
+        "src/hotspot/share/services/heapDumper.cpp",
+        "src/java.base/share/classes/java/lang/Class.java",
+        "src/java.base/share/native/libjava/Class.c",
+        "test/jdk/java/lang/Thread/virtual/ClassForName.java",
+        "test/langtools/jdk/jshell/ExceptionsTest.java"
+      ],
+      "body_excerpt": "Class.forName pins a virtual thread to its carrier when it has to wait for another thread to initialize the class. The change proposed splits the class lookup/load from the initialization when invoked from a virtual thread with initialize=true. The initialization is done in a new preemptable native method that builds on the previous work in JDK-8369238 to preempt on some common class initialization paths. If preempted the method will return when continued. The retry loop is in Java code so a bit different to replaying the interpreter VM call that is used when preempted in bytecode. The changes"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34339,
+      "title": "8399629: Thread::getState returns WAITING for unmounted virtual thread waiting for class initialization",
+      "url": "https://github.com/openjdk/jdk/pull/34339",
+      "author": "AlanBateman",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-12-10T14:14:04Z",
+      "updated_at": "2026-12-27T07:46:35Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "serviceability",
+        "hotspot-runtime",
+        "core-libs"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/classfile/javaClasses.cpp",
+        "src/hotspot/share/classfile/javaClasses.hpp",
+        "src/java.base/share/classes/java/lang/VirtualThread.java",
+        "test/hotspot/jtreg/serviceability/jvmti/vthread/GetThreadState/GetThreadStateTest.java",
+        "test/hotspot/jtreg/serviceability/jvmti/vthread/SingleStepKlassInit/SingleStepKlassInit.java",
+        "test/jdk/java/lang/Thread/virtual/ClassForName.java",
+        "test/jdk/java/lang/Thread/virtual/KlassInit.java",
+        "test/jdk/java/lang/Thread/virtual/ThreadAPI.java",
+        "test/lib/jdk/test/lib/thread/VThreadRunner.java"
+      ],
+      "body_excerpt": "For a platform thread or mounted virtual thread, Thread::getState reports the thread state as RUNNABLE when the thread is waiting for another thread to initialize a class. If the target thread is an unmounted virtual thread, the thread state is reported as WAITING because the underlying implementation is an (uninterruptible) Object.wait. Thread::getState and JVMTI GetThreadState are changed to return a state of RUNNABLE for this case. They are changed use interruptibleWait to disambiguate waiting in Object.wait from waiting for another thread to initialize a class. This is much more preferable"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34236,
+      "title": "8322177: RISC-V: Optimize SHA-2 vector intrinsics with resident round constants",
+      "url": "https://github.com/openjdk/jdk/pull/34236",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-12-05T08:54:22Z",
+      "updated_at": "2026-12-27T03:21:07Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V",
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp"
+      ],
+      "body_excerpt": "The RISC-V SHA-2 multi-block stubs reload the round constants from memory for each message block. Since these constants are invariant across the block loop, they can remain in vector registers for the resident path. ### Design - Preload the SHA-256 and SHA-512 round constants once per stub invocation. - Keep the constants resident across the multi-block loop. - Select the resident path when the four-word element group fits in one physical vector register, expressed as `MaxVectorSize >= group_bytes`. - Keep the existing streamed-constant generator for single-block SHA-2 and the SHA-512 VLEN=128"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34109,
+      "title": "8397724: Check for overflow when resizing OpenAddressedHashTable",
+      "url": "https://github.com/openjdk/jdk/pull/34109",
+      "author": "devnexen",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-11-28T07:17:19Z",
+      "updated_at": "2026-12-27T08:40:54Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86",
+        "macOS"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/nmt/nmtHashTable.hpp"
+      ],
+      "body_excerpt": "grow_and_rehash() doubles `_length` without checking for `int` overflow. Check before doubling and fail the same way a failed allocation does. Additional testing: - [x] macOS aarch64 fastdebug, gtest:NMT* - [x] macOS aarch64 fastdebug, test/hotspot/jtreg/runtime/NMT - [ ] Regular testing pipelines --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous w"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34050,
+      "title": "8398181: [ARM32] C2 asserts in generate_partial_inlining_block when ArrayOperationPartialInlineSize is set",
+      "url": "https://github.com/openjdk/jdk/pull/34050",
+      "author": "bulasevich",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "1 条评论",
+      "created_at": "2026-11-24T16:39:56Z",
+      "updated_at": "2026-12-27T16:00:46Z",
+      "merged_at": null,
+      "closed_at": "2026-12-27T16:00:23Z",
+      "labels": [
+        "integrated",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/arm/vm_version_arm_32.cpp"
+      ],
+      "body_excerpt": "compiler/arraycopy/TestArrayCopyConjoint.java and TestArrayCopyDisjoint.java tests hit an assert in PhaseMacroExpand::generate_partial_inlining_block() on linux-arm fastdebug. The tests set ArrayOperationPartialInlineSize explicitly; the partial inlining code expects a long length, which is never the case on a 32-bit platform. arm32 does not support masked vector loads/stores, so partial inlining is not applicable. This change resets ArrayOperationPartialInlineSize to 0 on arm32 and warns when the user sets it, the same way x86 and aarch64 handle unsupported configurations. --------- - [x] I c"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34049,
+      "title": "8398180: [ARM32] AsyncGetCallTrace obtains too few frames in sanity test",
+      "url": "https://github.com/openjdk/jdk/pull/34049",
+      "author": "bulasevich",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "1 条评论",
+      "created_at": "2026-11-24T16:39:52Z",
+      "updated_at": "2026-12-27T16:02:30Z",
+      "merged_at": null,
+      "closed_at": "2026-12-27T16:02:01Z",
+      "labels": [
+        "integrated",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "Windows"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/arm/frame_arm.cpp"
+      ],
+      "body_excerpt": "AsyncGetCallTrace stops early on arm32 when an interpreted method calls through a method handle linker. The linker pops the trailing MemberName argument, so sp ends up one slot above unextended_sp and frame::safe_for_sender() rejects the frame. This is the same change as https://github.com/openjdk/jdk/pull/12535 for x86: allow sp to be up to one stack element above unextended_sp. Testing: serviceability/AsyncGetCallTrace/MyPackage/ASGCTBaseTest.java on arm32 fails without the patch and passes with it. _windows-x64 CI test failure is not related to the current change_ --------- - [x] I confirm "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32095,
+      "title": "8388918: C2: Optimize vector and vector mask (A & B) ^ B to ~A & B",
+      "url": "https://github.com/openjdk/jdk/pull/32095",
+      "author": "erifan",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 条评论",
+      "created_at": "2026-07-30T02:19:09Z",
+      "updated_at": "2026-12-27T04:06:36Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "Vector API",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64"
+      ],
+      "comments_today": 2,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/genericopts.cpp",
+        "src/hotspot/share/opto/genericopts.hpp",
+        "src/hotspot/share/opto/vectornode.cpp",
+        "src/hotspot/share/opto/vectornode.hpp",
+        "test/hotspot/jtreg/compiler/vectorapi/VectorLogicTest.java",
+        "test/hotspot/jtreg/compiler/vectorapi/VectorMaskLogicTest.java",
+        "test/micro/org/openjdk/bench/jdk/incubator/vector/MaskLogicOperationsBenchmark.java",
+        "test/micro/org/openjdk/bench/jdk/incubator/vector/VectorLogicOperationsBenchmark.java"
+      ],
+      "body_excerpt": "The expression `(A & B) ^ B` is algebraically equivalent to `~A & B`, which maps directly to the AArch64 `BIC` (bit clear) instruction. Now the expression is lowered as two operations `AndV` and `XorV`, this patch adds C2 match rules to fold this pattern into a single `BIC` for both integral vectors and vector masks on AArch64 (NEON and SVE). JMH micro-benchmarks demonstrate a significant performance improvement. On a Nvidia Grace (Neoverse-V2) machine with 128-bit SVE2: <html xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:x=\"urn:schemas-microso"
+    }
+  ]
+}

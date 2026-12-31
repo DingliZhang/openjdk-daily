@@ -4,24 +4,24 @@
 
 ## 最新日报
 
-### [2026-12-29](reports/2026/2026-12-29.md)
+### [2026-12-30](reports/2026/2026-12-30.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 32 |
+| 有活动的 PR | 51 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 6 |
-| 活跃贡献者 | 24 |
+| RISC-V 相关 PR | 8 |
+| 活跃贡献者 | 33 |
 
 ## 今日关注
 
-- [#34608](https://github.com/openjdk/jdk/pull/34608) 8401095: RISC-V: Fix carry propagation in Montgomery normalization（已关闭、5 条评论）
-- [#34599](https://github.com/openjdk/jdk/pull/34599) 8401081: RISC-V: Enforce the sign-extension invariant for int values in registers（4 个 Review、1 条评论）
-- [#34575](https://github.com/openjdk/jdk/pull/34575) 8400864: RISC-V: C2 vector stack-to-stack spill copy corrupts data on overlapping slots（6 个 Review）
-- [#34573](https://github.com/openjdk/jdk/pull/34573) 8401000: RISC-V: Optimize CRC32C intrinsic with Zvbc extension（1 个 Review）
-- [#34409](https://github.com/openjdk/jdk/pull/34409) 8400058: HotSpot calls ctype.h functions with values outside unsigned char range（1 个 Review、1 条评论）
-- [#33839](https://github.com/openjdk/jdk/pull/33839) 8386291: serviceability/sa/ClhsdbPstack.java#core fails with DebuggerException: DWARF not found（2 个 Review）
-- [#34614](https://github.com/openjdk/jdk/pull/34614) 8400899: PortMixer control declarations outside USE_PORTS guard（新建、5 条评论）
-- [#34613](https://github.com/openjdk/jdk/pull/34613) 8400782: Fix CXXFLAG typo in flags.m4（新建、4 条评论）
+- [#34623](https://github.com/openjdk/jdk/pull/34623) 8401179: RISC-V: Reduce pointer updates in Montgomery multiplication and squaring intrinsics（新建、5 条评论）
+- [#34621](https://github.com/openjdk/jdk/pull/34621) 8401172: RISC-V: Remove special handling of UseRVC during VM initialization（新建、5 条评论）
+- [#34619](https://github.com/openjdk/jdk/pull/34619) 8401167: RISC-V: Simplify C2 branch and conditional move rules（新建、5 条评论）
+- [#34616](https://github.com/openjdk/jdk/pull/34616) 8401164: RISC-V: Replace as_Register with $$Register in AD files（新建、已关闭、4 个 Review、8 条评论）
+- [#34599](https://github.com/openjdk/jdk/pull/34599) 8401081: RISC-V: Enforce the sign-extension invariant for int values in registers（已关闭、3 个 Review、4 条评论）
+- [#34576](https://github.com/openjdk/jdk/pull/34576) 8401005: RISC-V: Reuse and simplify add2_with_carry in multiply_128_x_128_loop（有更新）
+- [#34575](https://github.com/openjdk/jdk/pull/34575) 8400864: RISC-V: C2 vector stack-to-stack spill copy corrupts data on overlapping slots（已关闭、3 条评论）
+- [#34532](https://github.com/openjdk/jdk/pull/34532) 8400673: Class.forName pins virtual thread to carrier when waiting for other thread to execute clinit（2 个 Review）
 
-[查看完整日报](reports/2026/2026-12-29.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-30.md) · [浏览全部历史](reports/index.md)

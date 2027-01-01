@@ -4,24 +4,22 @@
 
 ## 最新日报
 
-### [2026-12-30](reports/2026/2026-12-30.md)
+### [2026-12-31](reports/2026/2026-12-31.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 51 |
+| 有活动的 PR | 29 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 8 |
-| 活跃贡献者 | 33 |
+| RISC-V 相关 PR | 5 |
+| 活跃贡献者 | 19 |
 
 ## 今日关注
 
-- [#34623](https://github.com/openjdk/jdk/pull/34623) 8401179: RISC-V: Reduce pointer updates in Montgomery multiplication and squaring intrinsics（新建、5 条评论）
-- [#34621](https://github.com/openjdk/jdk/pull/34621) 8401172: RISC-V: Remove special handling of UseRVC during VM initialization（新建、5 条评论）
-- [#34619](https://github.com/openjdk/jdk/pull/34619) 8401167: RISC-V: Simplify C2 branch and conditional move rules（新建、5 条评论）
-- [#34616](https://github.com/openjdk/jdk/pull/34616) 8401164: RISC-V: Replace as_Register with $$Register in AD files（新建、已关闭、4 个 Review、8 条评论）
-- [#34599](https://github.com/openjdk/jdk/pull/34599) 8401081: RISC-V: Enforce the sign-extension invariant for int values in registers（已关闭、3 个 Review、4 条评论）
-- [#34576](https://github.com/openjdk/jdk/pull/34576) 8401005: RISC-V: Reuse and simplify add2_with_carry in multiply_128_x_128_loop（有更新）
-- [#34575](https://github.com/openjdk/jdk/pull/34575) 8400864: RISC-V: C2 vector stack-to-stack spill copy corrupts data on overlapping slots（已关闭、3 条评论）
-- [#34532](https://github.com/openjdk/jdk/pull/34532) 8400673: Class.forName pins virtual thread to carrier when waiting for other thread to execute clinit（2 个 Review）
+- [#34632](https://github.com/openjdk/jdk/pull/34632) 8401198: C2: RISC-V: a vector rotation by a constant that is 0 modulo the lane size emits no code and leaves the result register unwritten; wrong result（新建、1 个 Review、6 条评论）
+- [#34631](https://github.com/openjdk/jdk/pull/34631) 8401197: C2: RISC-V: max(v, v) of a half-precision vector: assert(regs[i] != regs[j]) failed in C2_MacroAssembler::minmax_fp_v（新建、5 条评论）
+- [#34623](https://github.com/openjdk/jdk/pull/34623) 8401179: RISC-V: Reduce pointer updates in Montgomery multiplication and squaring intrinsics（4 个 Review）
+- [#34621](https://github.com/openjdk/jdk/pull/34621) 8401172: RISC-V: Remove special handling of UseRVC during VM initialization（已关闭、2 个 Review、3 条评论）
+- [#34619](https://github.com/openjdk/jdk/pull/34619) 8401167: RISC-V: Simplify C2 branch and conditional move rules（6 个 Review）
+- [#34633](https://github.com/openjdk/jdk/pull/34633) 8401228: C2: a constructor reads static fields of its class before the class is initialized, when it runs for an instance of a subclass（新建、5 条评论）
 
-[查看完整日报](reports/2026/2026-12-30.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2026/2026-12-31.md) · [浏览全部历史](reports/index.md)

@@ -1,0 +1,1190 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2027-01-01T07:34:15.539924+00:00",
+  "pulls": [
+    {
+      "repository": "openjdk/jdk",
+      "number": 34633,
+      "title": "8401228: C2: a constructor reads static fields of its class before the class is initialized, when it runs for an instance of a subclass",
+      "url": "https://github.com/openjdk/jdk/pull/34633",
+      "author": "xiaotaonan",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-31T09:32:28Z",
+      "updated_at": "2026-12-31T10:34:58Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/compile.cpp",
+        "test/hotspot/jtreg/compiler/c2/Test8401228.java"
+      ],
+      "body_excerpt": "Access inside the holder class. No class initialization barrier is needed in <clinit> or static methods, but <init> is different: an initialized subclass can invoke it while the holder is still being initialized by another thread (JVMS 5.5). Keep the barrier unless the holder is final. # before ``` TEST RESULT: Failed. Execution failed: `main' threw exception: java.lang.RuntimeException: B saw 0 be fore X was initialized -------------------------------------------------- Test results: failed: 1 ``` # after ``` Running test 'jtreg:test/hotspot/jtreg/compiler/c2/Test8401228.java' Passed: compile"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34632,
+      "title": "8401198: C2: RISC-V: a vector rotation by a constant that is 0 modulo the lane size emits no code and leaves the result register unwritten; wrong result",
+      "url": "https://github.com/openjdk/jdk/pull/34632",
+      "author": "DingliZhang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、1 个 Review、6 条评论",
+      "created_at": "2026-12-31T08:54:56Z",
+      "updated_at": "2027-01-01T03:39:25Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "Vector API",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 6,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/riscv_v.ad",
+        "src/hotspot/share/opto/vectornode.cpp",
+        "src/hotspot/share/opto/vectornode.hpp",
+        "test/hotspot/jtreg/compiler/vectorapi/TestRotateWithZero.java",
+        "test/hotspot/jtreg/compiler/vectorapi/TestVectorRotateConstantAArch64.java"
+      ],
+      "body_excerpt": "Hi, please consider. On RISC-V with Zvbb, `vrotate_left_vi` and `vrotate_right_vi` emit no code when the rotation distance is a multiple of the lane width. If the source and destination are allocated different registers, the destination retains its previous value. This patch folds such rotations to the input vector in `RotateVNode::Identity()`. The masked variants already use the same register for the source and destination, so they are unaffected by the bug. All four RISC-V immediate rotate rules now assert that the effective rotation distance is nonzero. The regression test keeps the input l"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34631,
+      "title": "8401197: C2: RISC-V: max(v, v) of a half-precision vector: assert(regs[i] != regs[j]) failed in C2_MacroAssembler::minmax_fp_v",
+      "url": "https://github.com/openjdk/jdk/pull/34631",
+      "author": "DingliZhang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-31T08:52:47Z",
+      "updated_at": "2026-12-31T09:09:03Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "构建与工具链"
+      ],
+      "architectures": [
+        "RISC-V",
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/c2_MacroAssembler_riscv.cpp"
+      ],
+      "body_excerpt": "Hi, please consider. When compiling `v.max(v)` for a half-precision vector, C2 can allocate the same register for both source operands, triggering `assert_different_registers(dst, src1, src2)` in debug builds. The destination register must be distinct from both source registers because the original inputs are still needed for NaN handling after `vfmin.vv` or `vfmax.vv`. However, the two source registers can safely alias each other since they are only read. This patch splits the assertion into two separate checks to reflect the actual register constraints. A similar issue was addressed in [JDK-"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34630,
+      "title": "8400819: (coll) Collections.synchronizedSortedMap does not properly synchronize SequencedMap methods",
+      "url": "https://github.com/openjdk/jdk/pull/34630",
+      "author": "PeyaPeyaPeyang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、4 条评论",
+      "created_at": "2026-12-31T08:07:28Z",
+      "updated_at": "2026-12-31T08:26:50Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 4,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/Collections.java",
+        "test/jdk/java/util/Collections/SyncSortMap.java"
+      ],
+      "body_excerpt": "Hi all, Please review this change to synchronize four methods inherited from `SequencedMap` in `SynchronizedSortedMap`. The inherited implementations of `firstEntry()`/`lastEntry()`/ `pollFirstEntry()`/`pollLastEntry()` use iterators without holding the mutex, which can lead to race conditions. This patch overrides these methods to delegate to the backing map while holding the mutex, as `SynchronizedNavigableMap` already does. A regression test is included. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34629,
+      "title": "8401124: Crash in ResolvedMethodTable::grow after removing a private static method via retransformation",
+      "url": "https://github.com/openjdk/jdk/pull/34629",
+      "author": "xiaotaonan",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-31T06:04:06Z",
+      "updated_at": "2027-01-01T07:26:50Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "serviceability",
+        "hotspot"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/prims/resolvedMethodTable.cpp",
+        "test/jdk/java/lang/instrument/RedefineAddDeleteMethod/DeleteMethodHandle/Test8401124.java"
+      ],
+      "body_excerpt": "Deleted methods get their vmtarget replaced with NSME during RedefineClasses. Their hash no longer matches the bucket, so treat them as dead rather than failing the resize hash check. # before ``` # # A fatal error has been detected by the Java Runtime Environment: # # Internal Error (/root/github/jdk/src/hotspot/share/utilities/concurrentHashTable.inline.hpp:682), pid=113480, tid=113498 # fatal error: Cannot resize table: Node hash code has changed possibly due to corruption of the contents. Node hash code changed from 3372205218 to 791489796 # # JRE version: OpenJDK Runtime Environment (29.0"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34628,
+      "title": "8401212: Restore the original first copyright year in files where it was replaced in 2026",
+      "url": "https://github.com/openjdk/jdk/pull/34628",
+      "author": "mrserb",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-31T04:39:13Z",
+      "updated_at": "2027-01-01T01:26:17Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T01:26:17Z",
+      "labels": [
+        "rfr",
+        "serviceability",
+        "hotspot",
+        "core-libs",
+        "net",
+        "shenandoah",
+        "security",
+        "client"
+      ],
+      "modules": [
+        "C2 编译器",
+        "GC",
+        "运行时与诊断",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "macOS"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahAdaptiveHeuristics.cpp",
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahGenerationalHeuristics.cpp",
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahYoungHeuristics.cpp",
+        "src/hotspot/share/runtime/stubDeclarations.hpp",
+        "src/java.base/share/classes/sun/security/ssl/X509KeyManagerCertChecking.java",
+        "src/java.desktop/macosx/native/libawt_lwawt/awt/a11y/CheckboxAccessibility.m",
+        "test/hotspot/jtreg/compiler/c2/gvn/TestBitCompressValueTransform.java",
+        "test/hotspot/jtreg/compiler/stringopts/TestStackedConcatsMany.java",
+        "test/hotspot/jtreg/runtime/NMT/NMTPrintMallocSiteOfCorruptedMemory.java",
+        "test/hotspot/jtreg/serviceability/jvmti/vthread/VThreadTLSTest/VThreadTLSTest.java",
+        "test/jdk/com/sun/net/httpserver/ClearTextServerSSL.java",
+        "test/jdk/java/util/concurrent/forkjoin/AsyncShutdownNowInvokeAnyRace.java",
+        "test/jdk/jdk/jfr/event/oldobject/TestEmergencyDumpAtOOM.java"
+      ],
+      "body_excerpt": "In these files a 2026 change replaced the first copyright year with 2026 instead of adding 2026. The original first year is restored. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://openjdk.org/"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34627,
+      "title": "8401195: Shenandoah: Increase concurrent workers for allocation failures during marking",
+      "url": "https://github.com/openjdk/jdk/pull/34627",
+      "author": "earthling-amzn",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、1 个 Review、5 条评论",
+      "created_at": "2026-12-30T22:43:02Z",
+      "updated_at": "2026-12-30T23:46:55Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "GC"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 5,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/shenandoahConcurrentGC.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahConcurrentMark.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahControlThread.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahController.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahController.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahElasticTask.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahElasticTask.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalControlThread.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalEvacuationTask.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalEvacuationTask.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahMark.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahTaskqueue.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahTaskqueue.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahTaskqueue.inline.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahWorkGroup.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahWorkGroup.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahWorkerPolicy.cpp"
+      ],
+      "body_excerpt": "All threads are active in the worker pool, but some are held in reserve. When an allocation stall is detected, reserved workers are released. Depends on: https://github.com/openjdk/jdk/pull/34626 --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 rev"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34626,
+      "title": "8401194: Shenandoah: Increase concurrent workers for allocation failures during evacuation and update-refs",
+      "url": "https://github.com/openjdk/jdk/pull/34626",
+      "author": "earthling-amzn",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-30T22:21:59Z",
+      "updated_at": "2026-12-30T23:47:00Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "GC"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/shenandoahConcurrentGC.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahController.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahController.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahElasticTask.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahElasticTask.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalEvacuationTask.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalEvacuationTask.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalHeap.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahWorkGroup.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahWorkGroup.hpp"
+      ],
+      "body_excerpt": "All threads are active in the worker pool, but some are held in reserve. When an allocation stall is detected, reserved workers are released Depends on: https://github.com/openjdk/jdk/pull/34625 --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 revi"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34625,
+      "title": "8401193: Shenandoah: Refactor update-refs and other cleanup",
+      "url": "https://github.com/openjdk/jdk/pull/34625",
+      "author": "earthling-amzn",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2026-12-30T21:38:18Z",
+      "updated_at": "2026-12-30T21:52:03Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "GC"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/shenandoahConcurrentGC.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahConcurrentGC.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.inline.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahScanRemembered.inline.hpp"
+      ],
+      "body_excerpt": "A bit of cleanup to prepare the code for increasing worker threads --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer), 1 [Author](https://openjdk.org/bylaws#author)) ##"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34624,
+      "title": "8401180: Remove Windows 32bit handling in make",
+      "url": "https://github.com/openjdk/jdk/pull/34624",
+      "author": "MBaesken",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-30T15:47:43Z",
+      "updated_at": "2026-12-30T16:05:36Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "build",
+        "core-libs",
+        "client"
+      ],
+      "modules": [
+        "核心类库",
+        "构建与工具链"
+      ],
+      "architectures": [
+        "Windows"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "make/ZipSecurity.gmk",
+        "make/autoconf/flags-cflags.m4",
+        "make/autoconf/lib-hsdis.m4",
+        "make/autoconf/toolchain.m4",
+        "make/modules/java.base/Copy.gmk",
+        "make/modules/java.desktop/lib/AwtLibraries.gmk"
+      ],
+      "body_excerpt": "The OpenJDK make - folder still contains a couple of files with Windows 32bit handling, but this should be obsolete now after the Windows 32bit port has been removed some time ago. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews required, "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34623,
+      "title": "8401179: RISC-V: Reduce pointer updates in Montgomery multiplication and squaring intrinsics",
+      "url": "https://github.com/openjdk/jdk/pull/34623",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "4 个 Review",
+      "created_at": "2026-12-30T15:44:01Z",
+      "updated_at": "2026-12-31T04:05:05Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V"
+      ],
+      "comments_today": 0,
+      "reviews_today": 4,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp"
+      ],
+      "body_excerpt": "Please review this change to reduce pointer updates in the RISC-V Montgomery multiplication and squaring intrinsics. ### Change The inner loops are already unrolled by two, but each step updates the operand pointers separately. This patch uses one-word offsets for the first set of loads, advances the pointers by two words, and uses zero offsets for the second set of loads. For an odd count, the loop advances the pointers by one word and jumps directly to the second step. This keeps the existing two copies of the loop body. The extra squaring loop updates only `Pm` and `Pn`. The following stati"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34622,
+      "title": "8401178: C2: remove range checks for conditionally incremented indices",
+      "url": "https://github.com/openjdk/jdk/pull/34622",
+      "author": "bulasevich",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-12-30T15:03:39Z",
+      "updated_at": "2026-12-30T22:23:01Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/compile.cpp",
+        "src/hotspot/share/opto/loopPredicate.cpp",
+        "src/hotspot/share/opto/loopnode.hpp"
+      ],
+      "body_excerpt": "With a prototype, on Neoverse V2: - StringEncode.encodeUTF16Mixed +33% --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer), 1 [Author](https://openjdk.org/bylaws#author)"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34621,
+      "title": "8401172: RISC-V: Remove special handling of UseRVC during VM initialization",
+      "url": "https://github.com/openjdk/jdk/pull/34621",
+      "author": "zifeihan",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、2 个 Review、3 条评论",
+      "created_at": "2026-12-30T12:52:36Z",
+      "updated_at": "2026-12-31T14:29:09Z",
+      "merged_at": null,
+      "closed_at": "2026-12-31T14:27:09Z",
+      "labels": [
+        "integrated",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断"
+      ],
+      "architectures": [
+        "RISC-V"
+      ],
+      "comments_today": 3,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/vm_version_riscv.cpp"
+      ],
+      "body_excerpt": "Hi, please help review this small cleanup that removes the special handling of UseRVC and UseRVA20U64 during VM initialization. Previously, UseRVA20U64 was enabled by default, which could implicitly enable UseRVC even when the C extension was not detected. An explicit check was therefore needed to disable both flags on CPUs without RVC support. Since JDK-8397465, all RVA profile flags are diagnostic options and are disabled by default. UseRVC is now automatically enabled only when the C extension is detected, unless explicitly enabled via a command-line option or an RVA profile. Removing this "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34620,
+      "title": "8401168: Remove _JAVA_VERSION_SET environment variable from the java launcher",
+      "url": "https://github.com/openjdk/jdk/pull/34620",
+      "author": "jaikiran",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 个 Review",
+      "created_at": "2026-12-30T10:52:32Z",
+      "updated_at": "2027-01-01T07:22:47Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 0,
+      "reviews_today": 2,
+      "changed_files": [
+        "src/java.base/share/native/libjli/java.c",
+        "src/java.base/share/native/libjli/java.h"
+      ],
+      "body_excerpt": "Can I please get a review of this trivial clean up in the launcher to remove the usage of `_JAVA_VERSION_SET` environment variable? As noted in https://bugs.openjdk.org/browse/JDK-8401168, this environment variable played a role when \"Multiple-JRE support\" was available in the `java` launcher. That feature has been removed since Java 9. Before this change, when JLI trace logging was enabled, the launcher used to print out a log message if this environment variable was set and do nothing else with it. The commit in this PR removes that final remaining usage of this outdated environment variable"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34619,
+      "title": "8401167: RISC-V: Simplify C2 branch and conditional move rules",
+      "url": "https://github.com/openjdk/jdk/pull/34619",
+      "author": "albertnetymk",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "6 个 Review",
+      "created_at": "2026-12-30T10:10:56Z",
+      "updated_at": "2026-12-31T14:26:30Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V"
+      ],
+      "comments_today": 0,
+      "reviews_today": 6,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/riscv.ad",
+        "src/hotspot/cpu/riscv/riscv_v.ad"
+      ],
+      "body_excerpt": "With this refactor, `cmpOp` works like a single enum for signed and unsigned comparisons. For example, signed `<` (`0x3`) and unsigned `<` (`0xb`) differ only in bit 3 of `cmpcode`. A single `CMove` rule can now handle both cases. Test: tier1 --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34611,
+      "title": "8394904: [PPC64] Interpreter and C1 return wrong instanceof result for classes with >= 64 secondary supers",
+      "url": "https://github.com/openjdk/jdk/pull/34611",
+      "author": "TheRealMDoerr",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review、1 条评论",
+      "created_at": "2026-12-28T14:37:43Z",
+      "updated_at": "2027-01-01T06:01:48Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "PPC"
+      ],
+      "comments_today": 1,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/ppc/macroAssembler_ppc.cpp",
+        "test/hotspot/jtreg/compiler/types/TestManySecondarySupers.java"
+      ],
+      "body_excerpt": "The result was wrong when taking the exit branch. It needs to be inverted. Added a regression test which fails on ppc64 without the fix. I was surprised that the issue hasn't been caught by existing tests. Also fixes https://issues.apache.org/jira/browse/CAMEL-23670 --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34598,
+      "title": "8401077: Update copyright year to 2026 for test/jdk in files where it was missed",
+      "url": "https://github.com/openjdk/jdk/pull/34598",
+      "author": "mrserb",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 条评论",
+      "created_at": "2026-12-26T00:12:55Z",
+      "updated_at": "2026-12-30T22:41:09Z",
+      "merged_at": null,
+      "closed_at": "2026-12-30T22:40:45Z",
+      "labels": [
+        "integrated",
+        "serviceability",
+        "hotspot-runtime",
+        "nio",
+        "core-libs",
+        "net",
+        "i18n",
+        "security"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "核心类库",
+        "构建与工具链",
+        "测试",
+        "Valhalla/JEP"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "test/jdk/com/sun/jdi/JdbReadTwiceTest.sh",
+        "test/jdk/com/sun/jdi/TestScaffold.java",
+        "test/jdk/com/sun/security/auth/module/AllPlatforms.java",
+        "test/jdk/java/io/InputStreamReader/StatefulDecoderNearEOF.java",
+        "test/jdk/java/io/Serializable/GetField/ReadFieldsCNF.java",
+        "test/jdk/java/lang/Class/GenericStringTest.java",
+        "test/jdk/java/lang/IO/IO.java",
+        "test/jdk/java/lang/LazyConstant/DemoContainerInjectionTest.java",
+        "test/jdk/java/lang/Thread/virtual/KlassInit.java",
+        "test/jdk/java/lang/Thread/virtual/stress/PingPong.java",
+        "test/jdk/java/lang/Thread/virtual/stress/Skynet.java",
+        "test/jdk/java/lang/Thread/virtual/stress/TimedWaitALot.java",
+        "test/jdk/java/lang/instrument/BootClassPath/BootClassPathTest.sh",
+        "test/jdk/java/lang/instrument/RetransformApp.java",
+        "test/jdk/java/lang/invoke/8177146/TestMethodHandleBind.java",
+        "test/jdk/java/lang/invoke/ArrayConstructorTest.java",
+        "test/jdk/java/lang/invoke/CallerSensitiveMethodHandle.java",
+        "test/jdk/java/lang/invoke/DefineClassTest.java",
+        "test/jdk/java/lang/invoke/FilterArgumentsTest.java",
+        "test/jdk/java/lang/invoke/JavaDocExamplesTest.java",
+        "test/jdk/java/lang/invoke/JavaUtilConcurrentLookupTest.java",
+        "test/jdk/java/lang/invoke/MethodHandleInvokeUOE.java",
+        "test/jdk/java/lang/invoke/MethodHandleProxies/m1/module-info.java",
+        "test/jdk/java/lang/invoke/MethodHandleProxies/m1/p1/Main.java",
+        "test/jdk/java/lang/invoke/MethodHandles/TestTableSwitch.java",
+        "test/jdk/java/lang/invoke/MethodHandles/ensureInitialized/Main.java",
+        "test/jdk/java/lang/invoke/MethodHandles/privateLookupIn/Driver.java",
+        "test/jdk/java/lang/invoke/MethodHandles/privateLookupIn/test/module-info.java",
+        "test/jdk/java/lang/invoke/TestVHInvokerCaching.java",
+        "test/jdk/java/lang/invoke/VarHandles/VarHandleBaseByteArrayTest.java",
+        "test/jdk/java/lang/invoke/VarHandles/VarHandleMethodReferenceTest.java",
+        "test/jdk/java/lang/invoke/VarHandles/VarHandleTestAccessModeMethodNames.java",
+        "test/jdk/java/lang/invoke/condy/CondyInterfaceWithOverpassMethods.java",
+        "test/jdk/java/lang/invoke/condy/ConstantBootstrapsTest.java",
+        "test/jdk/java/lang/invoke/defineHiddenClass/HiddenNestmateTest.java",
+        "test/jdk/java/lang/invoke/defineHiddenClass/LambdaNestedInnerTest.java",
+        "test/jdk/java/lang/invoke/defineHiddenClass/StaticInvocableTest.java",
+        "test/jdk/java/lang/invoke/defineHiddenClass/TypeDescriptorTest.java",
+        "test/jdk/java/lang/invoke/defineHiddenClass/UnloadingTest.java",
+        "test/jdk/java/lang/invoke/findSpecial/FindSpecialTest.java"
+      ],
+      "body_excerpt": "The copyright year in \"test/jdk\" files updated in 2026 has been bumped to 2026. The client-libs and JFR tests are in separate PRs. Files whose only 2026 changes were renames or copyright-line edits are not included. The next command can be run (on top of this PR) to verify that each file had prior commits in 2026: `git diff origin/master --name-only | while read f; do git log origin/master --since=\"2026-01-01\" --oneline -- \"$f\" | head -1 | grep -q . || echo \"NOT IN 2026: $f\"; done` --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https:"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34572,
+      "title": "8397896: Shenandoah: Card tables uncommit",
+      "url": "https://github.com/openjdk/jdk/pull/34572",
+      "author": "pf0n",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-12-23T23:43:08Z",
+      "updated_at": "2026-12-30T23:18:46Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "GC",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/shenandoahCardTable.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahCardTable.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeapRegion.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahScanRemembered.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahScanRemembered.hpp",
+        "test/hotspot/jtreg/gc/shenandoah/TestHeapUncommit.java",
+        "test/hotspot/jtreg/gc/shenandoah/generational/TestCardTableUncommit.java"
+      ],
+      "body_excerpt": "Commit and uncommit the card tables in slices, similar to how it's done for the marking bitmap. The object starts array is no longer allocated with malloc. Instead, we reserve the size of the array and commit slices only as needed. At startup, we only commit the slices that cover the initially committed regions. When a region is uncommitted, we check whether the other regions in its slice are uncommitted. If they are, the slice is uncommitted as well. When a region is committed, we commit its slice if no other region in the slice is committed. Otherwise, the slice is already committed. The reg"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34559,
+      "title": "8370408: [s390x] TestDoNotFilterNaNSummands.java failed with assert",
+      "url": "https://github.com/openjdk/jdk/pull/34559",
+      "author": "Harshit470250",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 条评论",
+      "created_at": "2026-12-23T05:44:01Z",
+      "updated_at": "2026-12-31T05:52:53Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "sponsor",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "x86",
+        "s390"
+      ],
+      "comments_today": 2,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/s390/s390.ad"
+      ],
+      "body_excerpt": "`Matcher::pd_clone_address_expressions` clones the address nodes without checking if they can be folded into the complex addressing expressions. In `TestDoNotFilterNaNSummands.java` test case the address node for `aI[idx] += 1` is ``` 757 ConL === 0 [[ 290 ]] #long:-8589934388 756 AddP === _ 69 69 753 [[ 290 ]] 69 CheckCastPP === 872 830 [[ 443 427 500 501 501 537 290 756 691 271 537 572 691 756 686 690 ]] #aryptr:atomic:int[int:100] (java/lang/Cloneable,java/io/Serializable):NotNull:exact:not_flat:atomic,iid=bot floating narrowing dependency !jvms: TestDoNotFilterNaNSummands::test @ bci:5 (li"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34505,
+      "title": "8400630: Update copyright year to 2026 for client-libs in files where it was missed",
+      "url": "https://github.com/openjdk/jdk/pull/34505",
+      "author": "mrserb",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "1 个 Review",
+      "created_at": "2026-12-20T21:33:41Z",
+      "updated_at": "2027-01-01T01:27:01Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T01:27:01Z",
+      "labels": [
+        "rfr",
+        "i18n",
+        "client"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "macOS",
+        "Windows"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/java.desktop/macosx/classes/com/apple/laf/AquaProgressBarUI.java",
+        "src/java.desktop/macosx/classes/com/apple/laf/AquaUtils.java",
+        "src/java.desktop/macosx/classes/sun/lwawt/macosx/CDataTransferer.java",
+        "src/java.desktop/macosx/classes/sun/lwawt/macosx/CImage.java",
+        "src/java.desktop/macosx/native/libjsound/PLATFORM_API_MacOSX_MidiUtils.c",
+        "src/java.desktop/macosx/native/libjsound/PLATFORM_API_MacOSX_Utils.cpp",
+        "src/java.desktop/share/classes/com/sun/imageio/plugins/jpeg/JPEGImageReader.java",
+        "src/java.desktop/share/classes/com/sun/java/swing/plaf/gtk/GTKLookAndFeel.java",
+        "src/java.desktop/share/classes/com/sun/java/swing/plaf/gtk/GTKStyle.java",
+        "src/java.desktop/share/classes/com/sun/java/swing/plaf/motif/MotifLabelUI.java",
+        "src/java.desktop/share/classes/com/sun/media/sound/EmergencySoundbank.java",
+        "src/java.desktop/share/classes/com/sun/media/sound/SoftAbstractResampler.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/basic/BasicInternalFrameTitlePane.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/basic/BasicOptionPaneUI.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/nimbus/Effect.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/synth/ImagePainter.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/synth/Region.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/synth/SynthButtonUI.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/synth/SynthInternalFrameTitlePane.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/synth/SynthLookAndFeel.java",
+        "src/java.desktop/share/classes/javax/swing/table/DefaultTableCellRenderer.java",
+        "src/java.desktop/share/classes/sun/awt/OSInfo.java",
+        "src/java.desktop/share/classes/sun/awt/UngrabEvent.java",
+        "src/java.desktop/share/classes/sun/awt/geom/Curve.java",
+        "src/java.desktop/share/classes/sun/awt/im/InputMethodManager.java",
+        "src/java.desktop/share/classes/sun/awt/image/ImageCache.java",
+        "src/java.desktop/share/classes/sun/awt/image/ImagingLib.java",
+        "src/java.desktop/share/native/common/awt/debug/debug_assert.c",
+        "src/java.desktop/share/native/common/awt/debug/debug_mem.c",
+        "src/java.desktop/share/native/common/awt/medialib/mlib_ImageCreate.c",
+        "src/java.desktop/share/native/libawt/java2d/loops/ProcessPath.h",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageAffine.h",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageAffineEdge.c",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageConv.h",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageConvEdge.h",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageConvMxN.c",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageLookUp_Bit.c",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageScanPoly.c",
+        "src/java.desktop/share/native/libmlib_image/mlib_c_ImageAffine_BL.c",
+        "src/java.desktop/share/native/libmlib_image/mlib_c_ImageConv.h"
+      ],
+      "body_excerpt": "The copyright year in client-area files updated in 2026 has been bumped to 2026. The next command can be run (on top of this PR) to verify that each file had prior commits in 2026: `git diff origin/master --name-only | while read f; do git log origin/master --since=\"2026-01-01\" --oneline -- \"$f\" | head -1 | grep -q . || echo \"NOT IN 2026: $f\"; done` --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34490,
+      "title": "8400484: Shenandoah: Assume get_region is always called with proper index",
+      "url": "https://github.com/openjdk/jdk/pull/34490",
+      "author": "shipilev",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-12-18T16:48:25Z",
+      "updated_at": "2026-12-31T00:11:53Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "GC",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.inline.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeapRegion.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeapRegion.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahRootProcessor.inline.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahScanRemembered.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahVerifier.cpp"
+      ],
+      "body_excerpt": "Noticed there is a extra branch on marking hotpath in ShenandoahMark::count_liveness: ``` const ShenandoahHeap* const heap = ShenandoahHeap::heap(); const size_t region_idx = heap->heap_region_index_containing(obj); ShenandoahHeapRegion* const region = heap->get_region(region_idx); // <--- here ``` It looks like we can actually assume in get_region that we are always called with proper index. There are only a few places that need adjustment for this to be universally true. Additional testing: - [x] Linux x86_64 server fastdebug, `hotspot_gc_shenandoah` - [x] Ad-hoc benchmarks - [ ] Regular tes"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34489,
+      "title": "8400471: Shenandoah: Improve age collection during mark",
+      "url": "https://github.com/openjdk/jdk/pull/34489",
+      "author": "shipilev",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-12-18T16:01:27Z",
+      "updated_at": "2026-12-31T00:11:52Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "GC",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/shenandoahAgeCensus.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahAgeCensus.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahAgeCensus.inline.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahForwarding.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahForwarding.inline.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalControlThread.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahMark.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahMark.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahMark.inline.hpp",
+        "test/hotspot/gtest/gc/shenandoah/test_shenandoahAgeCensus.cpp"
+      ],
+      "body_excerpt": "I have been looking at how we collect object ages during the mark, and there are a few issues: 1. We already know which local data slice we are updating, we can just pass it like we do with ShenandoahLiveData*. 2. The saturating-add clamp is very hot in marking, emitted as conditional move. We can saturate later when flushing from local to global table. 3. The local tables are allocated consecutively with plain C-new, which sets them up for false sharing. Additional testing: - [x] Linux x86_64 server fastdebug, `hotspot_gc_shenandoah` - [x] Ad-hoc performance tests (see comments) - [ ] Regular"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34437,
+      "title": "8399846: (coll) CopyOnWriteArrayList reversed view does not reuse the supplied array in toArray(T[])",
+      "url": "https://github.com/openjdk/jdk/pull/34437",
+      "author": "PeyaPeyaPeyang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-12-16T14:44:58Z",
+      "updated_at": "2026-12-31T09:12:27Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "ready",
+        "rfr",
+        "sponsor",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/concurrent/CopyOnWriteArrayList.java",
+        "test/jdk/java/util/SequencedCollection/Basic.java"
+      ],
+      "body_excerpt": "Please review this fix for JDK-8399846. The current implementation of `toArray(T[])` in the reversed view of `CopyOnWriteArrayList` always allocates a new array, even when the supplied array is large enough to hold all the elements, in violation of the `Collection.toArray(T[])` specification. This change replaces the existing implementation with `ArraysSupport.toArrayReversed(base, a)`, which already handles this case correctly. The existing `SequencedCollection/Basic.java` test has also been extended to verify array reuse, element order, and null termination for arrays of different sizes. Tes"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34400,
+      "title": "8400032: AArch64: Add match rules for umull, umaddl, umsubl and umnegl",
+      "url": "https://github.com/openjdk/jdk/pull/34400",
+      "author": "apwril",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 条评论",
+      "created_at": "2026-12-15T01:16:44Z",
+      "updated_at": "2026-12-31T17:57:41Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64"
+      ],
+      "comments_today": 2,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64.ad",
+        "test/hotspot/jtreg/compiler/c2/aarch64/TestUnsignedMultiplyLong.java",
+        "test/micro/org/openjdk/bench/vm/compiler/UnsignedMultiplyLong.java"
+      ],
+      "body_excerpt": "On AArch64, C2 compiles `Integer.toUnsignedLong(a) * Integer.toUnsignedLong(b)` and `(a & 0xffffffffL) * (b & 0xffffffffL)` to two `ubfm` or `and` instructions followed by a 64-bit `mul`, `madd`, `msub` or `mneg` (and `-(a * b)` also loads `0` before `msub`). This adds AArch64 match rules for `umull`, `umaddl`, `umsubl` and `umnegl`, matching the existing signed widening multiply rules ([JDK-8232591](https://bugs.openjdk.org/browse/JDK-8232591)). Each of those instructions reads only the low 32 bits of its inputs, so the separate zero-extensions drop out. Shared masks are only cloned in `Match"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33525,
+      "title": "8321810: Shenandoah: Surge worker threads when GC is under duress",
+      "url": "https://github.com/openjdk/jdk/pull/33525",
+      "author": "earthling-amzn",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭",
+      "created_at": "2026-10-22T23:01:33Z",
+      "updated_at": "2026-12-30T23:44:41Z",
+      "merged_at": null,
+      "closed_at": "2026-12-30T23:44:33Z",
+      "labels": [
+        "rfr",
+        "hotspot-gc",
+        "shenandoah"
+      ],
+      "modules": [
+        "GC"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/shenandoahConcurrentGC.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahConcurrentGC.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahConcurrentMark.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahController.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahController.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahElasticTask.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahElasticTask.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahElasticTask.inline.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalEvacuationTask.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalEvacuationTask.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahGenerationalHeap.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahHeap.inline.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahInPlacePromoter.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahInPlacePromoter.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahMark.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahMark.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahPhaseTimings.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahPhaseTimings.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahSTWMark.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahSTWMark.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahScanRemembered.inline.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahTaskTerminator.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahTaskTerminator.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahTaskqueue.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahTaskqueue.hpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahWorkGroup.cpp",
+        "src/hotspot/share/gc/shenandoah/shenandoahWorkGroup.hpp"
+      ],
+      "body_excerpt": "This change enables Shenandoah to _recruit_ more workers during the mark, evac, and update phases when an allocation stall occurs. This is accomplished by starting these phases with _all_ threads in the work group scheduled. Threads that are not _eligible_ for work (i.e., their thread id is less than the concurrent worker count) are held in reserve. An allocation stall increases the concurrent worker count and notifies ineligible threads, which will then join in the work. To make this work for the mark phase, we \"forked\" `TaskTerminator` and `TerminatorTerminator` into `ShenandoahTaskTerminato"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33403,
+      "title": "8393875: [s390] Vectorise array copy stubs",
+      "url": "https://github.com/openjdk/jdk/pull/33403",
+      "author": "Harshit470250",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、1 个 Review、6 条评论",
+      "created_at": "2026-10-16T08:45:43Z",
+      "updated_at": "2026-12-31T14:35:18Z",
+      "merged_at": null,
+      "closed_at": "2026-12-31T14:35:07Z",
+      "labels": [
+        "integrated",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "GC"
+      ],
+      "architectures": [
+        "x86",
+        "s390"
+      ],
+      "comments_today": 6,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/s390/gc/z/zBarrierSetAssembler_s390.cpp",
+        "src/hotspot/cpu/s390/gc/z/zBarrierSetAssembler_s390.hpp",
+        "src/hotspot/cpu/s390/stubGenerator_s390.cpp"
+      ],
+      "body_excerpt": "This PR victorizes the conjoint copy as well as disjoint and conjoint arraycopy for zgc. For disjoint copy we are already using the mvc instructions which will out perform the vector implementation. ``` Conjoint copy Before the patch Benchmark (size) Mode Cnt Score Error Units ArrayCopyObject.conjoint_micro 31 thrpt 15 74059.126 ± 13629.810 ops/ms ArrayCopyObject.conjoint_micro 63 thrpt 15 52312.586 ± 5375.413 ops/ms ArrayCopyObject.conjoint_micro 127 thrpt 15 31167.686 ± 2310.882 ops/ms ArrayCopyObject.conjoint_micro 2047 thrpt 15 2301.107 ± 76.089 ops/ms ArrayCopyObject.conjoint_micro 4095 t"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 30496,
+      "title": "8379892: C2: Reorder auto-vectorized memory accesses by offset",
+      "url": "https://github.com/openjdk/jdk/pull/30496",
+      "author": "fg1417",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-03-30T10:54:50Z",
+      "updated_at": "2026-12-30T16:55:08Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/vectorization.hpp",
+        "src/hotspot/share/opto/vtransform.cpp",
+        "src/hotspot/share/opto/vtransform.hpp",
+        "test/micro/org/openjdk/bench/vm/compiler/TypeVectorCountingUpDown.java"
+      ],
+      "body_excerpt": "The microbenchmark [ArraysFill.testLongFill](https://github.com/openjdk/jdk/blob/34a0235ed30141e92f064d30fe4378709ea0e135/test/micro/org/openjdk/bench/java/util/ArraysFill.java#L92)[1] on `128-bit` vector platforms generates vectorized store instructions with non-monotonic memory offsets, e.g.: ``` str q16, [x12, #80] str q16, [x12, #48] str q16, [x12, #128] ... ``` This arises because `SuperWord` only considers true dependencies when [building edges](https://github.com/openjdk/jdk/blob/34a0235ed30141e92f064d30fe4378709ea0e135/src/hotspot/share/opto/superwordVTransformBuilder.cpp#L99) (see [3]"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 27411,
+      "title": "8266431: Dual-Pivot Quicksort improvements (Radix sort)",
+      "url": "https://github.com/openjdk/jdk/pull/27411",
+      "author": "VladimirIaroslavski",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 条评论",
+      "created_at": "2025-09-21T19:47:14Z",
+      "updated_at": "2026-12-30T18:19:13Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "build",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 2,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/DualPivotQuicksort.java",
+        "src/java.base/share/classes/java/util/DualPivotQuicksort.java.template",
+        "src/java.base/share/classes/java/util/gen-DualPivotQuicksort.sh",
+        "test/jdk/java/util/Arrays/Sorting.java",
+        "test/jdk/java/util/Arrays/Sorting.java.template",
+        "test/jdk/java/util/Arrays/gen-Sorting.sh",
+        "test/jdk/java/util/Arrays/java.base/java/util/SortingHelper.java",
+        "test/micro/org/openjdk/bench/java/util/ArraysSort.java"
+      ],
+      "body_excerpt": "The goal of the PR is to improve both, sequential and parallel, sorting of primitives. **The main achievements** - introduced Radix in parallel sorting which shows several times boost of performance and has linear complexity instead of n*ln(n) - improved mixed insertion sort (makes whole sorting faster) - improved merging sort for almost sorted data - optimized parallel sorting - improved step for pivot candidates and pivot partitioning - suggested better buffer allocation: if no memory, it is switched to in-place sorting with no OutOfMemoryError - minor javadoc and comment changes - extended "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 14586,
+      "title": "8275202: C2: optimize out more redundant conditions",
+      "url": "https://github.com/openjdk/jdk/pull/14586",
+      "author": "rwestrel",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2023-06-21T12:47:26Z",
+      "updated_at": "2026-12-30T18:51:40Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "merge-conflict",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/c2_globals.hpp",
+        "src/hotspot/share/opto/castnode.cpp",
+        "src/hotspot/share/opto/cfgnode.cpp",
+        "src/hotspot/share/opto/cfgnode.hpp",
+        "src/hotspot/share/opto/compile.cpp",
+        "src/hotspot/share/opto/compile.hpp",
+        "src/hotspot/share/opto/ifnode.cpp",
+        "src/hotspot/share/opto/loopConditionalPropagation.cpp",
+        "src/hotspot/share/opto/loopConditionalPropagation.hpp",
+        "src/hotspot/share/opto/loopnode.cpp",
+        "src/hotspot/share/opto/loopnode.hpp",
+        "src/hotspot/share/opto/node.hpp",
+        "src/hotspot/share/opto/opaquenode.cpp",
+        "src/hotspot/share/opto/opaquenode.hpp",
+        "src/hotspot/share/opto/phase.cpp",
+        "src/hotspot/share/opto/phase.hpp",
+        "src/hotspot/share/opto/phaseX.cpp",
+        "src/hotspot/share/opto/phaseX.hpp",
+        "src/hotspot/share/opto/subnode.cpp",
+        "src/hotspot/share/opto/subnode.hpp",
+        "src/hotspot/share/opto/type.cpp",
+        "src/hotspot/share/opto/type.hpp",
+        "test/hotspot/jtreg/compiler/c2/irTests/LShiftINodeIdealizationTests.java",
+        "test/hotspot/jtreg/compiler/c2/irTests/LShiftLNodeIdealizationTests.java",
+        "test/hotspot/jtreg/compiler/codegen/TestRedundantLea.java",
+        "test/hotspot/jtreg/compiler/escapeAnalysis/TestArrayCopyEliminationUncRematerialization.java",
+        "test/hotspot/jtreg/compiler/lib/ir_framework/TestFramework.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestArrayAccessAboveRCAfterLoopConditionalPropagation.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestCMoveAndIf.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestConditionKillsRC.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestConstantFoldingAtTrap.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestConstantIVAtEndOfMainLoop.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestDivNullCheckFolded.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestDivWithZeroScheduledEarly.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestEliminatedRCCausesDeadCast.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestLSMDeadInLoopPredication.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestLoopConditionalPropagation.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestLoopConditionalPropagationSinglePass.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestLoopPredicateAndConditionalElimination.java",
+        "test/hotspot/jtreg/compiler/loopconditionalpropagation/TestOOBoundsArrayLoadScheduledEarly.java"
+      ],
+      "body_excerpt": "This change adds a new loop opts pass to optimize redundant conditions such as the second one in: ``` if (i < 10) { if (i < 42) { ``` In the branch of the first if, the type of i can be narrowed down to [min_jint, 9] which can then be used to constant fold the second condition. The compiler already keeps track of type[n] for every node in the current compilation unit. That's not sufficient to optimize the snippet above though because the type of i can only be narrowed in some sections of the control flow (that is a subset of all controls). The solution is to build a new table that tracks the t"
+    }
+  ]
+}

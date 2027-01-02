@@ -4,22 +4,24 @@
 
 ## 最新日报
 
-### [2026-12-31](reports/2026/2026-12-31.md)
+### [2027-01-01](reports/2027/2027-01-01.md)
 
 | 指标 | 数量 |
 |---|---:|
-| 有活动的 PR | 29 |
+| 有活动的 PR | 36 |
 | 已合并 PR | 0 |
-| RISC-V 相关 PR | 5 |
-| 活跃贡献者 | 19 |
+| RISC-V 相关 PR | 7 |
+| 活跃贡献者 | 23 |
 
 ## 今日关注
 
-- [#34632](https://github.com/openjdk/jdk/pull/34632) 8401198: C2: RISC-V: a vector rotation by a constant that is 0 modulo the lane size emits no code and leaves the result register unwritten; wrong result（新建、1 个 Review、6 条评论）
-- [#34631](https://github.com/openjdk/jdk/pull/34631) 8401197: C2: RISC-V: max(v, v) of a half-precision vector: assert(regs[i] != regs[j]) failed in C2_MacroAssembler::minmax_fp_v（新建、5 条评论）
-- [#34623](https://github.com/openjdk/jdk/pull/34623) 8401179: RISC-V: Reduce pointer updates in Montgomery multiplication and squaring intrinsics（4 个 Review）
-- [#34621](https://github.com/openjdk/jdk/pull/34621) 8401172: RISC-V: Remove special handling of UseRVC during VM initialization（已关闭、2 个 Review、3 条评论）
-- [#34619](https://github.com/openjdk/jdk/pull/34619) 8401167: RISC-V: Simplify C2 branch and conditional move rules（6 个 Review）
-- [#34633](https://github.com/openjdk/jdk/pull/34633) 8401228: C2: a constructor reads static fields of its class before the class is initialized, when it runs for an instance of a subclass（新建、5 条评论）
+- [#34632](https://github.com/openjdk/jdk/pull/34632) 8401198: C2: RISC-V: a vector rotation by a constant that is 0 modulo the lane size emits no code and leaves the result register unwritten; wrong result（有更新）
+- [#34195](https://github.com/openjdk/jdk/pull/34195) 8398966: RISC-V: Add RVV intrinsics for ML-DSA（3 条评论）
+- [#33858](https://github.com/openjdk/jdk/pull/33858) 8397194: Avoid saving and restoring APX EGPRs around C2 calls to x86-64 stubs（3 条评论）
+- [#33693](https://github.com/openjdk/jdk/pull/33693) 8396510: RISC-V: Optimize AES-CBC decryption intrinsic（3 条评论）
+- [#33667](https://github.com/openjdk/jdk/pull/33667) 8395814: RISC-V: Optimize AES-CTR intrinsic（3 条评论）
+- [#33516](https://github.com/openjdk/jdk/pull/33516) 8395620: RISC-V: Add RVV intrinsics for ML-KEM（3 条评论）
+- [#32971](https://github.com/openjdk/jdk/pull/32971) 8392747: RISC-V: Add SHA3 GPR intrinsic（3 条评论）
+- [#34635](https://github.com/openjdk/jdk/pull/34635) 8401282: C2: Incorrect memory dependency in vectorizedHashCode for UTF-16 byte arrays（新建、5 条评论）
 
-[查看完整日报](reports/2026/2026-12-31.md) · [浏览全部历史](reports/index.md)
+[查看完整日报](reports/2027/2027-01-01.md) · [浏览全部历史](reports/index.md)

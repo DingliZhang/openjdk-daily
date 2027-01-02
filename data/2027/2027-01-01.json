@@ -1,0 +1,1507 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-02T07:00:58.317843+00:00",
+  "pulls": [
+    {
+      "repository": "openjdk/jdk",
+      "number": 34635,
+      "title": "8401282: C2: Incorrect memory dependency in vectorizedHashCode for UTF-16 byte arrays",
+      "url": "https://github.com/openjdk/jdk/pull/34635",
+      "author": "cl4es",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、5 条评论",
+      "created_at": "2027-01-01T13:18:28Z",
+      "updated_at": "2027-01-01T13:38:12Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "构建与工具链",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64"
+      ],
+      "comments_today": 5,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/library_call.cpp",
+        "test/hotspot/jtreg/compiler/intrinsics/TestArraysHashCode.java"
+      ],
+      "body_excerpt": "This patch fixes a latent array element alias bug which could cause store ordering issues (see regression test) when calling `ArraysSupport.hashCodeOfUTF16` with arrays subject to mutation. No issue has been reproducible with current usage which is limited to immutable `String` arrays. Testing: tier1-4, verified regression test fails on x64, aarch64 on unpatched release and debug builds and pass with patch, verified no change in targeted `String.hashCode` microbenchmarks. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk."
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34634,
+      "title": "8401233: [s390x] Linear probe in secondary supers table is dead",
+      "url": "https://github.com/openjdk/jdk/pull/34634",
+      "author": "offamitkumar",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "新建、1 个 Review、5 条评论",
+      "created_at": "2027-01-01T05:58:48Z",
+      "updated_at": "2027-01-01T13:01:41Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "s390"
+      ],
+      "comments_today": 5,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/hotspot/cpu/s390/macroAssembler_s390.cpp"
+      ],
+      "body_excerpt": "Change done by https://github.com/openjdk/jdk/pull/20578 was not correct for s390x and as a result the linear probing code became unreachable. s390x specific, and be considered trivial. Testings: tier1 --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34632,
+      "title": "8401198: C2: RISC-V: a vector rotation by a constant that is 0 modulo the lane size emits no code and leaves the result register unwritten; wrong result",
+      "url": "https://github.com/openjdk/jdk/pull/34632",
+      "author": "DingliZhang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2026-12-31T08:54:56Z",
+      "updated_at": "2027-01-01T03:39:25Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "Vector API",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/riscv_v.ad",
+        "src/hotspot/share/opto/vectornode.cpp",
+        "src/hotspot/share/opto/vectornode.hpp",
+        "test/hotspot/jtreg/compiler/vectorapi/TestRotateWithZero.java",
+        "test/hotspot/jtreg/compiler/vectorapi/TestVectorRotateConstantAArch64.java"
+      ],
+      "body_excerpt": "Hi, please consider. On RISC-V with Zvbb, `vrotate_left_vi` and `vrotate_right_vi` emit no code when the rotation distance is a multiple of the lane width. If the source and destination are allocated different registers, the destination retains its previous value. This patch folds such rotations to the input vector in `RotateVNode::Identity()`. The masked variants already use the same register for the source and destination, so they are unaffected by the bug. All four RISC-V immediate rotate rules now assert that the effective rotation distance is nonzero. The regression test keeps the input l"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34629,
+      "title": "8401124: Crash in ResolvedMethodTable::grow after removing a private static method via retransformation",
+      "url": "https://github.com/openjdk/jdk/pull/34629",
+      "author": "xiaotaonan",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 条评论",
+      "created_at": "2026-12-31T06:04:06Z",
+      "updated_at": "2027-01-01T07:26:50Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "serviceability",
+        "hotspot"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 2,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/prims/resolvedMethodTable.cpp",
+        "test/jdk/java/lang/instrument/RedefineAddDeleteMethod/DeleteMethodHandle/Test8401124.java"
+      ],
+      "body_excerpt": "Deleted methods get their vmtarget replaced with NSME during RedefineClasses. Their hash no longer matches the bucket, so treat them as dead rather than failing the resize hash check. # before ``` # # A fatal error has been detected by the Java Runtime Environment: # # Internal Error (/root/github/jdk/src/hotspot/share/utilities/concurrentHashTable.inline.hpp:682), pid=113480, tid=113498 # fatal error: Cannot resize table: Node hash code has changed possibly due to corruption of the contents. Node hash code changed from 3372205218 to 791489796 # # JRE version: OpenJDK Runtime Environment (29.0"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34628,
+      "title": "8401212: Restore the original first copyright year in files where it was replaced in 2026",
+      "url": "https://github.com/openjdk/jdk/pull/34628",
+      "author": "mrserb",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭",
+      "created_at": "2026-12-31T04:39:13Z",
+      "updated_at": "2027-01-01T01:26:17Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T01:26:17Z",
+      "labels": [
+        "rfr",
+        "serviceability",
+        "hotspot",
+        "core-libs",
+        "net",
+        "shenandoah",
+        "security",
+        "client"
+      ],
+      "modules": [
+        "C2 编译器",
+        "GC",
+        "运行时与诊断",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "macOS"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahAdaptiveHeuristics.cpp",
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahGenerationalHeuristics.cpp",
+        "src/hotspot/share/gc/shenandoah/heuristics/shenandoahYoungHeuristics.cpp",
+        "src/hotspot/share/runtime/stubDeclarations.hpp",
+        "src/java.base/share/classes/sun/security/ssl/X509KeyManagerCertChecking.java",
+        "src/java.desktop/macosx/native/libawt_lwawt/awt/a11y/CheckboxAccessibility.m",
+        "test/hotspot/jtreg/compiler/c2/gvn/TestBitCompressValueTransform.java",
+        "test/hotspot/jtreg/compiler/stringopts/TestStackedConcatsMany.java",
+        "test/hotspot/jtreg/runtime/NMT/NMTPrintMallocSiteOfCorruptedMemory.java",
+        "test/hotspot/jtreg/serviceability/jvmti/vthread/VThreadTLSTest/VThreadTLSTest.java",
+        "test/jdk/com/sun/net/httpserver/ClearTextServerSSL.java",
+        "test/jdk/java/util/concurrent/forkjoin/AsyncShutdownNowInvokeAnyRace.java",
+        "test/jdk/jdk/jfr/event/oldobject/TestEmergencyDumpAtOOM.java"
+      ],
+      "body_excerpt": "In these files a 2026 change replaced the first copyright year with 2026 instead of adding 2026. The original first year is restored. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://openjdk.org/"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34620,
+      "title": "8401168: Remove _JAVA_VERSION_SET environment variable from the java launcher",
+      "url": "https://github.com/openjdk/jdk/pull/34620",
+      "author": "jaikiran",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、1 个 Review、4 条评论",
+      "created_at": "2026-12-30T10:52:32Z",
+      "updated_at": "2027-01-01T12:09:15Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T12:09:06Z",
+      "labels": [
+        "integrated",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 4,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/java.base/share/native/libjli/java.c",
+        "src/java.base/share/native/libjli/java.h"
+      ],
+      "body_excerpt": "Can I please get a review of this trivial clean up in the launcher to remove the usage of `_JAVA_VERSION_SET` environment variable? As noted in https://bugs.openjdk.org/browse/JDK-8401168, this environment variable played a role when \"Multiple-JRE support\" was available in the `java` launcher. That feature has been removed since Java 9. Before this change, when JLI trace logging was enabled, the launcher used to print out a log message if this environment variable was set and do nothing else with it. The commit in this PR removes that final remaining usage of this outdated environment variable"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34611,
+      "title": "8394904: [PPC64] Interpreter and C1 return wrong instanceof result for classes with >= 64 secondary supers",
+      "url": "https://github.com/openjdk/jdk/pull/34611",
+      "author": "TheRealMDoerr",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "2 条评论",
+      "created_at": "2026-12-28T14:37:43Z",
+      "updated_at": "2027-01-01T06:01:48Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "PPC"
+      ],
+      "comments_today": 2,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/ppc/macroAssembler_ppc.cpp",
+        "test/hotspot/jtreg/compiler/types/TestManySecondarySupers.java"
+      ],
+      "body_excerpt": "The result was wrong when taking the exit branch. It needs to be inverted. Added a regression test which fails on ppc64 without the fix. I was surprised that the issue hasn't been caught by existing tests. Also fixes https://issues.apache.org/jira/browse/CAMEL-23670 --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[x\\] Commit message"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34610,
+      "title": "8400432: TrainingDataLocker asserts with -Xlog:aot* after AOT iterative training",
+      "url": "https://github.com/openjdk/jdk/pull/34610",
+      "author": "iklam",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、3 条评论",
+      "created_at": "2026-12-28T02:34:37Z",
+      "updated_at": "2027-01-01T06:02:56Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T06:02:52Z",
+      "labels": [
+        "integrated",
+        "hotspot",
+        "backport",
+        "clean"
+      ],
+      "modules": [
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "PPC"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/cds/aotMapLogger.cpp",
+        "src/hotspot/share/oops/trainingData.cpp",
+        "test/hotspot/jtreg/runtime/cds/appcds/aotCache/AllAOTLogs.java"
+      ],
+      "body_excerpt": "Hi all, This pull request contains a backport of commit [fae5e1d9](https://github.com/openjdk/jdk/commit/fae5e1d920d7275157f79dfb6e3132654e6ee949) from the [openjdk/jdk](https://git.openjdk.org/jdk) repository. The commit being backported was authored by Ioi Lam on 18 Dec 2026 and was reviewed by Dan Heidinga and Vladimir Kozlov. Thanks! --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34597,
+      "title": "8401076: Update copyright year to 2026 for JFR in files where it was missed",
+      "url": "https://github.com/openjdk/jdk/pull/34597",
+      "author": "mrserb",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭",
+      "created_at": "2026-12-25T22:23:08Z",
+      "updated_at": "2027-01-01T01:26:54Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T01:26:54Z",
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "GC",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/jdk.jfr/share/classes/jdk/jfr/Period.java",
+        "src/jdk.jfr/share/classes/jdk/jfr/Threshold.java",
+        "src/jdk.jfr/share/classes/jdk/jfr/events/ContainerMemoryUsageEvent.java",
+        "src/jdk.jfr/share/classes/jdk/jfr/internal/Cutoff.java",
+        "src/jdk.jfr/share/classes/jdk/jfr/internal/StringPool.java",
+        "src/jdk.jfr/share/classes/jdk/jfr/internal/consumer/StringParser.java",
+        "src/jdk.jfr/share/classes/jdk/jfr/internal/dcmd/DCmdView.java",
+        "src/jdk.jfr/share/classes/jdk/jfr/internal/query/view.ini",
+        "src/jdk.jfr/share/classes/jdk/jfr/internal/tracing/Instrumentation.java",
+        "src/jdk.jfr/share/classes/jdk/jfr/internal/tracing/Method.java",
+        "src/jdk.jfr/share/classes/jdk/jfr/internal/tracing/Transform.java",
+        "src/jdk.jfr/share/classes/jdk/jfr/package-info.java",
+        "src/jdk.management.jfr/share/classes/jdk/management/jfr/FlightRecorderMXBean.java",
+        "test/jdk/jdk/jfr/api/consumer/TestRecordingFileWrite.java",
+        "test/jdk/jdk/jfr/event/compiler/TestCompilerInlining.java",
+        "test/jdk/jdk/jfr/event/compiler/TestCompilerPhase.java",
+        "test/jdk/jdk/jfr/event/gc/collection/TestGarbageCollectionEventWithZMinor.java",
+        "test/jdk/jdk/jfr/event/gc/stacktrace/TestG1HumongousAllocationPendingStackTrace.java",
+        "test/jdk/jdk/jfr/event/runtime/TestThrowableInstrumentation.java",
+        "test/jdk/jdk/jfr/event/tracing/TestInstrumentation.java",
+        "test/jdk/jdk/jfr/startupargs/TestStartNoSettings.java"
+      ],
+      "body_excerpt": "The copyright year in JFR files (src/jdk.jfr, src/jdk.management.jfr, test/jdk/jdk/jfr) updated in 2026 has been bumped to 2026. Files whose only 2026 changes were renames or copyright-line edits are not included. The next command can be run (on top of this PR) to verify that each file had prior commits in 2026: `git diff origin/master --name-only | while read f; do git log origin/master --since=\"2026-01-01\" --oneline -- \"$f\" | head -1 | grep -q . || echo \"NOT IN 2026: $f\"; done` --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34593,
+      "title": "8401063: Update copyright year to 2026 for java.xml in files where it was missed",
+      "url": "https://github.com/openjdk/jdk/pull/34593",
+      "author": "mrserb",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭",
+      "created_at": "2026-12-25T09:14:14Z",
+      "updated_at": "2027-01-01T01:26:46Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T01:26:46Z",
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "C2 编译器",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/AccessFlags.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/Constant.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/ConstantCP.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/ConstantDouble.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/ConstantFloat.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/ConstantInteger.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/ConstantLong.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/ConstantUtf8.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/ElementValue.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/FieldOrMethod.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/classfile/StackMap.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/ALOAD.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/ASTORE.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/BIPUSH.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/CPInstruction.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/DCONST.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/ElementValueGen.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/FCONST.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/FieldGen.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/FieldGenOrMethodGen.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/ICONST.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/INVOKEDYNAMIC.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/InstructionFactory.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/InstructionHandle.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/LCONST.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/LDC.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/LDC2_W.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/LocalVariableInstruction.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/ReferenceType.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/SIPUSH.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/generic/Select.java",
+        "src/java.xml/share/classes/com/sun/org/apache/bcel/internal/util/ClassQueue.java",
+        "src/java.xml/share/classes/com/sun/org/apache/xalan/internal/res/XSLTErrorResources_de.java",
+        "src/java.xml/share/classes/com/sun/org/apache/xerces/internal/impl/msg/XMLMessages.properties",
+        "src/java.xml/share/classes/com/sun/org/apache/xerces/internal/impl/msg/XMLMessages_de.properties",
+        "src/java.xml/share/classes/com/sun/org/apache/xerces/internal/impl/msg/XMLMessages_ja.properties",
+        "src/java.xml/share/classes/com/sun/org/apache/xerces/internal/impl/msg/XMLMessages_zh_CN.properties",
+        "src/java.xml/share/classes/com/sun/org/apache/xpath/internal/jaxp/XPathExpressionImpl.java",
+        "src/java.xml/share/classes/com/sun/org/apache/xpath/internal/jaxp/XPathImpl.java",
+        "test/jaxp/javax/xml/jaxp/functional/catalog/DefaultFeaturesTest.java"
+      ],
+      "body_excerpt": "The copyright year in \"java.xml\" and \"test/jaxp\" files updated in 2026 has been bumped to 2026. Files whose only 2026 changes were renames or copyright-line edits are not included. The next command can be run (on top of this PR) to verify that each file had prior commits in 2026: `git diff origin/master --name-only | while read f; do git log origin/master --since=\"2026-01-01\" --oneline -- \"$f\" | head -1 | grep -q . || echo \"NOT IN 2026: $f\"; done` --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anyth"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34588,
+      "title": "8401023: Update copyright year to 2026 for test/langtools/tools/javac in files where it was missed",
+      "url": "https://github.com/openjdk/jdk/pull/34588",
+      "author": "mrserb",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭",
+      "created_at": "2026-12-24T22:02:02Z",
+      "updated_at": "2027-01-01T01:25:53Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T01:25:53Z",
+      "labels": [
+        "rfr",
+        "javadoc",
+        "compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "test/langtools/tools/javac/6304921/TestLog.java",
+        "test/langtools/tools/javac/AnonymousClass/AnonymousClassFlags.java",
+        "test/langtools/tools/javac/SuperInit/EarlyLambdaReturn.java",
+        "test/langtools/tools/javac/SuperInit/EarlyLocalTest1.java",
+        "test/langtools/tools/javac/SuperInit/EarlyLocalTest2.java",
+        "test/langtools/tools/javac/SuperInit/EarlyLocalTest3.java",
+        "test/langtools/tools/javac/SuperInit/EarlyLocalTest4.java",
+        "test/langtools/tools/javac/SuperInit/EarlyLocalTest5.java",
+        "test/langtools/tools/javac/SuperInit/EarlyLocalTest6.java",
+        "test/langtools/tools/javac/SuperInit/EarlyLocalTest7.java",
+        "test/langtools/tools/javac/SuperInit/EarlyLocalTest8.java",
+        "test/langtools/tools/javac/SuperInit/LambdaLocalEarlyCrash.java",
+        "test/langtools/tools/javac/SuperInit/LambdaOuterCapture.java",
+        "test/langtools/tools/javac/SuperInit/SuperInitGood.java",
+        "test/langtools/tools/javac/SuperInit/ValueClassSuperInitGood.java",
+        "test/langtools/tools/javac/annotations/typeAnnotations/TypeAnnotationsPositionsOnRecords.java",
+        "test/langtools/tools/javac/api/8007344/Test.java",
+        "test/langtools/tools/javac/api/T6412669.java",
+        "test/langtools/tools/javac/classfiles/InnerClasses/SyntheticClasses.java",
+        "test/langtools/tools/javac/classfiles/InnerClasses/T8068517.java",
+        "test/langtools/tools/javac/classfiles/attributes/innerclasses/InnerClassesTestBase.java",
+        "test/langtools/tools/javac/diags/DiagnosticGetEndPosition.java",
+        "test/langtools/tools/javac/diags/examples/CantRefBeforeConstr.java",
+        "test/langtools/tools/javac/diags/examples/SerialNonPrivateMethod.java",
+        "test/langtools/tools/javac/diags/examples/ValueClassWithFinalizeMethod.java",
+        "test/langtools/tools/javac/doctree/positions/TestPosition.java",
+        "test/langtools/tools/javac/failover/CheckAttributedTree.java",
+        "test/langtools/tools/javac/flags/FlagsTest.java",
+        "test/langtools/tools/javac/lambda/SerializableObjectMethods.java",
+        "test/langtools/tools/javac/modules/MOptionTest.java",
+        "test/langtools/tools/javac/parser/DeclarationEndPositions.java",
+        "test/langtools/tools/javac/parser/JavacParserTest.java",
+        "test/langtools/tools/javac/parser/ReversedSourcePositions.java",
+        "test/langtools/tools/javac/parser/extend/TrialParser.java",
+        "test/langtools/tools/javac/parser/extend/TrialParserFactory.java",
+        "test/langtools/tools/javac/patterns/BindingPatternVarTypeModel.java",
+        "test/langtools/tools/javac/patterns/InstanceOfModelTest.java",
+        "test/langtools/tools/javac/patterns/PatternMatchPosTest.java",
+        "test/langtools/tools/javac/patterns/PrettyTest.java",
+        "test/langtools/tools/javac/platform/createsymbols/CreateSymbolsTestImpl.java"
+      ],
+      "body_excerpt": "The copyright year in \"test/langtools/tools/javac/\" files updated in 2026 has been bumped to 2026. Files whose only 2026 changes were renames or copyright-line edits are not included. The next command can be run (on top of this PR) to verify that each file had prior commits in 2026: `git diff origin/master --name-only | while read f; do git log origin/master --since=\"2026-01-01\" --oneline -- \"$f\" | head -1 | grep -q . || echo \"NOT IN 2026: $f\"; done` --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- An"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34587,
+      "title": "8401022: Update copyright year to 2026 for jdk.compiler in files where it was missed",
+      "url": "https://github.com/openjdk/jdk/pull/34587",
+      "author": "mrserb",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭",
+      "created_at": "2026-12-24T20:28:09Z",
+      "updated_at": "2027-01-01T01:25:58Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T01:25:58Z",
+      "labels": [
+        "rfr",
+        "javadoc",
+        "compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/jdk.compiler/share/classes/com/sun/source/tree/Tree.java",
+        "src/jdk.compiler/share/classes/com/sun/source/tree/TreeVisitor.java",
+        "src/jdk.compiler/share/classes/com/sun/source/tree/VariableTree.java",
+        "src/jdk.compiler/share/classes/com/sun/source/util/DocSourcePositions.java",
+        "src/jdk.compiler/share/classes/com/sun/source/util/SimpleTreeVisitor.java",
+        "src/jdk.compiler/share/classes/com/sun/source/util/SourcePositions.java",
+        "src/jdk.compiler/share/classes/com/sun/source/util/TreeScanner.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/api/JavacTool.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/code/ClassFinder.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/code/Kinds.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/code/LintMapper.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/code/Printer.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/code/SymbolMetadata.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/code/Type.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/Analyzer.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/AttrContext.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/AttrRecover.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/CaptureScanner.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/Enter.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/LambdaToMethod.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/ThisEscapeAnalyzer.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/comp/TreeDiffer.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/file/JRTIndex.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/file/JavacFileManager.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/jvm/CRTable.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/jvm/Code.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/jvm/PoolWriter.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/main/Arguments.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/main/Main.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/main/Option.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/parser/ParserFactory.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/platform/JDKPlatformProvider.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/tree/DCTree.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/tree/TreeCopier.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/tree/TreeInfo.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/tree/TreeMaker.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/tree/TreeScanner.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/tree/TreeTranslator.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/util/AbstractDiagnosticFormatter.java",
+        "src/jdk.compiler/share/classes/com/sun/tools/javac/util/DiagnosticSource.java"
+      ],
+      "body_excerpt": "The copyright year in \"jdk.compiler\" files updated in 2026 has been bumped to 2026. Files whose only 2026 changes were renames or copyright-line edits are not included. The next command can be run (on top of this PR) to verify that each file had prior commits in 2026: `git diff origin/master --name-only | while read f; do git log origin/master --since=\"2026-01-01\" --oneline -- \"$f\" | head -1 | grep -q . || echo \"NOT IN 2026: $f\"; done` --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below th"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34537,
+      "title": "8400729: Update copyright year to 2026 for files in java.base added/updated by commits in 2026",
+      "url": "https://github.com/openjdk/jdk/pull/34537",
+      "author": "mrserb",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、1 条评论",
+      "created_at": "2026-12-22T00:54:38Z",
+      "updated_at": "2027-01-01T06:44:46Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T01:26:06Z",
+      "labels": [
+        "rfr",
+        "nio",
+        "core-libs",
+        "net",
+        "i18n",
+        "security"
+      ],
+      "modules": [
+        "核心类库",
+        "构建与工具链"
+      ],
+      "architectures": [
+        "x86",
+        "Windows"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/aix/classes/sun/nio/ch/DefaultPollerProvider.java",
+        "src/java.base/share/classes/com/sun/crypto/provider/ML_KEM_Impls.java",
+        "src/java.base/share/classes/com/sun/crypto/provider/PBES1Core.java",
+        "src/java.base/share/classes/com/sun/crypto/provider/PKCS12PBECipherCore.java",
+        "src/java.base/share/classes/java/io/Externalizable.java",
+        "src/java.base/share/classes/java/io/Serializable.java",
+        "src/java.base/share/classes/java/lang/classfile/Attribute.java",
+        "src/java.base/share/classes/java/lang/classfile/ClassElement.java",
+        "src/java.base/share/classes/java/lang/classfile/attribute/InnerClassInfo.java",
+        "src/java.base/share/classes/java/lang/classfile/attribute/package-info.java",
+        "src/java.base/share/classes/java/lang/classfile/instruction/IncrementInstruction.java",
+        "src/java.base/share/classes/java/lang/foreign/SegmentAllocator.java",
+        "src/java.base/share/classes/java/lang/invoke/GenerateJLIClassesHelper.java",
+        "src/java.base/share/classes/java/lang/invoke/MethodHandleNatives.java",
+        "src/java.base/share/classes/java/lang/invoke/VarHandle.java",
+        "src/java.base/share/classes/java/lang/invoke/X-VarHandleSegmentView.java.template",
+        "src/java.base/share/classes/java/lang/ref/Cleaner.java",
+        "src/java.base/share/classes/java/lang/ref/Reference.java",
+        "src/java.base/share/classes/java/lang/ref/SoftReference.java",
+        "src/java.base/share/classes/java/lang/ref/WeakReference.java",
+        "src/java.base/share/classes/java/lang/reflect/ReflectAccess.java",
+        "src/java.base/share/classes/java/net/URL.java",
+        "src/java.base/share/classes/java/nio/BufferMismatch.java",
+        "src/java.base/share/classes/java/time/chrono/ChronoLocalDateImpl.java",
+        "src/java.base/share/classes/java/util/Base64.java",
+        "src/java.base/share/classes/java/util/Collections.java",
+        "src/java.base/share/classes/java/util/HashMap.java",
+        "src/java.base/share/classes/java/util/stream/Stream.java",
+        "src/java.base/share/classes/jdk/internal/access/JavaLangReflectAccess.java",
+        "src/java.base/share/classes/jdk/internal/access/JavaSecurityPropertiesAccess.java",
+        "src/java.base/share/classes/jdk/internal/classfile/impl/AbstractAttributeMapper.java",
+        "src/java.base/share/classes/jdk/internal/classfile/impl/BoundAttribute.java",
+        "src/java.base/share/classes/jdk/internal/classfile/impl/ClassPrinterImpl.java",
+        "src/java.base/share/classes/jdk/internal/classfile/impl/CodeImpl.java",
+        "src/java.base/share/classes/jdk/internal/classfile/impl/DirectClassBuilder.java",
+        "src/java.base/share/classes/jdk/internal/classfile/impl/DirectFieldBuilder.java",
+        "src/java.base/share/classes/jdk/internal/classfile/impl/verifier/ParserVerifier.java",
+        "src/java.base/share/classes/jdk/internal/classfile/impl/verifier/VerificationWrapper.java",
+        "src/java.base/share/classes/jdk/internal/foreign/ConfinedSession.java",
+        "src/java.base/share/classes/jdk/internal/foreign/SegmentFactories.java"
+      ],
+      "body_excerpt": "The copyright year in java.base files updated in 2026 has been bumped to 2026. Files whose only 2026 changes were renames or copyright-line edits are not included. The next command can be run (on top of this PR) to verify that each file had prior commits in 2026: `git diff origin/master --name-only | while read f; do git log origin/master --since=\"2026-01-01\" --oneline -- \"$f\" | head -1 | grep -q . || echo \"NOT IN 2026: $f\"; done` --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this ma"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34525,
+      "title": "8400637: (coll) Vector does not properly synchronize inherited SequencedCollection methods",
+      "url": "https://github.com/openjdk/jdk/pull/34525",
+      "author": "PeyaPeyaPeyang",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 个 Review",
+      "created_at": "2026-12-21T14:42:24Z",
+      "updated_at": "2027-01-01T07:20:32Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 1,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/Vector.java",
+        "test/jdk/java/util/Vector/SyncGetRemoveFirstLast.java"
+      ],
+      "body_excerpt": "Please review this change to properly synchronise `getFirst()`, `getLast()`, `removeFirst()`, and `removeLast()` in `Vector`. The default implementations inherited from `List` perform multiple individually synchronised operations without holding the lock across them. As a resut, concurrent modifications may cause an unexpected `IndexOutOfBoundsException` or cause `getLast()` and `removeLast()` to return the wrong element. This change delegates `getFirst()` and `getLast()` to the existing synchronised `firstElement()` and `lastElement()` methods, respectively, and provides synchronized implemen"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34505,
+      "title": "8400630: Update copyright year to 2026 for client-libs in files where it was missed",
+      "url": "https://github.com/openjdk/jdk/pull/34505",
+      "author": "mrserb",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭",
+      "created_at": "2026-12-20T21:33:41Z",
+      "updated_at": "2027-01-01T01:27:01Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T01:27:01Z",
+      "labels": [
+        "rfr",
+        "i18n",
+        "client"
+      ],
+      "modules": [
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86",
+        "macOS",
+        "Windows"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.desktop/macosx/classes/com/apple/laf/AquaProgressBarUI.java",
+        "src/java.desktop/macosx/classes/com/apple/laf/AquaUtils.java",
+        "src/java.desktop/macosx/classes/sun/lwawt/macosx/CDataTransferer.java",
+        "src/java.desktop/macosx/classes/sun/lwawt/macosx/CImage.java",
+        "src/java.desktop/macosx/native/libjsound/PLATFORM_API_MacOSX_MidiUtils.c",
+        "src/java.desktop/macosx/native/libjsound/PLATFORM_API_MacOSX_Utils.cpp",
+        "src/java.desktop/share/classes/com/sun/imageio/plugins/jpeg/JPEGImageReader.java",
+        "src/java.desktop/share/classes/com/sun/java/swing/plaf/gtk/GTKLookAndFeel.java",
+        "src/java.desktop/share/classes/com/sun/java/swing/plaf/gtk/GTKStyle.java",
+        "src/java.desktop/share/classes/com/sun/java/swing/plaf/motif/MotifLabelUI.java",
+        "src/java.desktop/share/classes/com/sun/media/sound/EmergencySoundbank.java",
+        "src/java.desktop/share/classes/com/sun/media/sound/SoftAbstractResampler.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/basic/BasicInternalFrameTitlePane.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/basic/BasicOptionPaneUI.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/nimbus/Effect.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/synth/ImagePainter.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/synth/Region.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/synth/SynthButtonUI.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/synth/SynthInternalFrameTitlePane.java",
+        "src/java.desktop/share/classes/javax/swing/plaf/synth/SynthLookAndFeel.java",
+        "src/java.desktop/share/classes/javax/swing/table/DefaultTableCellRenderer.java",
+        "src/java.desktop/share/classes/sun/awt/OSInfo.java",
+        "src/java.desktop/share/classes/sun/awt/UngrabEvent.java",
+        "src/java.desktop/share/classes/sun/awt/geom/Curve.java",
+        "src/java.desktop/share/classes/sun/awt/im/InputMethodManager.java",
+        "src/java.desktop/share/classes/sun/awt/image/ImageCache.java",
+        "src/java.desktop/share/classes/sun/awt/image/ImagingLib.java",
+        "src/java.desktop/share/native/common/awt/debug/debug_assert.c",
+        "src/java.desktop/share/native/common/awt/debug/debug_mem.c",
+        "src/java.desktop/share/native/common/awt/medialib/mlib_ImageCreate.c",
+        "src/java.desktop/share/native/libawt/java2d/loops/ProcessPath.h",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageAffine.h",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageAffineEdge.c",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageConv.h",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageConvEdge.h",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageConvMxN.c",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageLookUp_Bit.c",
+        "src/java.desktop/share/native/libmlib_image/mlib_ImageScanPoly.c",
+        "src/java.desktop/share/native/libmlib_image/mlib_c_ImageAffine_BL.c",
+        "src/java.desktop/share/native/libmlib_image/mlib_c_ImageConv.h"
+      ],
+      "body_excerpt": "The copyright year in client-area files updated in 2026 has been bumped to 2026. The next command can be run (on top of this PR) to verify that each file had prior commits in 2026: `git diff origin/master --name-only | while read f; do git log origin/master --since=\"2026-01-01\" --oneline -- \"$f\" | head -1 | grep -q . || echo \"NOT IN 2026: $f\"; done` --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34400,
+      "title": "8400032: AArch64: Add match rules for umull, umaddl, umsubl and umnegl",
+      "url": "https://github.com/openjdk/jdk/pull/34400",
+      "author": "apwril",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-15T01:16:44Z",
+      "updated_at": "2027-01-02T00:21:09Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64.ad",
+        "test/hotspot/jtreg/compiler/c2/aarch64/TestUnsignedMultiplyLong.java",
+        "test/micro/org/openjdk/bench/vm/compiler/UnsignedMultiplyLong.java"
+      ],
+      "body_excerpt": "On AArch64, C2 compiles `Integer.toUnsignedLong(a) * Integer.toUnsignedLong(b)` and `(a & 0xffffffffL) * (b & 0xffffffffL)` to two `ubfm` or `and` instructions followed by a 64-bit `mul`, `madd`, `msub` or `mneg` (and `-(a * b)` also loads `0` before `msub`). This adds AArch64 match rules for `umull`, `umaddl`, `umsubl` and `umnegl`, matching the existing signed widening multiply rules ([JDK-8232591](https://bugs.openjdk.org/browse/JDK-8232591)). Each of those instructions reads only the low 32 bits of its inputs, so the separate zero-extensions drop out. Shared masks are only cloned in `Match"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34388,
+      "title": "8390946: C2: inaccurate results with Float16.fma and specific inputs",
+      "url": "https://github.com/openjdk/jdk/pull/34388",
+      "author": "danielogh",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-12-14T12:49:02Z",
+      "updated_at": "2027-01-01T02:47:31Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/stubGenerator_aarch64.cpp",
+        "src/hotspot/cpu/x86/macroAssembler_x86.hpp",
+        "src/hotspot/cpu/x86/stubGenerator_x86_64.cpp",
+        "src/hotspot/cpu/x86/stubGenerator_x86_64.hpp",
+        "src/hotspot/share/opto/mulnode.cpp",
+        "src/hotspot/share/runtime/stubDeclarations.hpp",
+        "src/hotspot/share/runtime/stubRoutines.hpp",
+        "test/hotspot/jtreg/compiler/c2/irTests/TestFloat16ScalarOperations.java"
+      ],
+      "body_excerpt": "This PR intends to fix a double rounding error in C2 FMA Value() calculation. C2 refines FMA calls for known constant inputs. For half float FMA, it uses the math library FMA in 32-bits and then uses a stub call to convert the result to 16 bits. For some input values, the transformation is not sound as double rounding can give a wrong result when the 32-bit result is both rounded and lands on an fp16 midpoint. There are known analogous bugs in core libraries in JDK-8253409 and JDK-8394644. The proposed solution is to expose 16-bit fma directly as a compiler stub and use that instead. Testing: "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34195,
+      "title": "8398966: RISC-V: Add RVV intrinsics for ML-DSA",
+      "url": "https://github.com/openjdk/jdk/pull/34195",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-12-03T15:42:46Z",
+      "updated_at": "2027-01-01T12:20:28Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp",
+        "src/hotspot/cpu/riscv/vm_version_riscv.cpp"
+      ],
+      "body_excerpt": "ML-DSA is a post-quantum digital signature algorithm standardized by NIST in FIPS 204. It is based on the Module Learning With Errors problem. The JDK supports the ML-DSA-44, ML-DSA-65, and ML-DSA-87 parameter sets. This change adds RISC-V Vector Extension implementations for the five ML-DSA operations used by the JDK: - forward NTT - inverse NTT - NTT-domain polynomial multiplication - Montgomery multiplication by a constant - polynomial decomposition The RISC-V port does not currently provide stubs for these operations. As a result, `UseDilithiumIntrinsics` remains disabled and ML-DSA key ge"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 34103,
+      "title": "8395943: C2: Missed Value optimization opportunity in PhaseIterGVN for CmpU",
+      "url": "https://github.com/openjdk/jdk/pull/34103",
+      "author": "0zzy0sbourne",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-11-27T11:24:25Z",
+      "updated_at": "2026-12-31T18:29:48Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/phaseX.cpp",
+        "test/hotspot/jtreg/compiler/igvn/TestCmpUModINotification.java"
+      ],
+      "body_excerpt": "This PR resolves [JDK-8395943](https://bugs.openjdk.org/browse/JDK-8395943). ### Which command/flag catches the bug? ``` java -XX:VerifyIterativeGVN=1110 -Xcomp -XX:CompileCommand=compileonly,Test::test -XX:RepeatCompilation=1000 Test.java ``` ### What is the issue? We are missing value optimization for: CmpU(ModI(x, y), y) ### What does verifier report? ``` # A fatal error has been detected by the Java Runtime Environment: # assert(false) failed: Missed Value optimization opportunity in PhaseIterGVN for CmpU ``` ### Why does it happen? `CmpU` folds to \"less than\" only when its second input is"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33933,
+      "title": "8396962: Parallel: Parallelize Pretouch of NUMA heaps",
+      "url": "https://github.com/openjdk/jdk/pull/33933",
+      "author": "amitdpawar",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-11-17T16:27:39Z",
+      "updated_at": "2026-12-31T20:18:03Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-gc"
+      ],
+      "modules": [
+        "GC"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/gc/parallel/mutableNUMASpace.cpp"
+      ],
+      "body_excerpt": "This PR improves ParallelGC startup time with `-XX:+UseNUMA` and `-XX:+AlwaysPreTouch`. The existing pretouch finishes one NUMA node's eden range before starting the next. This change pretouches every node at the same time, in one task. A worker claims chunks from the node it is running on and, when that node is finished, helps whichever node has the most bytes left. Startup time is `java -version` on an 8-node AMD EPYC 9965 (768 CPUs) with a 1220 GB heap: java -Xms1220g -Xmx1220g -Xmn1210g -XX:SurvivorRatio=1208 -XX:+AlwaysPreTouch -XX:+UseNUMA -XX:ParallelGCThreads=768 -XX:+UseGCType -versio"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33858,
+      "title": "8397194: Avoid saving and restoring APX EGPRs around C2 calls to x86-64 stubs",
+      "url": "https://github.com/openjdk/jdk/pull/33858",
+      "author": "vamsi-parasa",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-11-12T02:37:02Z",
+      "updated_at": "2026-12-31T21:07:02Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "merge-conflict",
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V",
+        "AArch64",
+        "x86",
+        "PPC",
+        "s390"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/matcher_aarch64.hpp",
+        "src/hotspot/cpu/arm/matcher_arm.hpp",
+        "src/hotspot/cpu/ppc/matcher_ppc.hpp",
+        "src/hotspot/cpu/riscv/matcher_riscv.hpp",
+        "src/hotspot/cpu/s390/matcher_s390.hpp",
+        "src/hotspot/cpu/x86/matcher_x86.hpp",
+        "src/hotspot/cpu/x86/x86.ad",
+        "src/hotspot/share/adlc/formssel.cpp",
+        "src/hotspot/share/opto/callnode.cpp",
+        "src/hotspot/share/opto/callnode.hpp",
+        "src/hotspot/share/opto/classes.hpp",
+        "src/hotspot/share/opto/compile.cpp",
+        "src/hotspot/share/opto/divnode.cpp",
+        "src/hotspot/share/opto/escape.cpp",
+        "src/hotspot/share/opto/graphKit.cpp",
+        "src/hotspot/share/opto/graphKit.hpp",
+        "src/hotspot/share/opto/lcm.cpp",
+        "src/hotspot/share/opto/library_call.cpp",
+        "src/hotspot/share/opto/library_call.hpp",
+        "src/hotspot/share/opto/node.hpp"
+      ],
+      "body_excerpt": "The goal of this PR is to avoid the saving and restoring of APX EGPRs around C2 calls to x86-64 stubs. On x86-64 with APX enabled, C2 assumes every leaf stub call clobbers the extended general-purpose registers (EGPRs) r16–r31. It therefore saves and restores any live values in those registers around calls to HotSpot-generated stubs, such as CRC, crypto, arraycopy, string and math intrinsics. None of these stubs currently clobber r16–r31, so the extra spill and reload traffic is unnecessary and reduces the benefit of the additional APX registers in intrinsic-heavy code. This enhancement introd"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33693,
+      "title": "8396510: RISC-V: Optimize AES-CBC decryption intrinsic",
+      "url": "https://github.com/openjdk/jdk/pull/33693",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-11-03T11:51:10Z",
+      "updated_at": "2027-01-01T12:20:31Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断"
+      ],
+      "architectures": [
+        "RISC-V",
+        "x86"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp"
+      ],
+      "body_excerpt": "# RISC-V: Optimize AES-CBC decryption intrinsic ## Summary The existing RISC-V AES-CBC decryption stub processes one 16-byte block at a time. This leaves most of the vector register unused when VLEN is greater than 128 bits. This change keeps LMUL=1 and scales each batch to the runtime vector length. It processes 1, 2, 4, or 8 AES blocks per vector for VLEN=128, 256, 512, or 1024 respectively. A shorter final batch is handled by reducing VL to the number of remaining complete AES blocks. For each batch, `vslideup.vi` constructs the CBC feedback vector and `vslidedown.vx` preserves the last cip"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33667,
+      "title": "8395814: RISC-V: Optimize AES-CTR intrinsic",
+      "url": "https://github.com/openjdk/jdk/pull/33667",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-11-02T04:36:14Z",
+      "updated_at": "2027-01-01T12:20:32Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V",
+        "x86"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp"
+      ],
+      "body_excerpt": "Issue: [JDK-8395814](https://bugs.openjdk.org/browse/JDK-8395814) The RISC-V AES-CTR intrinsic currently processes one 16-byte counter block per iteration. On systems with VLEN greater than 128 bits, this leaves part of the available vector capacity unused and limits AES-CTR throughput. The existing loop also dispatches on the AES key size for every block. The per-block loop control, counter construction, and key-size dispatch become a significant part of the execution cost for medium and large inputs. ## Implementation This change adds an LMUL=1 bulk path that processes as many complete count"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33664,
+      "title": "8396440: Add GHA Tier2 Test Support",
+      "url": "https://github.com/openjdk/jdk/pull/33664",
+      "author": "bsdkurt",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-11-01T14:44:37Z",
+      "updated_at": "2026-12-31T22:25:58Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "build"
+      ],
+      "modules": [
+        "构建与工具链"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        ".github/workflows/main.yml",
+        ".github/workflows/test.yml"
+      ],
+      "body_excerpt": "I thought it might be useful to be able to run the tier2 tests in GHA on demand. The default is to still just run the tier1 tests. However, now you can select the tier2 tests to be run when manually running the OpenJDK GHA Sanity Checks. <img width=\"323\" height=\"679\" alt=\"Screenshot 2026-11-01 at 9 38 09 AM\" src=\"https://github.com/user-attachments/assets/79496c7b-a957-4e6c-af6a-c85a29912cbe\" /> In order to get the dialog to show the Test tier field above, you need to set the default branch to this PR. Here's a workflow run that was triggered by push: [Add test-name back in to cleanup job name"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33593,
+      "title": "8268665: Deprecate Hashtable.contains and ConcurrentHashMap.contains methods",
+      "url": "https://github.com/openjdk/jdk/pull/33593",
+      "author": "liach",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-10-27T17:17:46Z",
+      "updated_at": "2026-12-31T22:55:40Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "csr",
+        "rfr",
+        "core-libs"
+      ],
+      "modules": [
+        "核心类库"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/java.base/share/classes/java/util/Hashtable.java",
+        "src/java.base/share/classes/java/util/Properties.java",
+        "src/java.base/share/classes/java/util/concurrent/ConcurrentHashMap.java"
+      ],
+      "body_excerpt": "Deprecate the `contains` method on `java.util.Hashtable`, `java.util.Properties`, and `java.util.concurrent.ConcurrentHashMap` for being confusing with `containsKey`. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must be properly reviewed (1 review required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer)) - \\[x\\] Change must not contain extraneous whitesp"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33516,
+      "title": "8395620: RISC-V: Add RVV intrinsics for ML-KEM",
+      "url": "https://github.com/openjdk/jdk/pull/33516",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-10-22T15:19:01Z",
+      "updated_at": "2027-01-01T12:27:26Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器"
+      ],
+      "architectures": [
+        "RISC-V",
+        "x86"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/assembler_riscv.hpp",
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp",
+        "src/hotspot/cpu/riscv/vm_version_riscv.cpp"
+      ],
+      "body_excerpt": "ML-KEM is a post-quantum key encapsulation mechanism standardized by NIST in FIPS 203. It is based on the Module Learning With Errors problem and allows two parties to establish a shared secret through key generation, encapsulation, and decapsulation. The JDK supports the ML-KEM-512, ML-KEM-768, and ML-KEM-1024 parameter sets. This change adds RISC-V Vector Extension implementations for the seven ML-KEM operations used by the JDK: - forward NTT - inverse NTT - NTT-domain polynomial multiplication - addition of two polynomials - addition of three polynomials - 12-bit-to-16-bit unpacking - Barre"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33373,
+      "title": "8392998: AArch64: use SVE narrowing stores for vectorized int to byte/short stores",
+      "url": "https://github.com/openjdk/jdk/pull/33373",
+      "author": "bulasevich",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-10-14T23:53:17Z",
+      "updated_at": "2026-12-31T23:39:50Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "AArch64"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64_vector.ad",
+        "src/hotspot/cpu/aarch64/aarch64_vector_ad.m4",
+        "test/hotspot/jtreg/compiler/lib/ir_framework/IRNode.java",
+        "test/hotspot/jtreg/compiler/vectorization/runner/ArrayTypeConvertTest.java"
+      ],
+      "body_excerpt": "SVE can narrow while storing. Use st1b/st1h (via loadStoreA_predicated) for vectorized int-to-byte/short stores instead of xtn + str. - new operands and rules introduced in `aarch64_vector_ad.m4` to match **StoreVector(VectorCastI2X)** and emit `st1b/st1h` - `aarch64_vector.ad` is regenerated from `aarch64_vector_ad.m4` - `ArrayTypeConvertTest.java` is updated to check that `st1b/st1h` are emitted for int-to-byte and int-to-short stores. - Benchmark score on Graviton4 (SVE 128-bit): ``` Benchmark (SIZE) Mode Cnt Score Error Units VectorSubword.intToByte (before) 1024 avgt 9 78.043 ± 0.701 ns/o"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33202,
+      "title": "8380670: Ensure that the randomness seed is passed on properly in the frameworks of the compiler test library",
+      "url": "https://github.com/openjdk/jdk/pull/33202",
+      "author": "benshuai5D",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、1 条评论",
+      "created_at": "2026-10-05T09:12:17Z",
+      "updated_at": "2027-01-01T00:29:23Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T00:29:23Z",
+      "labels": [
+        "rfr",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "test/hotspot/jtreg/compiler/lib/compile_framework/CompileFramework.java",
+        "test/hotspot/jtreg/compiler/lib/compile_framework/README.md",
+        "test/hotspot/jtreg/compiler/lib/ir_framework/TestFramework.java",
+        "test/hotspot/jtreg/testlibrary_tests/compile_framework/tests/TestRandomSeed.java",
+        "test/hotspot/jtreg/testlibrary_tests/ir_framework/tests/TestRandomSeed.java"
+      ],
+      "body_excerpt": "Please review this small enhancement. The driver, child VMs, and generated code can use different random seeds, making test failures harder to reproduce. **Fix:** The IR Framework passes the driver seed to its child VMs. The Compile Framework sets `jdk.test.lib.random.seed` so that generated code can use the same seed. Explicit seed settings are left unchanged. **Testing:** - Added `TestRandomSeed.java` for both frameworks. - `testlibrary_tests/{ir_framework,compile_framework,template_framework}`: 58 passed, 1 skipped --------- - [x] I confirm that I make this contribution in accordance with t"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 33198,
+      "title": "8389741: [VectorAPI] Intrinsify Float16Vector.rearrange operations",
+      "url": "https://github.com/openjdk/jdk/pull/33198",
+      "author": "jatin-bhateja",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-10-05T04:53:34Z",
+      "updated_at": "2027-01-01T00:32:10Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "Vector API",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/vectorIntrinsics.cpp",
+        "test/hotspot/jtreg/compiler/vectorapi/TestFloat16VectorRearrange.java",
+        "test/micro/org/openjdk/bench/jdk/incubator/vector/Float16VectorOperationsBenchmark.java"
+      ],
+      "body_excerpt": "Hi All, Currently Float16Vector.rearrange operations are not intrinsified and are executed through the fallback implementation. rearrange is a pure lane-permutation (data movement) operation; it never interprets the 16-bit lane bits as an IEEE binary16 number. Since a Float16 lane maps to T_SHORT, it reuses the existing 16-bit vector permute backend directly. Patch adds Add intrinsification support encompassing the following tasks: - Inline expander extension: allow LT_FLOAT16 past the lane-type guard in inline_vector_rearrange all downstream logic already resolves to the T_SHORT permute path."
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32971,
+      "title": "8392747: RISC-V: Add SHA3 GPR intrinsic",
+      "url": "https://github.com/openjdk/jdk/pull/32971",
+      "author": "zny666",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "3 条评论",
+      "created_at": "2026-09-20T13:24:34Z",
+      "updated_at": "2027-01-01T12:27:33Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "测试"
+      ],
+      "architectures": [
+        "RISC-V"
+      ],
+      "comments_today": 3,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/riscv/stubGenerator_riscv.cpp",
+        "src/hotspot/cpu/riscv/vm_version_riscv.cpp",
+        "test/hotspot/jtreg/compiler/intrinsics/sha/sanity/TestSHA3Intrinsics.java",
+        "test/hotspot/jtreg/compiler/intrinsics/sha/sanity/TestSHA3MultiBlockIntrinsics.java",
+        "test/hotspot/jtreg/compiler/testlibrary/sha/predicate/IntrinsicPredicates.java"
+      ],
+      "body_excerpt": "RISC-V currently falls back to the Java implementation for SHA3. This change adds a scalar GPR intrinsic for systems with Zbb. The Keccak-f[1600] permutation operates on 25 64-bit state lanes. Although the Java implementation represents these lanes as local variables, each round also needs temporary values for the Theta and Chi steps. This creates more simultaneously live values than C2 can keep in the available integer registers on RV64, so the generated code contains frequent spills and reloads. The stub assigns each state lane to a fixed GPR and schedules the round operations to reuse two t"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32804,
+      "title": "\"permanent\" class loaders can have oops in vm_global OopStorage rather",
+      "url": "https://github.com/openjdk/jdk/pull/32804",
+      "author": "coleenp",
+      "vendor": "未归属",
+      "state": "已关闭",
+      "activity": "已关闭、1 条评论",
+      "created_at": "2026-09-09T21:32:04Z",
+      "updated_at": "2027-01-01T01:24:18Z",
+      "merged_at": null,
+      "closed_at": "2027-01-01T01:24:18Z",
+      "labels": [
+        "oca",
+        "serviceability",
+        "hotspot"
+      ],
+      "modules": [
+        "运行时与诊断"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/classfile/classLoaderData.cpp",
+        "src/hotspot/share/classfile/classLoaderData.hpp",
+        "src/hotspot/share/classfile/moduleEntry.cpp",
+        "src/hotspot/share/prims/jvmtiTagMap.cpp"
+      ],
+      "body_excerpt": "than CLD::_handles. This is an experiment FYI. Passes jck and tier1 tests. Needed to fix FollowReferences again. --------- - [x] I confirm that I make this contribution in accordance with the [OpenJDK Interim AI Policy](https://openjdk.org/legal/ai). <!-- Anything below this marker will be automatically updated, please do not edit manually! --> --------- ### Progress - \\[x\\] Change must not contain extraneous whitespace - \\[ \\] Commit message must refer to an issue - \\[ \\] Change must be properly reviewed (2 reviews required, with at least 1 [Reviewer](https://openjdk.org/bylaws#reviewer), 1 ["
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32743,
+      "title": "8390945: Make gtest random sampling reproducible",
+      "url": "https://github.com/openjdk/jdk/pull/32743",
+      "author": "benshuai5D",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-09-07T18:41:40Z",
+      "updated_at": "2027-01-01T01:31:14Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot-runtime",
+        "hotspot"
+      ],
+      "modules": [
+        "GC",
+        "运行时与诊断",
+        "测试"
+      ],
+      "architectures": [
+        "Windows"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "test/hotspot/gtest/gc/g1/test_g1RegionMap.cpp",
+        "test/hotspot/gtest/gc/g1/test_g1ServiceThread.cpp",
+        "test/hotspot/gtest/gtestMain.cpp",
+        "test/hotspot/gtest/gtestRandom.cpp",
+        "test/hotspot/gtest/gtestRandom.hpp",
+        "test/hotspot/gtest/jfr/test_adaptiveSampler.cpp",
+        "test/hotspot/gtest/logging/test_logOutputList.cpp",
+        "test/hotspot/gtest/memory/test_arena.cpp",
+        "test/hotspot/gtest/metaspace/metaspaceGtestCommon.hpp",
+        "test/hotspot/gtest/metaspace/metaspaceGtestRangeHelpers.hpp",
+        "test/hotspot/gtest/metaspace/test_blocktree.cpp",
+        "test/hotspot/gtest/metaspace/test_chunkheaderpool.cpp",
+        "test/hotspot/gtest/metaspace/test_commitmask.cpp",
+        "test/hotspot/gtest/metaspace/test_metachunk.cpp",
+        "test/hotspot/gtest/metaspace/test_metaspacearena_stress.cpp",
+        "test/hotspot/gtest/nmt/test_nmt_cornercases.cpp",
+        "test/hotspot/gtest/nmt/test_nmtpreinitmap.cpp",
+        "test/hotspot/gtest/nmt/test_vmatree.cpp",
+        "test/hotspot/gtest/opto/test_rangeinference.cpp",
+        "test/hotspot/gtest/opto/test_typejavaptr.cpp",
+        "test/hotspot/gtest/runtime/test_os_windows.cpp",
+        "test/hotspot/gtest/utilities/test_bitMap.cpp",
+        "test/hotspot/gtest/utilities/test_bitMap_popcnt.cpp",
+        "test/hotspot/gtest/utilities/test_gtestRandom.cpp",
+        "test/hotspot/gtest/utilities/test_ostream.cpp",
+        "test/hotspot/gtest/utilities/test_population_count.cpp",
+        "test/hotspot/gtest/utilities/test_quicksort.cpp",
+        "test/hotspot/gtest/utilities/test_rbtree.cpp"
+      ],
+      "body_excerpt": "Please review this enhancement. **Problem:** Gtests using `os::random()` share the VM's random state. Other tests and VM threads can advance it, so `--gtest_random_seed=N` cannot reliably reproduce a test's random sequence. **Fix:** Use a separate `GtestRandom` state for gtest sampling and migrate the existing sampling calls to it. A listener seeds it before each test, prints the seed at iteration start, and prints it again if a test fails. **Testing:** - Added `test_gtestRandom.cpp`. Verified that calls to `os::random()` do not affect the `GtestRandom` sequence. - `gtest:GtestRandom/server`: "
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32549,
+      "title": "8360517: C2: Incomplete ArrayList foreach optimization",
+      "url": "https://github.com/openjdk/jdk/pull/32549",
+      "author": "bulasevich",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-08-26T23:07:24Z",
+      "updated_at": "2027-01-01T02:25:20Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "跨平台/未分类"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/share/opto/loopnode.cpp",
+        "src/hotspot/share/opto/loopnode.hpp",
+        "test/hotspot/jtreg/compiler/loopopts/parallel_iv/TestParallelIvInIntCountedLoop.java",
+        "test/micro/org/openjdk/bench/java/util/ArrayListIterate.java"
+      ],
+      "body_excerpt": "A for-each loop over ArrayList.Itr carries two phases of one recurrence through the loop: cursor (after the increment) and lastRet (before it). Both are live at the same time, so the allocator puts a copying mov in the loop body - on every iteration, for a value the loop never reads. This can be dealt with at the Java level, see #32344, but this change is an attempt to improve it at the level of C2 compilation. In a loop compiled by C2, lastRet is never written to memory: the iterator is scalarized and the field lives in a register. In a plain for-each nobody reads it (it is only used by set()"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 32004,
+      "title": "8386957: C2 VectorAPI: Predicated operation support for intrinsified Float16Vector unary/binary/ternary operations on AVX512-FP16 targets",
+      "url": "https://github.com/openjdk/jdk/pull/32004",
+      "author": "jatin-bhateja",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "1 条评论",
+      "created_at": "2026-07-22T08:00:13Z",
+      "updated_at": "2027-01-01T03:21:42Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "hotspot",
+        "core-libs",
+        "hotspot-compiler"
+      ],
+      "modules": [
+        "C2 编译器",
+        "Vector API",
+        "核心类库",
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 1,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/x86/assembler_x86.cpp",
+        "src/hotspot/cpu/x86/assembler_x86.hpp",
+        "src/hotspot/cpu/x86/c2_MacroAssembler_x86.cpp",
+        "src/hotspot/cpu/x86/c2_MacroAssembler_x86.hpp",
+        "src/hotspot/cpu/x86/x86.ad",
+        "src/hotspot/share/opto/vectorIntrinsics.cpp",
+        "test/hotspot/jtreg/compiler/vectorapi/TestFloat16MaskedVectorOperations.java",
+        "test/micro/org/openjdk/bench/jdk/incubator/vector/Float16MaskedVectorOperationsBenchmark.java"
+      ],
+      "body_excerpt": "- Currently for masked Float16 intrinsified vector operation we emit a sequence of BLEND instruction which merges the result of complete vector operation with passthrough vector under the influence of mask. - Targets supporting AVX512-FP16 feature offers direct predicated instructions. - This patch adds the support to infer predicated vector ADD/SUB/MUL/DIV/FMA/SQRT/MIN/MAX operation on AVX512-FP16 targets Following are the performance numbers of benchmark included with the patch on AVX512-FP16 target (Intel Granite Rapids) <img width=\"1497\" height=\"857\" alt=\"image\" src=\"https://github.com/use"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 28855,
+      "title": "8373696: AArch64: Refine post-call NOPs",
+      "url": "https://github.com/openjdk/jdk/pull/28855",
+      "author": "ruben-arm",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2025-12-16T22:45:08Z",
+      "updated_at": "2026-12-31T16:23:23Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "hotspot"
+      ],
+      "modules": [
+        "C2 编译器",
+        "运行时与诊断"
+      ],
+      "architectures": [
+        "AArch64",
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/hotspot/cpu/aarch64/aarch64.ad",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/macroAssembler_aarch64.hpp",
+        "src/hotspot/cpu/aarch64/nativeInst_aarch64.cpp",
+        "src/hotspot/cpu/aarch64/nativeInst_aarch64.hpp",
+        "src/hotspot/share/code/nmethod.cpp",
+        "src/hotspot/share/code/nmethod.hpp",
+        "src/hotspot/share/memory/heap.hpp",
+        "src/hotspot/share/runtime/flags/jvmFlagConstraintsCompiler.cpp"
+      ],
+      "body_excerpt": "Extend MOVK-based scheme to MOVK/MOVZ allowing to store 19 bits of metadata directly. Where metadata does not fit into one MOVK/MOVZ, for C2-compiled code attempt storing it after the main code and refer to the location via 18 bits of offset value stored within MOVN. The measurements have been run on Arm Neoverse V2 CPU. Each workload has been run in 20 interleaved pairs of the baseline and the patched versions. Order of the configurations in each pair was chosen randomly. Each of these runs has been run as one JMH fork with 30 warm-up iterations and 30 measurement iterations. Only the final s"
+    },
+    {
+      "repository": "openjdk/jdk",
+      "number": 27989,
+      "title": "8368695: Support 101 switching protocol in jdk.httpserver",
+      "url": "https://github.com/openjdk/jdk/pull/27989",
+      "author": "SentryMan",
+      "vendor": "未归属",
+      "state": "开启",
+      "activity": "有更新",
+      "created_at": "2025-10-25T16:02:05Z",
+      "updated_at": "2027-01-01T00:57:58Z",
+      "merged_at": null,
+      "closed_at": null,
+      "labels": [
+        "rfr",
+        "net"
+      ],
+      "modules": [
+        "测试"
+      ],
+      "architectures": [
+        "x86"
+      ],
+      "comments_today": 0,
+      "reviews_today": 0,
+      "changed_files": [
+        "src/jdk.httpserver/share/classes/sun/net/httpserver/ExchangeImpl.java",
+        "src/jdk.httpserver/share/classes/sun/net/httpserver/UpgradeInputStream.java",
+        "src/jdk.httpserver/share/classes/sun/net/httpserver/UpgradeOutputStream.java",
+        "test/jdk/com/sun/net/httpserver/SwitchingProtocolTest.java"
+      ],
+      "body_excerpt": "Remaking the PR since I messed up the upstream merge on the other one. See (https://github.com/openjdk/jdk/pull/27751) for the bulk of the previous discussion - adds a flag to ExchangeImpl to signal whether the current request is a GET Upgrade request - Adds a new `UpgradeInputStream`/`UpgradeOutputStream` to ensure that the server keeps track of when the upgraded request is closed - on 101 response codes, `sendResponseHeaders` will not immediately close the output stream - on 101 response codes, `sendResponseHeaders` will use an `UpgradeInputStream` - [x] I confirm that I make this contributi"
+    }
+  ]
+}
